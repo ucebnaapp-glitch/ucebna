@@ -102,8 +102,16 @@ body.authon{overflow:hidden}
 .msgi{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}.msgi.new{border-color:var(--ink);box-shadow:0 0 0 2px var(--y)}.msgh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.msgh small{color:var(--mut)}
 .msgo{color:var(--mut);font-size:14px;margin:6px 0}.msgr{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px}.msgr p{margin:4px 0 0;white-space:pre-wrap}
 .privb h3{margin:16px 0 4px;font-size:16px}.privb p,.privb li{font-size:14.5px;line-height:1.5}.privb ul{margin:4px 0;padding-left:20px}
-.gchip{display:inline-flex;align-items:center;gap:6px}.gx{border:0;background:#15151518;color:inherit;width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}.gx:hover{background:#e5484d;color:#fff}
-.rep.sure{background:#e5484d;color:#fff;border-color:#e5484d}
+.pchips span.gchip{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;min-height:40px}
+.gx{border:0;background:#15151518;color:inherit;min-width:32px;height:32px;padding:0;border-radius:99px;font-size:18px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gx.sure{background:#e5484d;color:#fff;font-size:13px;font-weight:800;padding:0 12px}
+.grph{align-items:center;flex-wrap:wrap}
+.grph .rep{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;text-decoration:none;opacity:1;color:var(--mut);font-size:13px;font-weight:600;background:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.grph .rep.sure{background:#e5484d;color:#fff;border-color:#e5484d}
+@media(hover:hover){.gx:hover{background:#e5484d;color:#fff}.grph .rep:hover{border-color:var(--ink);color:var(--ink)}.grph .rep.sure:hover{color:#fff}}
+.tbody input[type=checkbox],.tbody input[type=radio]{width:22px;height:22px;min-height:0;padding:0;flex:none;margin:0;border-radius:4px}
+.side .foot .nav button{white-space:normal;line-height:1.2;text-align:left}
+@container (max-width:760px){.search>span{display:none}}
 .pd.done{opacity:.62}.pd.done h3::before{content:"✓ ";}.pd .pbt{display:flex;flex-wrap:wrap;gap:8px}.pd .pbt .pill{margin-top:10px}
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border-radius:18px;padding:12px 16px;margin:-6px 0 14px}
 .gbar .gbt{flex:1 1 260px}.gbar small{display:block;color:var(--mut);font-size:12.5px}.gbar b{font-size:16px}
@@ -1891,7 +1899,7 @@ function home(){
 }
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-code]');if(!f)return;e.preventDefault();const v=f.elements.c.value;const g=unlock(v);
   if(g){home();if(!$('pm').hidden)pOpen();}else f.querySelector('.tdmsg').textContent=v.trim()?'Tenhle kód neznám. Zkontroluj ho, velikost písmen nevadí.':'Napiš kód.'});
-document.addEventListener('click',e=>{const h=e.target.closest('[data-hideg]');if(!h)return;if(h.dataset.sure!=='1'){h.dataset.sure='1';const o=h.textContent;h.textContent='Opravdu odebrat?';h.classList.add('sure');setTimeout(()=>{if(h.isConnected){h.dataset.sure='';h.textContent=o;h.classList.remove('sure')}},4000);return}removeG(h.dataset.hideg)});
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hideg]');if(!h)return;if(h.dataset.sure!=='1'){h.dataset.sure='1';const o=h.textContent;h.textContent=h.classList.contains('gx')?'Odebrat?':'Opravdu odebrat?';h.classList.add('sure');setTimeout(()=>{if(h.isConnected){h.dataset.sure='';h.textContent=o;h.classList.remove('sure')}},4000);return}removeG(h.dataset.hideg)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b){openCourse(b.dataset.course);showTab('prehled',true)}if(e.target.closest('[data-home]'))showHome()});
 function showHome(){
   document.body.classList.add('home');clearInterval(zT);
