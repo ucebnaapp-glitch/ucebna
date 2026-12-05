@@ -592,13 +592,15 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
 </style>
 <div class="tour" id="rep" role="dialog" aria-modal="true" aria-labelledby="rt" hidden>
   <div class="tcard"><div class="tbody">
-    <h2 id="rt">Nahlásit chybu nebo nápad</h2>
-    <p>Napiš, co se děje – appka k tomu sama přidá, kde se to stalo. Pošli mi to e-mailem na <b>ucebna.app@gmail.com</b>.</p>
+    <h2 id="rt">Napiš nám</h2>
+    <p>Chyba, nápad nebo stížnost – zpráva přijde rovnou správci. Appka k ní sama přidá, kde se to stalo.</p>
     <div class="rtypes" id="rtypes" role="group" aria-label="Typ zprávy"></div>
     <textarea id="rtext" aria-label="Zpráva"></textarea>
     <p class="rctx" id="rctx"></p>
-    <div class="rnav"><button class="skip" id="rclose">Zavřít</button><a class="pill" id="rsheet" href="#" target="_blank" rel="noopener" hidden>Odeslat formulářem</a><button class="pill ghost" id="rcopy">Zkopírovat zprávu</button><a class="pill" id="rig" href="mailto:ucebna.app@gmail.com" target="_blank" rel="noopener">Otevřít e-mail</a></div>
-    <p class="tip" style="margin:10px 0 0">„Otevřít e-mail“ zprávu předvyplní a pro jistotu ji i zkopíruje. Když se e-mail neotevře, vlož ji do nového e-mailu na <b>ucebna.app@gmail.com</b>. Klidně přilož i snímek obrazovky.</p>
+    <label class="kfile">Přiložit snímek obrazovky <span class="tip">(nepovinné)</span><input type="file" id="rfiles" accept="image/*,.pdf" multiple></label><p class="tip" id="rflist" style="margin:4px 0 0"></p>
+    <p class="amsg" id="rmsg" role="alert"></p>
+    <div class="rnav"><button class="skip" id="rclose">Zavřít</button><button class="pill" id="rsend">Odeslat</button></div>
+    <p class="tip" style="margin:10px 0 0">Nejde to odeslat? Napiš na <a href="mailto:ucebna.app@gmail.com" target="_blank" rel="noopener">ucebna.app@gmail.com</a>.</p>
   </div></div>
 </div>
 <style>
@@ -610,25 +612,23 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
 @media(max-width:480px){.k2{grid-template-columns:minmax(0,1fr)}}
 .kmats{display:grid;gap:4px;font-weight:400}.kmats label{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:32px}.kmats input{width:18px!important;height:18px;min-height:0!important;margin:0!important;accent-color:var(--ink)}
 .kinfo{background:var(--y);color:#151515;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:400}
-#kmsg{margin:10px 0 0;font-size:13.5px;font-weight:600}#kmsg:empty{display:none}
+#kmsg{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--bad)}.kfile{display:grid;gap:6px;font-size:14px;font-weight:600;margin-top:8px}.kfile input{font-size:14px}#kmsg:empty{display:none}
 </style>
 <div class="tour" id="kf" role="dialog" aria-modal="true" aria-labelledby="kt" hidden>
   <div class="tcard"><div class="tbody">
     <h2 id="kt">Žádost o nový kurz</h2>
-    <p>Vyplň, co víš. Appka z toho složí e-mail na <b>ucebna.app@gmail.com</b> – materiály k němu jen přiložíš.</p>
+    <p>Vyplň předmět a téma a přilož materiály. Žádost i soubory přijdou rovnou správci – nic dalšího už nevyplňuješ. Datum testu si pak nastavíš sám v plánu.</p>
     <div class="kgrid">
       <label class="f">Předmět<select id="ksub"></select><input id="kother" placeholder="Název předmětu" hidden></label>
       <label class="f">Téma / co se učíš<input id="ktopic" placeholder="např. Řecko a Řím, Kvadratické rovnice…"></label>
-      <div class="k2"><label class="f">Datum testu<input type="date" id="kdate"></label><label class="f">Ročník / škola<input id="kclass" placeholder="např. 1. ročník gymnázia"></label></div>
+      <label class="f">Ročník / škola<input id="kclass" placeholder="např. 1. ročník gymnázia"></label>
       <div class="f" style="font-size:14px;font-weight:600">Forma testu<div class="rtypes" id="ktypes" style="margin:6px 0 0"></div></div>
-      <div class="f" style="font-size:14px;font-weight:600">Jaké materiály máš<div class="kmats" id="kmats"></div></div>
-      <label class="f">Odkaz na materiály (nepovinné)<input id="klink" type="url" placeholder="Google Disk, OneDrive, Teams…"></label>
+      <label class="f kfile">Materiály – PDF, fotky sešitu, prezentace <span class="tip" style="font-weight:400">max 10 MB na soubor, 25 MB celkem</span><input type="file" id="kfiles" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.odt,.odp,.txt,image/*"></label><p class="tip" id="kflist" style="margin:-6px 0 0"></p>
+      <label class="f">Odkaz na materiály <span class="tip" style="font-weight:400">(nepovinné)</span><input id="klink" type="url" placeholder="Google Disk, OneDrive, Teams…"></label>
       <label class="f">Co je důležité?<textarea id="knote" placeholder="Co zdůraznil učitel, rozsah stran, typy otázek…"></textarea></label>
-      <div class="kinfo"><b>Materiály</b> (PDF, fotky sešitu, prezentace) přilož k e-mailu jako přílohu – appka sama soubory posílat neumí.</div>
-      <textarea id="kout" hidden aria-label="Text žádosti"></textarea>
     </div>
-    <p id="kmsg"></p>
-    <div class="rnav"><button class="skip" id="kclose">Zavřít</button><a class="pill" id="ksheet" href="#" target="_blank" rel="noopener" hidden>Odeslat i se soubory</a><button class="pill ghost" id="kcopy">Zkopírovat žádost</button><a class="pill" id="kig" href="mailto:ucebna.app@gmail.com" target="_blank" rel="noopener">Otevřít e-mail</a></div>
+    <p id="kmsg" role="alert"></p>
+    <div class="rnav"><button class="skip" id="kclose">Zavřít</button><button class="pill" id="ksend">Odeslat žádost</button></div>
   </div></div>
 </div>
 <div class="tour" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkt" hidden>
@@ -1920,7 +1920,7 @@ $('tdok2').onclick=()=>{const ok=setTest($('tdin2').value);$('tdmsg2').textConte
 
 /* ===== nahlásit chybu ===== */
 let rtype='Chyba v otázce';
-const RT=['Chyba v otázce','Něco nefunguje','Nápad na vylepšení','Chci nový kurz'];
+const RT=['Chyba v otázce','Něco nefunguje','Nápad na vylepšení','Stížnost','Chci nový kurz'];
 function ctx(){if(!C||document.body.classList.contains('home'))return 'Úvodní menu (kurzy)';
   const tab=TABS.find(t=>!$(t).hidden)||'';let w={prehled:'Přehled',uceni:'Učení',hry:'Hry',plan:'Plán',tahaky:'Taháky'}[tab]||tab;
   if(tab==='uceni'&&mode==='open'&&queue[qi])w+=' › Otázka: '+queue[qi][2];
@@ -1930,10 +1930,19 @@ function msg(){return `Ahoj Jakube, píšu z appky Učebna.\nTyp: ${rtype}\nKde:
 function report(kind){if(kind==='kurz')return kform();rtype=kind==='kurz'?'Chci nový kurz':kind==='otazka'?'Chyba v otázce':kind==='nefunguje'?'Něco nefunguje':rtype;
   $('rtypes').innerHTML=RT.map(t=>`<button type="button" data-rt="${esc(t)}" aria-pressed="${t===rtype}">${esc(t)}</button>`).join('');
   $('rctx').textContent='Kde: '+ctx();$('rtext').value='';$('rtext').placeholder=rtype==='Chci nový kurz'?'Jaký předmět a téma? Kdy je test? Materiál mi pak pošli jako PDF.':'Co je špatně? Např. „u otázky o Džóserovi je špatně datum“.';
-  $('rcopy').textContent='Zkopírovat zprávu';$('rsheet').hidden=!SCRIPT_URL;lastFocus=document.activeElement;$('rep').hidden=false;setTimeout(()=>$('rtext').focus(),50)}
+  $('rmsg').textContent='';$('rfiles').value='';$('rflist').textContent='';$('rsend').disabled=false;$('rsend').textContent='Odeslat';lastFocus=document.activeElement;$('rep').hidden=false;setTimeout(()=>$('rtext').focus(),50)}
 $('rtypes').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;if(b.dataset.rt==='Chci nový kurz'){closeRep();return kform()}rtype=b.dataset.rt;$('rtypes').querySelectorAll('[data-rt]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('rcopy').onclick=async()=>{const t=msg();try{await navigator.clipboard.writeText(t);$('rcopy').textContent='Zkopírováno ✓'}catch(e){$('rtext').value=t;$('rtext').select();$('rcopy').textContent='Označeno – zkopíruj ručně'}};
-$('rig').addEventListener('click',()=>{const t=msg();$('rig').href=mailto('Učebna – '+rtype,t);try{navigator.clipboard.writeText(t).then(()=>{$('rcopy').textContent='Zkopírováno ✓'},()=>{})}catch(e){}});
+const MB=1048576;
+const fileList=(inp,out)=>{const fs=[...inp.files];out.textContent=fs.length?fs.map(f=>f.name).join(', ')+' · '+(fs.reduce((a,f)=>a+f.size,0)/MB).toFixed(1)+' MB':''};
+const readFiles=fs=>Promise.all(fs.map(f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(f)})));
+const checkFiles=fs=>fs.some(f=>f.size>10*MB)?'Některý soubor má víc než 10 MB.':fs.reduce((a,f)=>a+f.size,0)>25*MB?'Soubory mají dohromady víc než 25 MB – pošli je na dvakrát nebo přidej odkaz.':'';
+$('rfiles').addEventListener('change',()=>fileList($('rfiles'),$('rflist')));
+$('rsend').onclick=async()=>{const t=$('rtext').value.trim(),m=$('rmsg');if(t.length<3){m.textContent='Napiš prosím, co se stalo.';$('rtext').focus();return}
+  const fs=[...$('rfiles').files],fe=checkFiles(fs);if(fe){m.textContent=fe;return}
+  const b=$('rsend');b.disabled=true;b.textContent=fs.length?'Nahrávám…':'Odesílám…';m.textContent='';
+  try{const a=auth()||{};await api('report',{typ:rtype,kde:ctx().slice(0,300),text:t,files:await readFiles(fs),nick:a.nick,token:a.token});
+    $('rep').querySelector('.tbody').insertAdjacentHTML('beforeend','');b.textContent='Odesláno ✓';toast(ico('check','ti'),'Díky, odesláno!','Podívám se na to co nejdřív.');setTimeout(closeRep,900)}
+  catch(e){m.textContent=(e.message||'Odeslání se nepovedlo.')+' Zkus to znovu, nebo napiš e-mail.';b.disabled=false;b.textContent='Odeslat'}};
 const closeRep=()=>{$('rep').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
 $('rclose').onclick=closeRep;$('rep').addEventListener('click',e=>{if(e.target.id==='rep')closeRep()});
 document.addEventListener('keydown',e=>{if(!$('rep').hidden&&e.key==='Escape')closeRep();if(!$('kf').hidden&&e.key==='Escape')closeKf()});
@@ -1952,10 +1961,6 @@ $('bkclose').onclick=closeBk;$('bk').addEventListener('click',e=>{if(e.target.id
 document.addEventListener('click',e=>{if(e.target.closest('[data-backup]'))backup()});
 document.addEventListener('keydown',e=>{if(!$('bk').hidden&&e.key==='Escape')closeBk()});
 
-$('rsheet').addEventListener('click',()=>{const t=$('rtext').value.trim();$('rsheet').href=SCRIPT_URL+'?'+new URLSearchParams({p:'chyba',typ:rtype,kde:ctx().slice(0,300),text:t.slice(0,1500)}).toString()});
-$('ksheet').addEventListener('click',e=>{const sv=$('ksub').value;const subj=sv==='jiny'?$('kother').value.trim():sv?(SUBJ.find(x=>x[0]===sv)||[sv,''])[0]+' – '+(SUBJ.find(x=>x[0]===sv)||['',''])[1]:'';
-  if(!subj||!$('ktopic').value.trim()){e.preventDefault();$('kmsg').textContent='Vyplň aspoň předmět a téma.';return}
-  $('ksheet').href=SCRIPT_URL+'?'+new URLSearchParams({p:'kurz',predmet:subj,tema:$('ktopic').value.trim(),datum:$('kdate').value,forma:ktype,rocnik:$('kclass').value.trim(),odkaz:$('klink').value.trim(),poznamka:$('knote').value.trim().slice(0,1200),materialy:[...$('kmats').querySelectorAll('input:checked')].map(x=>x.value).join(', ')}).toString()});
 /* ===== žádost o nový kurz ===== */
 const SUBJ=[['ČJ','Český jazyk a literatura'],['M','Matematika'],['AJ','Anglický jazyk'],['NJ','Německý jazyk'],['D','Dějepis'],['Z','Zeměpis'],['ZSV','Základy společenských věd'],['Bi','Biologie'],['Ch','Chemie'],['F','Fyzika'],['IVT','Informatika'],['VV','Výtvarná výchova'],['HV','Hudební výchova']];
 const KTYPE=['Otevřené otázky','ABCD','Kombinace','Ústní zkoušení','Nevím'];
@@ -1965,18 +1970,19 @@ function kform(){
   $('ksub').innerHTML='<option value="">Vyber předmět…</option>'+SUBJ.map(([a,n])=>`<option value="${a}">${a} · ${n}</option>`).join('')+'<option value="jiny">Jiný předmět…</option>';
   if(C)$('ksub').value=C.subj;$('kother').hidden=true;$('kother').value='';
   $('ktypes').innerHTML=KTYPE.map(t=>`<button type="button" data-kt="${esc(t)}" aria-pressed="${t===ktype}">${esc(t)}</button>`).join('');
-  $('kmats').innerHTML=KMAT.map((m,i)=>`<label><input type="checkbox" value="${esc(m)}"${i===0?' checked':''}> ${esc(m)}</label>`).join('');
-  $('kdate').min=todayS;$('kmsg').textContent='';$('ksheet').hidden=!SCRIPT_URL;$('kcopy').textContent='Zkopírovat žádost';
+  $('kmsg').textContent='';$('kfiles').value='';$('kflist').textContent='';$('ksend').disabled=false;$('ksend').textContent='Odeslat žádost';
   lastFocus=document.activeElement;$('kf').hidden=false;setTimeout(()=>$('ksub').focus(),50)}
 $('ksub').addEventListener('change',()=>{$('kother').hidden=$('ksub').value!=='jiny';if(!$('kother').hidden)$('kother').focus()});
 $('ktypes').addEventListener('click',e=>{const b=e.target.closest('[data-kt]');if(!b)return;ktype=b.dataset.kt;$('ktypes').querySelectorAll('[data-kt]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function kmsgText(){
-  const sv=$('ksub').value;const subj=sv==='jiny'?$('kother').value.trim():(SUBJ.find(x=>x[0]===sv)||[sv,''])[0]+(sv?' – '+(SUBJ.find(x=>x[0]===sv)||['',''])[1]:'');
-  const topic=$('ktopic').value.trim();if(!subj||!topic){$('kmsg').textContent='Vyplň aspoň předmět a téma.';return null}
-  const dt=$('kdate').value;const mats=[...$('kmats').querySelectorAll('input:checked')].map(x=>x.value);
-  return `Ahoj Jakube, chci nový kurz do Učebny.\nPředmět: ${subj}\nTéma: ${topic}\nTest: ${dt?`${VE[pD(dt).getDay()]} ${tDate(pD(dt))} ${pD(dt).getFullYear()}`:'zatím nevím'}\nForma testu: ${ktype}\nRočník / škola: ${$('kclass').value.trim()||'–'}\nMateriály: ${mats.length?mats.join(', '):'–'}${$('klink').value.trim()?`\nOdkaz: ${$('klink').value.trim()}`:''}\nCo je důležité: ${$('knote').value.trim()||'–'}\n\n(Materiály posílám v příloze.)`}
-$('kcopy').onclick=async()=>{const t=kmsgText();if(!t)return;try{await navigator.clipboard.writeText(t);$('kcopy').textContent='Zkopírováno ✓';$('kmsg').textContent='Teď otevři e-mail, vlož zprávu a přilož materiály.'}catch(e){$('kout').hidden=false;$('kout').value=t;$('kout').select();$('kmsg').textContent='Text je označený níže – zkopíruj ho ručně.'}};
-$('kig').addEventListener('click',e=>{const t=kmsgText();if(!t){e.preventDefault();return}$('kig').href=mailto('Učebna – nový kurz: '+$('ktopic').value.trim(),t);$('kmsg').textContent='Nezapomeň v e-mailu přiložit materiály.';try{navigator.clipboard.writeText(t).then(()=>{$('kcopy').textContent='Zkopírováno ✓'},()=>{})}catch(er){}});
+$('kfiles').addEventListener('change',()=>fileList($('kfiles'),$('kflist')));
+$('ksend').onclick=async()=>{const m=$('kmsg'),sv=$('ksub').value;const subj=sv==='jiny'?$('kother').value.trim():sv?(SUBJ.find(x=>x[0]===sv)||[sv,''])[0]+' – '+(SUBJ.find(x=>x[0]===sv)||['',''])[1]:'';
+  const topic=$('ktopic').value.trim();if(!subj||!topic){m.textContent='Vyplň aspoň předmět a téma.';return}
+  const fs=[...$('kfiles').files],fe=checkFiles(fs);if(fe){m.textContent=fe;return}
+  if(!fs.length&&!$('klink').value.trim()&&!confirm('Neposíláš žádné materiály ani odkaz. Odeslat i tak?'))return;
+  const b=$('ksend');b.disabled=true;b.textContent=fs.length?'Nahrávám materiály…':'Odesílám…';m.textContent='';
+  try{const a=auth()||{};const r=await api('course',{predmet:subj,tema:topic,forma:ktype,rocnik:$('kclass').value.trim(),odkaz:$('klink').value.trim(),poznamka:$('knote').value.trim().slice(0,2000),files:await readFiles(fs),nick:a.nick,token:a.token});
+    b.textContent='Odesláno ✓';toast(ico('check','ti'),'Žádost odeslána','Nahráno souborů: '+r.files+'. Kurz připravím a dám vědět.');setTimeout(closeKf,900)}
+  catch(e){m.textContent=(e.message||'Odeslání se nepovedlo.')+' Zkus to znovu.';b.disabled=false;b.textContent='Odeslat žádost'}};
 const closeKf=()=>{$('kf').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
 $('kclose').onclick=closeKf;$('kf').addEventListener('click',e=>{if(e.target.id==='kf')closeKf()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-kform]'))kform()});
