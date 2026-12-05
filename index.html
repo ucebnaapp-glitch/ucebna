@@ -2837,7 +2837,7 @@ function showSol(){const c=cur;
     if(!(v!==null&&v!==''&&same(st,v))){r.classList.remove('ok','bad','okn');r.classList.add('sol');$('dlf_'+st.id).textContent=st.sol();
       if(st.kind!=='sel'&&inp.value==='')inp.placeholder=showW(st)}});
   if(!c.counted){c.counted=true;record(false,$('dlSol'))}}
-function setCase(cs){cs.counted=false;cs.errSeen=new Set();cur=cs;render();target=firstNum(0);paint();guide()}
+function setCase(cs){cs.counted=false;cs.errSeen=new Set();cur=cs;if(ctype==='mix'&&!EX)autoHints();render();target=firstNum(0);paint();guide()}
 function randomCase(){let t=ctype;
   if(t==='mix'){const tot=Object.values(MIX_W).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const k in MIX_W){r-=MIX_W[k];if(r<0){t=k;break}}}
   setCase(SEL[t][1]())}
@@ -2971,12 +2971,13 @@ function stars(k,eff){const g=gOf(k);let s=g.t&&g.n2?3:g.n2?2:(g.h||g.nb)?1:0;if
 const starH=n=>'<span class="dlst" aria-label="'+n+' ze 3 hvězd">'+'★★★'.slice(0,n)+'<i>'+'★★★'.slice(n)+'</i></span>';
 function ready(){return Math.round(ORDER.reduce((a,k)=>a+stars(k,1),0)/(ORDER.length*3)*100)}
 function phase(k){const g=gOf(k);return !(g.h>=2||g.n2)?1:!g.n2?2:!g.t?3:4}
-function autoHints(){if(EX||!SEL[ctype])return;hints=phase(ctype)===1;applyHints()}
+const gk=()=>SEL[ctype]?ctype:(cur&&SEL[cur.sk]?cur.sk:null);
+function autoHints(){const k=gk();if(EX||!k)return;hints=phase(k)===1;applyHints()}
 function progress(win){
   const g=G(cur.sk);g.last=todayS;let msg='';const tp=TOP[cur.sk];if(tp&&!EX){S.bs=S.bs||{};(S.bs[tp]=S.bs[tp]||{}).open=1}
   if(timed&&timed.sk===cur.sk){const sec=Math.round((Date.now()-timed.start)/1000),ok=win&&sec<=timed.lim*60;if(ok)g.t=1;stopTimed();
     msg=ok?' Na čas zvládnuto ('+mmss(sec)+') ★★★':win?' Správně, ale za '+mmss(sec)+' (limit '+timed.lim+' min). Zkus to znovu rychleji.':''}
-  else if(hints){if(win){g.h=Math.min(2,(g.h||0)+1);if(g.h>=2&&!g.n2&&SEL[ctype]){hints=false;applyHints();msg=' Teď zkus další bez nápověd.'}}}
+  else if(hints){if(win){g.h=Math.min(2,(g.h||0)+1);if(g.h>=2&&!g.n2){hints=false;applyHints();msg=' Teď zkus další bez nápověd.'}}}
   else{if(win){g.nb=1;g.n=(g.n||0)+1;if(g.n>=2&&!g.n2){g.n2=1;msg=' 2× po sobě bez nápověd ★★'}}else g.n=0}
   save();autoBlock();guide();refresh();return msg}
 function refresh(){if(!(C&&C.D.GEN))return;const rd=$('dlReady');if(rd)rd.innerHTML=readyHTML();const h=$('dlHomeT');if(h){const w=weak()[0],cp=typeof curPlan==='function'?curPlan():null;h.textContent=w?'Procvič: '+label(w)+' – tady nejvíc chybuješ':'Dnes: '+label(keyFor(cp&&cp[5]))}}
@@ -2985,9 +2986,9 @@ function autoBlock(){if(!(C&&C.D.GEN))return;BLOCKS.forEach(b=>{if(S.bd&&S.bd[b[
 function startTimed(k){if(EX)endExam(true);ctype=k;$('dlType').value=k;hints=false;applyHints();randomCase();timed={sk:k,start:Date.now(),lim:LIMS[k]||8};clearInterval(tmT);tmT=setInterval(tickT,1000);guide()}
 function stopTimed(){timed=null;clearInterval(tmT)}
 function tickT(){if(!timed){clearInterval(tmT);return}const el=$('dlTm');if(!el)return;const left=timed.lim*60-Math.floor((Date.now()-timed.start)/1000);el.textContent=(left<0?'+':'')+mmss(Math.abs(left));el.classList.toggle('over',left<0)}
-function guide(){const el=$('dlGuide');if(!el)return;const k=ctype;if(EX||!SEL[k]){el.hidden=true;return}el.hidden=false;
+function guide(){const el=$('dlGuide');if(!el)return;const k=gk();if(EX||DRS||!k){el.hidden=true;return}el.hidden=false;
   const g=gOf(k),ph=phase(k),c=(n,i)=>'<span class="ph'+(ph>i?' done':ph===i?' now':'')+'">'+n+'</span>';
-  el.innerHTML='<div class="gl"><b>Trénink: '+E(label(k))+'</b>'+starH(stars(k))+'</div><div class="gp">'+
+  el.innerHTML='<div class="gl"><b>Trénink: '+E(label(k))+(ctype==='mix'?' <small>(z mixu)</small>':'')+'</b>'+starH(stars(k))+'</div><div class="gp">'+
     c('1 S nápovědou '+Math.min(2,g.h||0)+'/2',1)+c('2 Bez nápověd '+(g.n2?2:Math.min(2,g.n||0))+'/2',2)+c('3 Na čas ('+(LIMS[k]||8)+' min)',3)+'</div>'+
     '<div class="gb">'+(TOP[k]?'<button class="pill ghost" data-vzor="'+TOP[k]+'">Vzor</button>':'')+(timed?'<span class="dltm">⏱ <b id="dlTm">'+mmss(timed.lim*60)+'</b></span><button class="pill ghost" id="dlTmX">Zrušit čas</button>':'<button class="pill'+(ph===3?'':' ghost')+'" data-dl="t:'+k+'">Na čas</button>')+'</div>';
   if(timed)tickT();const x=$('dlTmX');if(x)x.onclick=()=>{stopTimed();guide()}}
@@ -3128,12 +3129,13 @@ function bind(){
     let k=e.key;if(k===',')k='.';if(k==='Enter')k='=';if(k==='Backspace')k='B';if(k==='Escape')k='C';
     if(/^[0-9.+\-*/()=BC]$/.test(k)){e.preventDefault();key(k)}});
 }
-function ensure(){if(!inited){inited=true;bind()}if(!cur||!SEL[cur.sk]){autoHints();randomCase()}else{showScore();guide()}}
+function ensure(){if(!inited){inited=true;bind()}if(!cur){let k=autoKey();if(!SEL[k])k='mix';ctype=k;$('dlType').value=k;autoHints();randomCase()}else{showScore();guide()}}
+function autoKey(){const w=weak()[0],cp=typeof curPlan==='function'?curPlan():null;return w||keyFor(cp&&cp[5])}
 function open(k){if(!C||!C.D.GEN)return;showTab('dilna',true);if(!inited){inited=true;bind()}
   if(DRS)endDrill();
   if(k==='exam'){startExam();return}
   if(k.startsWith('t:')){startTimed(k.slice(2));return}
-  if(k==='auto'){const cp=typeof curPlan==='function'?curPlan():null;const w=weak();k=w[0]||(cp&&keyFor(cp[5]))||ctype}
+  if(k==='auto'){k=autoKey();if(!SEL[k]&&k!=='exam')k='mix'}
   if(SEL[k]||k==='mix'){if(EX)endExam(true);stopTimed();ctype=k;$('dlType').value=k;autoHints();randomCase()}else ensure()}
 const keyFor=g=>{g=String(g||'');if(g==='pis')return 'exam';const t=g.split(',').map(x=>DLT[x]).find(Boolean);return t||'mix'};
 return {open,ensure,refresh,label,weak,keyFor,drill,readyHTML,ready,postupHTML,stars,starH,TOP,ORDER,G,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
