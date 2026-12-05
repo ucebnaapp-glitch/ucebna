@@ -95,6 +95,13 @@ body.authon{overflow:hidden}
 .amenu button{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;min-height:46px;padding:0 12px;font-size:15px;font-weight:600;color:var(--ink);text-align:left}.amenu button:hover{background:var(--bg)}.amenu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .amh{display:flex;gap:12px;align-items:center;padding:8px 8px 12px;border-bottom:1px dashed var(--line);margin-bottom:4px}.amh b{display:block;font-size:16px}.amh small{color:var(--mut);font-size:13px}
 .accf{margin-top:12px;display:grid;gap:10px}
+.annbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:140;width:min(640px,calc(100% - 24px));background:#151515;color:#fffdf8;border-radius:18px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px -15px #000a;font-size:15px;line-height:1.4}
+.annbar .annt{flex:1}.annbar .annl{color:#f4d463;font-weight:800;white-space:nowrap}.annbar #annx{border:0;background:#ffffff22;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;flex:none}.annic{font-size:20px}
+.avb{position:relative;overflow:visible}.avb.hasmsg::after{content:"";position:absolute;right:-1px;top:-1px;width:14px;height:14px;border-radius:50%;background:#e5484d;border:2px solid var(--bg)}
+.mbadge{margin-left:auto;background:#e5484d;color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 8px}
+.msgi{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}.msgi.new{border-color:var(--ink);box-shadow:0 0 0 2px var(--y)}.msgh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.msgh small{color:var(--mut)}
+.msgo{color:var(--mut);font-size:14px;margin:6px 0}.msgr{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px}.msgr p{margin:4px 0 0;white-space:pre-wrap}
+.privb h3{margin:16px 0 4px;font-size:16px}.privb p,.privb li{font-size:14.5px;line-height:1.5}.privb ul{margin:4px 0;padding-left:20px}
 .pmsec{border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}.pmsec h3{margin:0 0 8px}
 .pst{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--bg)}.pst.ok{background:#3f7d3a22;color:var(--good)}.pst.no{background:#c2366f1a;color:var(--bad)}
 .pchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pchips span{background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
@@ -648,9 +655,24 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
  <div class="aside"><i class="ab1"></i><i class="ab2"></i><div class="abrand"><span class="alogo"><svg viewBox="0 0 24 24" fill="none" stroke="#f4d463" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5"/></svg></span>učebna</div>
   <h1>Uč se chytře.<br>Sbírej body.<br>Dej ten test.</h1>
   <ul class="afeat"><li><b>Plán</b> až do dne testu</li><li><b>ABCD i otevřené otázky</b> jako u zkoušky</li><li><b>Série, odznaky</b> a žebříček školy</li></ul></div>
- <div class="amain"><div class="acard" id="acard"></div><p class="afoot">Vytvořil Jakub Honig · <a href="https://www.instagram.com/honig_jakub/" target="_blank" rel="noopener">@honig_jakub</a></p></div>
+ <div class="amain"><div class="acard" id="acard"></div><p class="afoot"><button class="alink" data-priv style="font-size:13px;color:#666">Jak nakládáme s údaji</button> · Vytvořil Jakub Honig · <a href="https://www.instagram.com/honig_jakub/" target="_blank" rel="noopener">@honig_jakub</a></p></div>
 </div>
 <div id="toasts" aria-live="polite"></div>
+<div id="annbar" class="annbar" role="status" hidden><span class="annic" aria-hidden="true">📣</span><span class="annt"></span><a class="annl" target="_blank" rel="noopener" hidden>Více →</a><button id="annx" aria-label="Zavřít oznámení">×</button></div>
+<div class="tour" id="msgm" role="dialog" aria-modal="true" aria-labelledby="msgt" hidden><div class="tcard xpcard"><button class="xpx" onclick="this.closest('.tour').hidden=true" aria-label="Zavřít">×</button><div class="tbody" id="msgbody"></div></div></div>
+<div class="tour" id="privm" role="dialog" aria-modal="true" aria-labelledby="privt" hidden style="z-index:400"><div class="tcard xpcard"><button class="xpx" onclick="this.closest('.tour').hidden=true" aria-label="Zavřít">×</button><div class="tbody privb"><h2 id="privt" style="margin:0 0 4px">Jak nakládáme s údaji</h2><p class="tip" style="margin:0 0 14px">Platí od 5. 12. 2026. Krátce a srozumitelně – bez kliček.</p>
+<h3>Kdo údaje spravuje</h3><p>Učebnu provozuje <b>Jakub Honig</b> jako studentský projekt. Kontakt: <a href="mailto:ucebna.app@gmail.com">ucebna.app@gmail.com</a>.</p>
+<h3>Co ukládáme</h3><ul>
+<li><b>Přezdívku</b> – uvidí ji ostatní v žebříčku. Nepoužívej celé jméno.</li>
+<li><b>E-mail</b> – jen k ověření účtu, obnově PINu a odpovědím na tvoje zprávy. Nikde se nezobrazuje.</li>
+<li><b>PIN</b> – neukládáme ho; ukládáme jen jeho otisk (hash), ze kterého PIN nejde přečíst.</li>
+<li><b>Pokrok v učení a body</b> – co jsi procvičil(a), série, odznaky, kód školy.</li>
+<li><b>Zprávy a soubory</b>, které nám sám(a) pošleš (hlášení, žádosti o kurz, materiály).</li></ul>
+<h3>K čemu to slouží</h3><p>Jen k fungování Učebny: přihlášení, uložení pokroku, žebříček školy a odpovědi na tvoje zprávy. Žádné reklamy, žádné prodávání ani předávání údajů dalším firmám kvůli marketingu.</p>
+<h3>Kde jsou uložené</h3><p>V Google účtu Učebny (Google Tabulky a Disk) – správce k nim má přístup jen pro správu účtů. Appka běží na GitHub Pages. Tito poskytovatelé můžou data zpracovávat i na serverech mimo Česko. V tvém prohlížeči se ukládá kopie pokroku (localStorage), aby appka fungovala i bez připojení.</p>
+<h3>Jak dlouho</h3><p>Dokud máš účet. Účet s nepotvrzeným e-mailem se uvolní po 24 hodinách. Když účet smažeš, smaže se i pokrok, body a e-mail (zprávy, které jsi poslal(a), může správce uchovat, dokud je řeší).</p>
+<h3>Tvoje práva</h3><p>Můžeš požádat o výpis údajů, jejich opravu nebo smazání a souhlas s e-mailem kdykoli odvolat. Účet smažeš sám v <b>Profilu → Smazat účet</b>, nebo napiš na e-mail výše. Pokud nejsi spokojen(a), můžeš se obrátit na Úřad pro ochranu osobních údajů (uoou.gov.cz).</p>
+<h3>Pro mladší 15 let</h3><p>Registraci s e-mailem si nech schválit rodičem nebo zákonným zástupcem.</p></div></div></div>
 <div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="tt" hidden>
   <div class="tcard"><div class="tpic" id="tpic"></div><div class="tbody"><div id="tcontent"></div>
     <div class="tnav"><div class="dots" id="tdots"></div><button class="skip" id="tskip">Přeskočit</button><button class="pill ghost" id="tback">Zpět</button><button class="pill" id="tnext">Další</button></div></div></div>
@@ -1445,16 +1467,16 @@ function applyPrev(prev){let ch=false;(Array.isArray(prev)?prev:[]).forEach(x=>{
   if(ch){if(C)refresh();xpUI()}return ch}
 async function cloudLoad(){const a=auth();if(!a)return;cloudUI('wait');
   try{const r=await api('load',{nick:a.nick,token:a.token});if(r.state){try{applySnap(JSON.parse(r.state))}catch(e){}}if(r.prev)applyPrev(r.prev);
-    if(C)refresh();if(document.body.classList.contains('home'))home();else xpUI();cloudUI('on');cloudPush(1500)}
+    if(C)refresh();if(document.body.classList.contains('home'))home();else xpUI();cloudUI('on');cloudPush(1500);msgLoad();annLoad()}
   catch(e){if(e.auth)logout(true);else if(/potvrď e-mail/i.test(e.message)){cloudUI('off');aEmail='tvůj e-mail';authOpen('verify')}else cloudUI('err')}}
 function setAuth(r){ls('ucebna-auth',JSON.stringify({nick:r.nick,token:r.token}));ls('ucebna-nick',r.nick);ls('ucebna-claim',r.nick);ls('starovek-name',r.nick);cloudLast='';avatarUI()}
 const LOCAL_KEYS=()=>[...COURSES.map(c=>c.key),'starovek-name','starovek-tour','uceni-course','ucebna-groups','ucebna-nick','ucebna-claim','ucebna-flags','ucebna-badges','ucebna-sent','ucebna-auth'];
-async function logout(expired){
+async function logout(expired,note){
   if(!expired&&auth()){try{cloudLast='';await cloudSave()}catch(e){}if(cloudSt==='err'&&!confirm('Poslední změny se nepodařilo uložit do cloudu. Odhlásit i tak?'))return}
   LOCAL_KEYS().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   C=null;S=blank();cloudLast='';cloudUI('off');avatarUI();
   ['pm','xpm','tour','am'].forEach(id=>{const el=$(id);if(el)el.hidden=true});
-  showHome();authOpen(expired?'login':'login',expired?'Přihlášení vypršelo – přihlas se znovu.':'')}
+  msgs={items:[],unread:0};msgUI();showHome();authOpen(note?'register':'login',note||(expired?'Přihlášení vypršelo – přihlas se znovu.':''))}
 setInterval(()=>cloudPush(0),60000);
 document.addEventListener('visibilitychange',()=>{const a=auth();if(document.visibilityState!=='hidden'||!a)return;
   try{const st=JSON.stringify(snapAll()),sc=scoresAll(),j=JSON.stringify(JSON.parse(st).courses)+JSON.stringify(sc);if(j!==cloudLast&&navigator.sendBeacon(SCRIPT_URL,JSON.stringify({a:'save',nick:a.nick,token:a.token,state:st,scores:sc})))cloudLast=j}catch(e){}});
@@ -1469,7 +1491,7 @@ const pinIn=(id,lab,ac)=>`<label class="af">${lab}<input id="${id}" type="passwo
 function aRender(){const c=$('acard');const tabs=`<div class="atabs" role="tablist"><button role="tab" class="${aMode==='login'?'on':''}" data-am="login">Přihlásit se</button><button role="tab" class="${aMode==='register'?'on':''}" data-am="register">Nový účet</button></div>`;
   const note=aNote?`<p class="anote">${esc(aNote)}</p>`:'';
   if(aMode==='login')c.innerHTML=`${tabs}<h2>Vítej zpátky</h2>${note}<label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" value="${esc(nickOf())}" placeholder="tvoje přezdívka"></label>${pinIn('apin','PIN','current-password')}<button class="pill abtn" id="ago">Přihlásit se</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" data-am="forgot">Zapomněl(a) jsem PIN</button>`;
-  else if(aMode==='register')c.innerHTML=`${tabs}<h2>Vytvoř si účet</h2><p class="asub">Přezdívka, e-mail a PIN – a za minutu máš účet.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" placeholder="např. Kuba_OP"></label><p class="ahint" id="ast">Uvidí ji ostatní v žebříčku. 3–20 znaků, žádné celé jméno.</p><div class="asug" id="asug"></div><label class="af">E-mail<input id="aemail" type="email" autocomplete="email" spellcheck="false" maxlength="120" placeholder="tvuj@email.cz"></label><p class="ahint">Pošleme na něj kód pro potvrzení. Použije se jen k ověření účtu a obnově PINu – nikde se nezobrazí.</p><div class="a2">${pinIn('apin','PIN (4–6 číslic)','new-password')}${pinIn('apin2','PIN znovu','new-password')}</div><label class="achk"><input type="checkbox" id="acons"> <span>Souhlasím s uložením e-mailu pro správu účtu. Je mi 15 let nebo víc (jinak se zeptej rodičů).</span></label><button class="pill abtn" id="ago">Vytvořit účet</button><p class="amsg" id="amsg" role="alert"></p>`;
+  else if(aMode==='register')c.innerHTML=`${tabs}<h2>Vytvoř si účet</h2>${note}<p class="asub">Přezdívka, e-mail a PIN – a za minutu máš účet.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" placeholder="např. Kuba_OP"></label><p class="ahint" id="ast">Uvidí ji ostatní v žebříčku. 3–20 znaků, žádné celé jméno.</p><div class="asug" id="asug"></div><label class="af">E-mail<input id="aemail" type="email" autocomplete="email" spellcheck="false" maxlength="120" placeholder="tvuj@email.cz"></label><p class="ahint">Pošleme na něj kód pro potvrzení. Použije se jen k ověření účtu a obnově PINu – nikde se nezobrazí.</p><div class="a2">${pinIn('apin','PIN (4–6 číslic)','new-password')}${pinIn('apin2','PIN znovu','new-password')}</div><label class="achk"><input type="checkbox" id="acons"> <span>Souhlasím s uložením e-mailu pro správu účtu. Je mi 15 let nebo víc (jinak se zeptej rodičů).</span></label><button class="alink" data-priv style="align-self:flex-start;font-size:13.5px;margin-top:-6px">Jak nakládáme s údaji</button><button class="pill abtn" id="ago">Vytvořit účet</button><p class="amsg" id="amsg" role="alert"></p>`;
   else if(aMode==='school')c.innerHTML=`<div class="aok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></div><h2>Zadej kód své školy</h2><p class="asub">Kód ti dá ten, kdo ti appku poslal. Podle něj uvidíš kurzy pro svou třídu nebo obor – uloží se do tvého profilu.</p><label class="af">Kód školy<input id="aschool" autocomplete="off" spellcheck="false" maxlength="30" placeholder="např. Abc123"></label><button class="pill abtn" id="ago">Pokračovat</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" id="askip">Zatím přeskočit</button>`;
   else if(aMode==='forgot')c.innerHTML=`<button class="alink aback" data-am="login">← Zpět na přihlášení</button><h2>Zapomenutý PIN</h2><p class="asub">Napiš přezdívku nebo e-mail. Pošleme ti kód, se kterým si nastavíš nový PIN.</p><label class="af">Přezdívka nebo e-mail<input id="awho" autocomplete="username" spellcheck="false" maxlength="120" value="${esc(nickOf())}"></label><button class="pill abtn" id="ago">Poslat kód</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" data-am="recover">Mám kód od správce / záchranný kód</button>`;
   else if(aMode==='reset')c.innerHTML=`<button class="alink aback" data-am="forgot">← Zpět</button><h2>Nový PIN</h2><p class="asub">Kód jsme poslali na <b>${esc(aEmail)}</b>. Mrkni i do spamu.</p><label class="af">Kód z e-mailu<input id="acode6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" class="a6"></label><div class="a2">${pinIn('apin','Nový PIN','new-password')}${pinIn('apin2','Nový PIN znovu','new-password')}</div><button class="pill abtn" id="ago">Uložit a přihlásit</button><p class="amsg" id="amsg" role="alert"></p>`;
@@ -1526,6 +1548,7 @@ function amOpen(){const a=auth();if(!a){authOpen('login');return}const am=$('am'
   am.innerHTML=`<div class="amh"><span class="av big" style="background:${avColor(a.nick)}">${esc(a.nick[0].toUpperCase())}</span><div><b>${esc(a.nick)}</b><small>úroveň ${lvl(t).L} · ${fmtN(t)} b · série ${streakNow()}</small></div></div>
   <button data-prof><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Můj profil</button>
   <button data-xp><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Body a žebříček</button>
+  <button data-msgs><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Zprávy${msgs.unread?`<span class="mbadge">${msgs.unread}</span>`:''}</button>
   <button data-acc="pin"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Změnit PIN</button>
   <button data-logout><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Odhlásit se</button>`;
   am.hidden=false}
@@ -1539,6 +1562,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('am').hidden)$('
 function accBox(){const a=auth();if(!a)return '<button class="pill" data-login>Přihlásit se</button>';
   return `<div class="amh" style="padding:0;border:0"><span class="av big" style="background:${avColor(a.nick)}">${esc(a.nick[0].toUpperCase())}</span><div><b>${esc(a.nick)}</b><small>${cloudSt==='err'?'Cloud teď neodpovídá':'Pokrok se ukládá do cloudu'}</small></div></div>
   <div class="rnav" style="justify-content:flex-start;margin-top:12px"><button class="pill ghost" data-accpin>Změnit PIN</button><button class="pill ghost" data-acccode>Nový záchranný kód</button><button class="pill ghost" data-logout>Odhlásit se</button></div>
+  <p class="tip" style="margin:10px 0 0"><button class="alink" data-priv>Jak nakládáme s údaji</button> · <button class="alink" data-delacc style="color:var(--bad)">Smazat účet</button></p>
+  <div id="delf" hidden class="accf"><p class="tip" style="margin:0">Smaže se účet, uložený pokrok, body v žebříčku i e-mail. Nejde to vrátit.</p>${pinIn('delpin','Pro potvrzení zadej PIN','current-password')}<button class="pill" id="delgo" style="background:var(--bad);border-color:var(--bad)">Smazat účet natrvalo</button></div>
   <div id="accpin" hidden class="accf"><div class="a2">${pinIn('cpold','Současný PIN','current-password')}<span></span>${pinIn('cpnew','Nový PIN','new-password')}${pinIn('cpnew2','Nový PIN znovu','new-password')}</div><button class="pill" id="cpgo">Uložit nový PIN</button></div>
   <div id="acccode" hidden class="accf"></div>
   <div class="accf" id="accmail"><p class="tip" style="margin:0">Načítám e-mail…</p></div><p class="amsg" id="accmsg" role="alert"></p>`}
@@ -1582,6 +1607,30 @@ async function boardLoad(){const box=$('lbin');if(!box)return;const a=auth();
       <p class="tip" style="margin:6px 0 0">${lbScope==='week'?'Týdenní pořadí se nuluje v pondělí.':'Součet všech bodů ve škole.'} Body se zapisují samy, když jsi přihlášený.</p>`}
   catch(e){if(e.auth){logout(true);boardLoad()}else box.innerHTML='<p class="tip">Žebříček se teď nepodařilo načíst. Jsi online?</p> <button class="rep" data-lbre>Zkusit znovu</button>'}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-lbs]');if(s){lbScope=s.dataset.lbs;boardLoad()}const g=e.target.closest('[data-lbg]');if(g){lbGrp=g.dataset.lbg;boardLoad()}if(e.target.closest('[data-lbre]'))boardLoad()});
+/* ===== oznámení, zprávy od správce, ochrana údajů, smazání účtu ===== */
+let msgs={items:[],unread:0},msgToast=false;
+async function annLoad(){try{const r=await api('ann',{});const a=r.ann,bar=$('annbar');if(!a||ls('ucebna-ann-seen')===a.id){bar.hidden=true;return}
+  bar.querySelector('.annt').textContent=a.text;const l=bar.querySelector('.annl');l.hidden=!a.link;if(a.link)l.href=a.link;bar.dataset.id=a.id;bar.hidden=false}catch(e){}}
+async function msgLoad(){const a=auth();if(!a)return;try{msgs=await api('inbox',{nick:a.nick,token:a.token});msgUI();
+  if(msgs.unread&&!msgToast){msgToast=true;toast(ico('check','ti'),'Správce ti odpověděl','Najdeš to v menu účtu → Zprávy.')}}catch(e){}}
+function msgUI(){document.querySelectorAll('[data-amenu]').forEach(b=>b.classList.toggle('hasmsg',msgs.unread>0));const m=$('am');if(m&&!m.hidden)amOpen()}
+function msgOpen(){const L=msgs.items||[];$('msgbody').innerHTML=`<h2 id="msgt" style="margin:0 0 4px">Zprávy</h2><p class="tip" style="margin:0 0 12px">Odpovědi správce na tvoje hlášení a žádosti o kurz.</p>`+(L.length?L.map(x=>`<div class="msgi${x.read?'':' new'}"><div class="msgh"><b>${esc(x.title)}</b><small>${esc(x.at)}</small></div>${x.orig?`<p class="msgo">„${esc(x.orig)}“</p>`:''}<div class="msgr"><b>Odpověď správce</b><p>${esc(x.reply)}</p></div></div>`).join(''):'<p class="tip">Zatím tu nic není. Když nám napíšeš (menu → Napiš nám), odpověď se objeví tady.</p>')+'<div class="rnav"><button class="pill ghost" data-report="nefunguje">Napsat novou zprávu</button></div>';
+  lastFocus=document.activeElement;$('msgm').hidden=false;const un=L.filter(x=>!x.read);const a=auth();
+  if(un.length&&a){api('readReply',{nick:a.nick,token:a.token,items:un.map(x=>({kind:x.kind,row:x.row}))}).catch(()=>{});un.forEach(x=>x.read=true);msgs.unread=0;msgUI()}}
+const msgClose=()=>{$('msgm').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
+function privOpen(){lastFocus=document.activeElement;$('privm').hidden=false;$('privm').querySelector('.tcard').scrollTop=0}
+const privClose=()=>{$('privm').hidden=true};
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-msgs]')){msgOpen();return}
+  if(e.target.closest('#msgm [data-report]'))$('msgm').hidden=true;
+  if(e.target.closest('[data-priv]')){e.preventDefault();privOpen();return}
+  if(e.target.closest('#annx')){const b=$('annbar');ls('ucebna-ann-seen',b.dataset.id||'');b.hidden=true;return}
+  if(e.target.closest('[data-delacc]')){const f=$('delf');f.hidden=!f.hidden;if(!f.hidden)$('delpin').focus();return}
+  if(e.target.id==='delgo'){const a=auth(),m=$('accmsg'),pin=$('delpin').value.trim();if(!/^\d{4,6}$/.test(pin)){m.textContent='Zadej svůj PIN.';return}
+    if(!confirm('Opravdu smazat účet '+a.nick+'? Smaže se pokrok, body v žebříčku i e-mail. Nejde to vrátit.'))return;e.target.disabled=true;
+    try{await api('deleteMe',{nick:a.nick,token:a.token,pin});logout(true,'Účet je smazaný i s údaji. Můžeš si kdykoli založit nový.')}catch(er){m.textContent=er.message;e.target.disabled=false}}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('privm').hidden){privClose();e.stopPropagation();return}if(!$('msgm').hidden){msgClose();e.stopPropagation()}},true);
+setInterval(()=>{msgLoad();annLoad()},5*60000);
 
 /* ===== přezdívka + profil ===== */
 const NICK_RE=/^[\p{L}\p{N} _.\-]{3,20}$/u;
