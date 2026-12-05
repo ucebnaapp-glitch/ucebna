@@ -723,6 +723,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 .dlready .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 6px}
 .dlready .rg button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border:0;border-radius:14px;padding:8px 12px;color:#151515;font-weight:600;font-size:14px;text-align:left}
 .dlready .rg button.y{background:var(--y)}.dlready .rg button.p{background:var(--p)}.dlready .rg button.b{background:var(--b)}.dlready .rg button.o{background:var(--o)}
+.dlpst{font-size:13px;margin:6px 0 2px}.dlpst .dlst{font-size:14px;color:inherit}
 #dlPrint{display:none}
 @media print{
  body.printing>*:not(#dlPrint){display:none!important}
@@ -2980,7 +2981,13 @@ function progress(win){
   else if(hints){if(win){g.h=Math.min(2,(g.h||0)+1);if(g.h>=2&&!g.n2){hints=false;applyHints();msg=' Teď zkus další bez nápověd.'}}}
   else{if(win){g.nb=1;g.n=(g.n||0)+1;if(g.n>=2&&!g.n2){g.n2=1;msg=' 2× po sobě bez nápověd ★★'}}else g.n=0}
   save();autoBlock();guide();refresh();return msg}
-function refresh(){if(!(C&&C.D.GEN))return;const rd=$('dlReady');if(rd)rd.innerHTML=readyHTML();const h=$('dlHomeT');if(h){const w=weak()[0],cp=typeof curPlan==='function'?curPlan():null;h.textContent=w?'Procvič: '+label(w)+' – tady nejvíc chybuješ':'Dnes: '+label(keyFor(cp&&cp[5]))}}
+const bTypes=t=>String(t||'').split(',').flatMap(x=>x==='m4'?['dphc','dphr']:DLT[x]?[DLT[x]]:[]);
+function syncPlan(){if(!(C&&C.D.GEN)||typeof PLAN==='undefined')return;S.p=S.p||{};let ch=0;
+  PLAN.forEach(p=>{if(!String(p[6]).startsWith('b:'))return;const ks=bTypes(p[5]);if(!ks.length)return;
+    (p[4]||[]).forEach((t,i)=>{const ok=/^Vzor/.test(t)?ks.every(k=>gOf(k).v):/^Dílna/.test(t)?ks.every(k=>stars(k)>=2):/^Na čas/.test(t)?ks.every(k=>stars(k)>=3):false;const key=pKey(p,i);if(ok&&!S.p[key]){S.p[key]=true;ch=1}})});
+  if(ch)save()}
+function refresh(){if(!(C&&C.D.GEN))return;syncPlan();if(typeof plan==='function')plan();else paint()}
+function paint(){if(!(C&&C.D.GEN))return;const rd=$('dlReady');if(rd)rd.innerHTML=readyHTML();const h=$('dlHomeT');if(h){const w=weak()[0],cp=typeof curPlan==='function'?curPlan():null;h.textContent=w?'Procvič: '+label(w)+' – tady nejvíc chybuješ':'Dnes: '+label(keyFor(cp&&cp[5]))}}
 function autoBlock(){if(!(C&&C.D.GEN))return;BLOCKS.forEach(b=>{if(S.bd&&S.bd[b[1]])return;const ks=b[1].split(',').map(t=>t==='m4'?['dphc','dphr']:[DLT[t]]).flat().filter(Boolean);
   if(ks.length&&ks.every(k=>stars(k)>=2)){const id='b:'+b[1];if(typeof blockDone==='function'&&PLAN.some(p=>p[6]===id&&!p[7]))blockDone(id,true);else{S.bd=S.bd||{};S.bd[b[1]]=todayS;save()}}})}
 function startTimed(k){if(EX)endExam(true);ctype=k;$('dlType').value=k;hints=false;applyHints();randomCase();timed={sk:k,start:Date.now(),lim:LIMS[k]||8};clearInterval(tmT);tmT=setInterval(tickT,1000);guide()}
@@ -3137,8 +3144,8 @@ function open(k){if(!C||!C.D.GEN)return;showTab('dilna',true);if(!inited){inited
   if(k.startsWith('t:')){startTimed(k.slice(2));return}
   if(k==='auto'){k=autoKey();if(!SEL[k]&&k!=='exam')k='mix'}
   if(SEL[k]||k==='mix'){if(EX)endExam(true);stopTimed();ctype=k;$('dlType').value=k;autoHints();randomCase()}else ensure()}
-const keyFor=g=>{g=String(g||'');if(g==='pis')return 'exam';const t=g.split(',').map(x=>DLT[x]).find(Boolean);return t||'mix'};
-return {open,ensure,refresh,label,weak,keyFor,drill,readyHTML,ready,postupHTML,stars,starH,TOP,ORDER,G,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
+const keyFor=g=>{g=String(g||'');if(g==='pis')return 'exam';const ks=bTypes(g);return ks.find(k=>stars(k)<2)||ks[0]||'mix'};
+return {open,ensure,refresh,paint,syncPlan,bTypes,label,weak,keyFor,drill,readyHTML,ready,postupHTML,stars,starH,TOP,ORDER,G,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
 })();
 
 /* ---------- napojení na Učebnu ---------- */
@@ -3163,8 +3170,10 @@ const STEPL={read:[['Číst','výpisky k tématu'],['Vzor','vyřešený příkla
   out.forEach(p=>{if(p[3]==='Ráno před testem')p[4]=['Drily: Zaokrouhlovačka a Uplatní se? (5 min).','Čísla nazpaměť: jedno kolo v Učení → Čísla.','S sebou: tabulky, kalkulačka, papír, psací potřeby.']});
   if(new Date().getHours()>=19){const tm=new Date(pD(todayS).getTime()+864e5),tmS=fD(tm);if(tmS<b)out.forEach(p=>{if(p[0]===todayS&&!p[7]&&String(p[6]).startsWith('b:'))p[0]=tmS})}
   const w=DL.weak()[0],f=out.find(p=>!p[7]&&p[5]!=='pis');if(w&&f)f[4]=f[4].concat([`Navíc: 2× ${DL.label(w)} v Dílně – tady zatím nejvíc chybuješ.`]);return out}}
-{const _pl=plan;plan=function(){_pl();if(!(C&&C.D.GEN))return;document.querySelectorAll('#pgrid .pd').forEach((el,j)=>{const p=PLAN[j],pb=el.querySelector('.pbt');if(p&&pb&&!pb.querySelector('[data-dl]')&&p[5]!=='pis')pb.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-dl="${DL.keyFor(p[5])}">Do dílny</button>`)});
-  DL.refresh()}}
+{const _pl=plan;plan=function(){if(C&&C.D.GEN)DL.syncPlan();_pl();if(!(C&&C.D.GEN))return;document.querySelectorAll('#pgrid .pd').forEach((el,j)=>{const p=PLAN[j],pb=el.querySelector('.pbt');if(p&&pb&&!pb.querySelector('[data-dl]')&&p[5]!=='pis')pb.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-dl="${DL.keyFor(p[5])}">Do dílny</button>`);
+    const ks=DL.bTypes(p[5]);if(pb&&ks.length&&!el.querySelector('.dlpst'))pb.insertAdjacentHTML('beforebegin','<p class="dlpst">'+ks.map(k=>esc(DL.label(k))+' '+DL.starH(DL.stars(k))).join(' · ')+'</p>')});
+  DL.paint()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C&&C.D.GEN)DL.refresh()});
 {const _a=ansHTML;ansHTML=function(q,full){const h=_a(q,full);return C&&C.D.GEN&&DLT[q[1]]?h+`<div class="dltry"><button class="pill" data-dl="${DLT[q[1]]}">Zkusit podobný s jinými čísly →</button></div>`:h}}
 document.addEventListener('click',e=>{const v=e.target.closest('[data-vzor]');if(v){go(v.dataset.vzor);return}const d=e.target.closest('[data-dr]');if(d){if(!(C&&C.D.GEN))return;showTab('dilna',true);DL.drill(d.dataset.dr);return}
   const b=e.target.closest('[data-dl]');if(!b)return;const dg=b.closest('dialog');if(dg)dg.close();DL.open(b.dataset.dl)});
