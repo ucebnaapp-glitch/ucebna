@@ -2978,7 +2978,8 @@ function progress(win){
     msg=ok?' Na čas zvládnuto ('+mmss(sec)+') ★★★':win?' Správně, ale za '+mmss(sec)+' (limit '+timed.lim+' min). Zkus to znovu rychleji.':''}
   else if(hints){if(win){g.h=Math.min(2,(g.h||0)+1);if(g.h>=2&&!g.n2&&SEL[ctype]){hints=false;applyHints();msg=' Teď zkus další bez nápověd.'}}}
   else{if(win){g.nb=1;g.n=(g.n||0)+1;if(g.n>=2&&!g.n2){g.n2=1;msg=' 2× po sobě bez nápověd ★★'}}else g.n=0}
-  save();autoBlock();guide();return msg}
+  save();autoBlock();guide();refresh();return msg}
+function refresh(){if(!(C&&C.D.GEN))return;const rd=$('dlReady');if(rd)rd.innerHTML=readyHTML();const h=$('dlHomeT');if(h){const w=weak()[0],cp=typeof curPlan==='function'?curPlan():null;h.textContent=w?'Procvič: '+label(w)+' – tady nejvíc chybuješ':'Dnes: '+label(keyFor(cp&&cp[5]))}}
 function autoBlock(){if(!(C&&C.D.GEN))return;BLOCKS.forEach(b=>{if(S.bd&&S.bd[b[1]])return;const ks=b[1].split(',').map(t=>t==='m4'?['dphc','dphr']:[DLT[t]]).flat().filter(Boolean);
   if(ks.length&&ks.every(k=>stars(k)>=2)){const id='b:'+b[1];if(typeof blockDone==='function'&&PLAN.some(p=>p[6]===id&&!p[7]))blockDone(id,true);else{S.bd=S.bd||{};S.bd[b[1]]=todayS;save()}}})}
 function startTimed(k){if(EX)endExam(true);ctype=k;$('dlType').value=k;hints=false;applyHints();randomCase();timed={sk:k,start:Date.now(),lim:LIMS[k]||8};clearInterval(tmT);tmT=setInterval(tickT,1000);guide()}
@@ -3135,12 +3136,12 @@ function open(k){if(!C||!C.D.GEN)return;showTab('dilna',true);if(!inited){inited
   if(k==='auto'){const cp=typeof curPlan==='function'?curPlan():null;const w=weak();k=w[0]||(cp&&keyFor(cp[5]))||ctype}
   if(SEL[k]||k==='mix'){if(EX)endExam(true);stopTimed();ctype=k;$('dlType').value=k;autoHints();randomCase()}else ensure()}
 const keyFor=g=>{g=String(g||'');if(g==='pis')return 'exam';const t=g.split(',').map(x=>DLT[x]).find(Boolean);return t||'mix'};
-return {open,ensure,label,weak,keyFor,drill,readyHTML,ready,postupHTML,stars,starH,TOP,ORDER,G,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
+return {open,ensure,refresh,label,weak,keyFor,drill,readyHTML,ready,postupHTML,stars,starH,TOP,ORDER,G,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
 })();
 
 /* ---------- napojení na Učebnu ---------- */
 TABS.push('dilna');
-{const _st=showTab;showTab=function(t,scroll){if(t==='dilna'&&!(C&&C.D.GEN))t='prehled';_st(t,scroll);if(t==='dilna')DL.ensure()}}
+{const _st=showTab;showTab=function(t,scroll){if(t==='dilna'&&!(C&&C.D.GEN))t='prehled';_st(t,scroll);if(t==='dilna')DL.ensure();if(t==='prehled')DL.refresh()}}
 const STEPL={read:[['Číst','výpisky k tématu'],['Vzor','vyřešený příklad + postup v kostce']],abcd:[['Procvičit','ABCD a víc možností'],['Čísla','co v tabulce nemáš']],open:[['Psát','otevřené odpovědi jako v testu'],['Počítat','Dílna: s nápovědou → bez → na čas']]};
 {const _oc=openCourse;openCourse=function(id){
   if(id==='czu-sasd-p'&&typeof S!=='undefined'){}
@@ -3161,8 +3162,7 @@ const STEPL={read:[['Číst','výpisky k tématu'],['Vzor','vyřešený příkla
   if(new Date().getHours()>=19){const tm=new Date(pD(todayS).getTime()+864e5),tmS=fD(tm);if(tmS<b)out.forEach(p=>{if(p[0]===todayS&&!p[7]&&String(p[6]).startsWith('b:'))p[0]=tmS})}
   const w=DL.weak()[0],f=out.find(p=>!p[7]&&p[5]!=='pis');if(w&&f)f[4]=f[4].concat([`Navíc: 2× ${DL.label(w)} v Dílně – tady zatím nejvíc chybuješ.`]);return out}}
 {const _pl=plan;plan=function(){_pl();if(!(C&&C.D.GEN))return;document.querySelectorAll('#pgrid .pd').forEach((el,j)=>{const p=PLAN[j],pb=el.querySelector('.pbt');if(p&&pb&&!pb.querySelector('[data-dl]')&&p[5]!=='pis')pb.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-dl="${DL.keyFor(p[5])}">Do dílny</button>`)});
-  const rd=$('dlReady');if(rd)rd.innerHTML=DL.readyHTML();
-  const h=$('dlHome');if(h){const w=DL.weak()[0],cp=curPlan();$('dlHomeT').textContent=w?`Procvič: ${DL.label(w)} – tady nejvíc chybuješ`:`Dnes: ${DL.label(DL.keyFor(cp&&cp[5]))}`}}}
+  DL.refresh()}}
 {const _a=ansHTML;ansHTML=function(q,full){const h=_a(q,full);return C&&C.D.GEN&&DLT[q[1]]?h+`<div class="dltry"><button class="pill" data-dl="${DLT[q[1]]}">Zkusit podobný s jinými čísly →</button></div>`:h}}
 document.addEventListener('click',e=>{const v=e.target.closest('[data-vzor]');if(v){go(v.dataset.vzor);return}const d=e.target.closest('[data-dr]');if(d){if(!(C&&C.D.GEN))return;showTab('dilna',true);DL.drill(d.dataset.dr);return}
   const b=e.target.closest('[data-dl]');if(!b)return;const dg=b.closest('dialog');if(dg)dg.close();DL.open(b.dataset.dl)});
