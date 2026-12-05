@@ -202,6 +202,7 @@ body.home .cnav{display:none!important}body:not(.home) .hnav{display:none!import
     <button data-tab="prehled"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Přehled</button>
     <button data-tab="uceni"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Učení</button>
     <button data-tab="hry"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Hry</button>
+    <button data-tab="dilna" hidden><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>Dílna</button>
     <button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plán</button>
     <button data-tab="tahaky"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Taháky</button>
   </nav>
@@ -298,6 +299,7 @@ body.home .search,body.home .sicon{visibility:hidden}
   <button class="xpstrip" data-xp aria-label="Body, úrovně a odznaky"></button>
   <div class="tdask" id="tdask" hidden><div><b>Kdy píšeš test?</b><p>Nastav si datum a appka ti podle něj rozplánuje učení den po dni.</p></div><div class="tdf"><input type="date" id="tdin" aria-label="Datum testu"><button class="pill" id="tdok">Uložit a naplánovat</button></div><p class="tdmsg" id="tdmsg"></p></div>
   <button class="cont" id="cont"><span class="ci"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><small id="contS">Pokračovat v učení</small><b id="contT"></b></div><span class="go">Pokračovat →</span></button>
+  <button class="cont dlhome" id="dlHome" data-dl="auto" hidden><span class="ci"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><div><small>Daňová dílna · krok za krokem s kalkulačkou</small><b id="dlHomeT">Spočítej příklad</b></div><span class="go">Do dílny →</span></button>
 <style>
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .stats .row2{display:contents}
@@ -511,8 +513,8 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 <section id="hry" hidden>
   <h1 class="ttl">Hry a opakování</h1>
   <div id="gmenu" class="games">
-    <button class="game b" data-game="zap" data-ex="zap" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h6M26 24h6M16 32h6M26 32h6"/></svg><b>Zápočet nanečisto</b><small>4 příklady za 30 minut, výsledky až na konci</small></button>
-    <button class="game y" data-game="gen" data-ex="gen" hidden><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0 1 28-10M40 24a16 16 0 0 1-28 10"/><path d="M36 6v8h-8M12 42v-8h8"/></svg><b>Příklady s novými čísly</b><small>Mzda, OSVČ, DPH, pozemky, stavby – kolikrát chceš</small></button>
+    <button class="game b" data-dl="exam" data-ex="zap" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h6M26 24h6M16 32h6M26 32h6"/></svg><b>Zápočet nanečisto</b><small>4 příklady za 30 minut v Dílně, výsledky až na konci</small></button>
+    <button class="game y" data-dl="mix" data-ex="gen" hidden><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0 1 28-10M40 24a16 16 0 0 1-28 10"/><path d="M36 6v8h-8M12 42v-8h8"/></svg><b>Daňová dílna</b><small>10 typů příkladů, každý krok zvlášť, nápověda ke každé chybě</small></button>
     <button class="game b" data-game="pis" data-ex="mc" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h16M16 32h9"/></svg><b>Písemka nanečisto</b><small>30 ABCD ze všech okruhů, 18 bodů na postup</small></button>
     <button class="game y" data-go="ustni" data-ex="oral" hidden><svg viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 7v-7H8z"/><path d="M16 18h16M16 24h10"/></svg><b>Ústní nanečisto</b><small>Vylosuj 2 pojmy a vysvětli je podle kostry</small></button>
     <button class="game p" data-game="quick"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 5M20 4h8"/></svg><b>Rychlé opakování</b><small>5 minut, mix toho, co ti zatím nejde</small></button>
@@ -537,6 +539,289 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 .prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
 .prin div{background:var(--card);border-radius:16px;padding:14px 16px;font-size:15px}.prin b{display:block}
 </style>
+<style>
+#dilna{--ok:#d6e7c4;--okc:#2f6b2a;--badb:#f8d3e2;--badc:#a3264f}
+.dlhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+.dlhead .ttl{margin:0}.dlhead p{margin:4px 0 0}
+.dlcnt{display:flex;gap:8px}.dlcnt div{background:var(--card);border-radius:14px;padding:6px 14px;text-align:center;min-width:72px}
+.dlcnt b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.dlcnt small{font-size:12px;color:var(--mut)}
+.dlbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.dlsel{display:inline-flex;align-items:center;min-height:44px;border-radius:99px;background:var(--k);color:var(--kt);padding-left:16px;font-weight:600;font-size:14px}
+.dlsel span{opacity:.7}
+.dlsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 38px 0 8px;cursor:pointer;max-width:250px}
+.dlsel select option,.dlsel select optgroup{color:#151515;background:#fff}
+.dlsp{flex:1}
+.dlsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;user-select:none;padding:0 4px}
+.dlsw input{position:absolute;opacity:0;width:1px;height:1px}
+.dlsw i{position:relative;width:40px;height:24px;border-radius:99px;background:var(--line);transition:background .2s;flex:none}
+.dlsw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:0 1px 2px #0003;transition:transform .2s}
+.dlsw input:checked+i{background:var(--good)}.dlsw input:checked+i::after{transform:translateX(16px)}
+.dlsw input:focus-visible+i{outline:3px solid #e07bb5;outline-offset:2px}
+.dlzad{border-radius:22px;padding:16px 20px;margin-bottom:14px;color:#151515}
+.dlzad>small{font-size:12px;font-weight:700;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
+.dlbig{font-size:clamp(21px,3cqi,28px);font-weight:700;line-height:1.15;margin:2px 0 6px}
+.dlfacts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.dlfacts>span:has(.xtask){flex-basis:100%}.dlfacts .xtask{display:block;margin-top:6px;background:#ffffff8c;border-radius:12px;padding:8px 12px}
+.dldata{margin-top:12px;background:#fffdf8;border-radius:16px;padding:10px 14px;font-size:14.5px}
+.dldata ul{margin:8px 0 2px;padding-left:20px;columns:2 320px;column-gap:32px}.dldata li{margin:2px 0;break-inside:avoid}
+.dldl{columns:2 280px;column-gap:32px;font-variant-numeric:tabular-nums}
+.dldl .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed #15151530;break-inside:avoid}
+.dldl .r span{overflow-wrap:anywhere}.dldl .r b{white-space:nowrap;flex:none}.dldl .r.vy{font-weight:700;color:#2b4f99}.dldl .r.sum{font-weight:700;border-bottom:0}
+.dldl.months{columns:4 140px}
+.dlwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:"main calc" "main vals";grid-template-rows:auto 1fr;gap:14px 18px;align-items:start}
+.dlmain{grid-area:main;min-width:0}
+.dlsheet{display:grid;gap:8px}
+.dlrow{display:grid;grid-template-columns:36px minmax(0,1fr) 168px;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);cursor:pointer;transition:border-color .15s}
+.dlrow .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700;font-size:15px}
+.dlrow .tx{display:grid;gap:1px;min-width:0}.dlrow .tx b{font-weight:600;font-size:15.5px;line-height:1.3}
+.dlrow .h{font-size:13px;color:var(--mut);line-height:1.35}
+.dlrow .fb{display:none;font-size:13.5px;font-weight:600;line-height:1.35;margin-top:2px}
+.dlrow input,.dlrow select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;font-size:17px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.dlrow select{text-align:left;font-size:15px}
+.dlrow input.pv::placeholder{color:var(--mut);font-style:italic;opacity:1}
+.dlrow.act{border-color:var(--ink)}.dlrow.act .n{background:var(--k);color:var(--kt)}
+.dlrow.final{background:var(--k);color:var(--kt);border-color:var(--k)}.dlrow.final .h{color:inherit;opacity:.7}.dlrow.final .n{background:var(--y);color:#151515}
+.dlrow.final input,.dlrow.final select{background:var(--paper);color:var(--ink);border-color:transparent}
+.dlrow.ok,.dlrow.bad,.dlrow.sol{color:#151515}.dlrow.ok .h,.dlrow.bad .h,.dlrow.sol .h{display:none}
+.dlrow.ok{background:var(--ok);border-color:var(--okc)}.dlrow.ok .n{background:var(--okc);color:#fff}
+.dlrow.bad{background:var(--badb);border-color:var(--badc)}.dlrow.bad .n{background:var(--badc);color:#fff}
+.dlrow.sol{background:var(--b);border-color:#5a77b5}.dlrow.sol .n{background:#2b4f99;color:#fff}
+.dlrow.bad .fb,.dlrow.sol .fb,.dlrow.okn .fb{display:block}
+.dlrow.ok .fb{color:var(--okc)}.dlrow.bad .fb{color:var(--badc)}.dlrow.sol .fb{color:#1d3d7a}
+.dlrow.ok input,.dlrow.bad input,.dlrow.sol input,.dlrow.ok select,.dlrow.bad select,.dlrow.sol select{background:#fffdf8;color:#151515;border-color:transparent}
+#dilna.nohints .dlrow .h{display:none}
+.dlscore{min-height:24px;margin:10px 0 0 4px;font-weight:600}.dlscore.ok{color:var(--good)}.dlscore.bad{color:var(--bad)}
+.dlown{margin-top:12px;background:var(--card);border-radius:18px;padding:10px 16px}
+.dlown summary{cursor:pointer;font-weight:600;min-height:30px;display:flex;align-items:center}
+.dlform{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0 4px}
+.dlform label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.dlform input[type=text],.dlform select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:6px 12px;font-size:16px;color:var(--ink)}
+.dlform .chk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:14px}
+.dlform .chk input{width:20px;height:20px;accent-color:#151515}
+.dlcalc{grid-area:calc;background:var(--side);color:#fff;border-radius:22px;padding:12px}
+.dlct{display:flex;align-items:center;justify-content:space-between;margin:0 4px 6px}.dlct h3{font-size:17px}
+.dlct .tgt{font-size:13px;opacity:.7}
+.dlct .x{display:none;min-height:36px;border-radius:99px;border:1.5px solid #fff6;background:transparent;color:#fff;padding:0 12px;font-weight:600;font-size:13px}
+.dltape{list-style:none;margin:0 0 6px;padding:0 6px;font-size:12.5px;color:#bdb6a8;min-height:16px;max-height:58px;overflow:auto;text-align:right;font-variant-numeric:tabular-nums}
+.dltape li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dldisp{background:#fffdf8;color:#151515;border-radius:14px;padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+.dldisp .e{font-size:13px;color:#6d685d;min-height:19px;overflow-wrap:anywhere}.dldisp .r{font-size:26px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.dlcalc button{border:0;border-radius:12px;min-height:42px;font-size:18px;font-weight:600;background:#2c2b28;color:#fff}
+.dlcalc button:active{transform:translateY(1px)}
+.dlquick,.dlrnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px;margin-top:8px}.dlquick[hidden]{display:none}
+.dlquick button{background:var(--o);color:#151515;font-size:12.5px;min-height:34px;white-space:nowrap;padding:0 4px}
+.dlrnd{grid-template-columns:repeat(4,minmax(0,1fr))}.dlrnd button{background:var(--b);color:#151515;font-size:13px;min-height:34px}
+.dlkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.dlkeys .op{background:var(--y);color:#151515}.dlkeys .fn{background:#4a4843}.dlkeys .eq{background:var(--p);color:#151515}
+.dlcalc .ins{width:100%;margin-top:8px;background:var(--y);color:#151515;font-size:15px;min-height:44px}
+.dlcalc .ins:disabled{opacity:.45;cursor:not-allowed}
+.dlvals{grid-area:vals;background:var(--card);border-radius:20px;padding:10px 16px}
+.dlvals summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.dlvals table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.dlvals td{padding:4px 0;border-bottom:1px dashed var(--line);vertical-align:top}.dlvals td+td{text-align:right;font-weight:700;padding-left:8px;white-space:nowrap}
+.dlvals p{font-size:12.5px;color:var(--mut);margin:8px 0 4px}
+#dilna.nohints .dlvals{display:none}
+.dlfab{display:none}
+.dlex{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--k);color:var(--kt);border-radius:20px;padding:10px 12px;margin-bottom:14px}
+.dlex[hidden]{display:none}
+.dlex .l{display:grid;line-height:1.25}.dlex .l b{font-size:17px}.dlex .l span{font-size:12px;opacity:.7}
+.dlext{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.dlext button{min-height:40px;border-radius:99px;border:1.5px solid currentColor;background:transparent;color:inherit;padding:0 14px;font-weight:600;font-size:14px}
+.dlext button[aria-current=true]{background:var(--y);color:#151515;border-color:var(--y)}
+.dlext button.filled:not([aria-current=true])::after{content:" ✓"}
+.dlex .t{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.dlex.warn .t{color:var(--p)}
+.dlex .pill{background:var(--kt);color:var(--k)}.dlex .pill.ghost{background:transparent;color:inherit}
+#dilna.exam .dlhide{display:none!important}
+.dltry{margin-top:12px}
+#dilna dialog{border:0;border-radius:24px;padding:20px 22px;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 24px));max-height:86vh;box-shadow:0 20px 60px #0005}
+#dilna dialog::backdrop{background:#1514128f}
+#dilna dialog h3{font-size:24px;margin-bottom:8px}#dilna dialog h4{font-size:15px;margin:16px 0 8px}
+.dlact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+.dleb{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,140px) 40px;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.dleb .bar{height:12px;border-radius:99px;background:var(--card);overflow:hidden}.dleb .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.dleb b{text-align:right;font-variant-numeric:tabular-nums}
+.dltops{margin:0;padding-left:20px;font-size:14px}.dltops li{margin:4px 0}
+.dlweak{background:var(--p);color:#151515;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dlweak .pill{background:#121212;color:#fff}
+.dlsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.dlsum div{border-radius:16px;padding:10px;text-align:center;display:grid;color:#151515}.dlsum b{font-size:24px}.dlsum span{font-size:12.5px}
+.dlover{background:var(--p);color:#151515;border-radius:12px;padding:8px 12px;font-weight:600}
+#dlTabDr{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(500px,100vw);border-radius:24px 0 0 24px;padding:0;display:none;flex-direction:column}
+#dlTabDr[open]{display:flex}
+#dlTabDr .tdh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 10px;background:var(--k);color:var(--kt)}
+#dlTabDr .tdh small{display:inline-block;font-size:12px;font-weight:700;background:var(--y);color:#151515;border-radius:99px;padding:2px 10px;margin-bottom:4px}
+#dlTabDr .tdh h3{margin:0;color:inherit}#dlTabDr .tdh .pill{background:var(--kt);color:var(--k)}
+#dlTabDr .tnav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line)}
+#dlTabDr .tnav a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--paper)}
+#dlTabDr .tbd{overflow:auto;padding:4px 18px 30px;flex:1}
+#dlTabDr h4{margin:18px 0 6px;font-size:16px}
+.dltt{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35}
+.dltt th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:4px 0;border-bottom:1.5px solid var(--ink)}
+.dltt td{padding:6px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.dltt th+th,.dltt td+td{text-align:right;white-space:nowrap;padding-left:12px}.dltt td+td{font-weight:700;font-variant-numeric:tabular-nums}
+.dltt small{color:var(--mut);font-size:12px}
+.dlmiss{margin-top:18px;background:var(--y);color:#151515;border-radius:16px;padding:6px 14px 10px}.dlmiss p{font-size:13.5px;margin:6px 0}
+.cont.dlhome{background:var(--y);color:#151515;margin-top:12px}.cont.dlhome small{color:#151515a6}.cont.dlhome .ci{background:#151515}.cont.dlhome .ci svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.cont.dlhome span.go{background:#151515;color:#fff}
+@container (max-width:819px){
+ .dlwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "vals" "calc";grid-template-rows:none}
+ .dlcalc{display:none;position:sticky;bottom:10px;z-index:15;max-height:78vh;overflow:auto;box-shadow:0 10px 40px #0006;width:100%;max-width:440px;justify-self:end}
+ #dilna.calc-on .dlcalc{display:block}.dlct .x{display:inline-block}
+ .dlfab{display:block;position:sticky;bottom:12px;z-index:14;justify-self:end;margin-left:auto;margin-top:12px;box-shadow:0 6px 20px #0004;background:var(--y)!important;color:#151515!important}
+ #dilna.calc-on .dlfab{display:none}
+}
+@container (max-width:560px){
+ .dlrow{grid-template-columns:30px minmax(0,1fr);gap:6px 10px;padding:10px}
+ .dlrow .n{width:28px;height:28px;font-size:13px}
+ .dlrow input,.dlrow select{grid-column:2}
+ .dlcnt div{min-width:56px;padding:5px 10px}.dlcnt b{font-size:18px}
+ .dlsp{display:none}
+ .dlsel{flex-basis:100%}.dlsel select{flex:1;max-width:none}
+ .dlbar{gap:6px}.dlbar .pill{min-height:40px;padding:4px 14px;font-size:14px}.dlsw{min-height:40px;font-size:13.5px}
+ .dlsel select{max-width:190px}
+ .dlex .l{flex-basis:100%}.dlext{flex-basis:100%;flex-wrap:nowrap}.dlext button{flex:1 1 0;padding:0 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dlsum b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.dlsw i,.dlsw i::after{transition:none}}
+</style>
+<section id="dilna" hidden>
+  <div class="dlhead">
+    <div><h1 class="ttl">Daňová dílna</h1><p class="tip" id="dlEy">Příklady krok za krokem · rok 2026</p></div>
+    <div class="dlcnt dlhide" aria-live="polite"><div><b id="dlOk">0</b><small>správně</small></div><div><b id="dlAll">0</b><small>celkem</small></div><div><b id="dlSt">0</b><small>série</small></div></div>
+  </div>
+  <div class="dlbar">
+    <label class="dlsel"><span>Typ</span><select id="dlType" aria-label="Typ příkladu"></select></label>
+    <button class="pill dlhide" id="dlNew">Nový příklad</button>
+    <button class="pill ghost dlhide" id="dlCheck">Zkontrolovat</button>
+    <button class="pill ghost dlhide" id="dlSol">Ukázat řešení</button>
+    <span class="dlsp"></span>
+    <label class="dlsw dlhide" title="Kontrolovat každé políčko hned po zadání"><input type="checkbox" id="dlInst" role="switch"><i aria-hidden="true"></i>Kontrola hned</label>
+    <label class="dlsw dlhide"><input type="checkbox" id="dlHints" role="switch" checked><i aria-hidden="true"></i>Nápovědy</label>
+    <button class="pill ghost" id="dlTabs" aria-haspopup="dialog">Tabulky</button>
+    <button class="pill ghost dlhide" id="dlErr" aria-haspopup="dialog">Moje chyby</button>
+  </div>
+  <div class="dlex" id="dlEx" hidden aria-label="Zápočet nanečisto">
+    <div class="l"><b>Zápočet nanečisto</b><span>4 příklady · 30 minut · tabulky a kalkulačka povoleny</span></div>
+    <div class="dlext" id="dlExTabs"></div>
+    <div class="t" aria-label="Zbývající čas">⏱ <span id="dlExT">30:00</span></div>
+    <button class="pill" id="dlExSub">Odevzdat</button><button class="pill ghost" id="dlExFull" hidden aria-pressed="false">Celý postup</button><button class="pill ghost" id="dlExQuit">Ukončit</button>
+  </div>
+  <div class="dlzad y" id="dlZad" aria-live="polite"><small>Zadání</small><div class="dlbig" id="dlBig">–</div><div class="dlfacts" id="dlFacts"></div><div class="dldata" id="dlData" hidden></div></div>
+  <div class="dlwrap">
+    <div class="dlmain">
+      <div class="dlsheet" id="dlSheet"></div>
+      <p class="dlscore" id="dlScore"></p>
+      <details class="dlown dlhide" id="dlOwn"><summary>Vlastní příklad mzdy nebo DPP (třeba ze cvičení)</summary>
+        <div class="dlform">
+          <label>Hrubá mzda / odměna<input type="text" id="dlOHM" inputmode="numeric" placeholder="48 967"></label>
+          <label>Počet dětí<select id="dlOK"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label class="chk"><input type="checkbox" id="dlOP" checked> Podepsané Prohlášení k dani</label>
+          <label class="chk"><input type="checkbox" id="dlOD"> Je to DPP</label>
+          <button class="pill" id="dlOwnGo">Spočítat</button>
+        </div>
+      </details>
+    </div>
+    <section class="dlcalc" id="dlCalc" aria-label="Kalkulačka">
+      <div class="dlct"><h3>Kalkulačka</h3><span class="tgt">vloží do kroku <b id="dlTgt">1</b></span><button type="button" class="x" id="dlCalcX">Zavřít</button></div>
+      <ol class="dltape" id="dlTape" aria-label="Historie výpočtů"></ol>
+      <div class="dldisp"><div class="e" id="dlExpr">&nbsp;</div><div class="r" id="dlRes">0</div></div>
+      <div class="dlquick" id="dlQuick"></div>
+      <div class="dlrnd" aria-label="Zaokrouhlení"><button type="button" data-q="up1">↑ Kč</button><button type="button" data-q="dn1">↓ Kč</button><button type="button" data-q="up100">↑ 100</button><button type="button" data-q="dn100">↓ 100</button></div>
+      <div class="dlkeys">
+        <button type="button" data-k="C" class="fn">C</button><button type="button" data-k="(" class="fn">(</button><button type="button" data-k=")" class="fn">)</button><button type="button" data-k="/" class="op">÷</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="*" class="op">×</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="-" class="op">−</button>
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="+" class="op">+</button>
+        <button type="button" data-k="0">0</button><button type="button" data-k=".">,</button><button type="button" data-k="B" class="fn" aria-label="Smazat znak">⌫</button><button type="button" data-k="=" class="eq">=</button>
+      </div>
+      <button type="button" class="ins" id="dlIns">Vložit do kroku</button>
+    </section>
+    <details class="dlvals" open><summary>Hodnoty 2026</summary><div id="dlVals"></div></details>
+    <button class="pill dlfab" id="dlFab" aria-controls="dlCalc">Kalkulačka</button>
+  </div>
+  <dialog id="dlErrDlg" aria-labelledby="dlErrH"><h3 id="dlErrH">Kde chybuješ nejčastěji</h3><div id="dlErrBody"></div>
+    <div class="dlact"><button class="pill ghost" id="dlErrClear">Vymazat přehled</button><button class="pill" data-close>Zavřít</button></div></dialog>
+  <dialog id="dlExDlg" aria-labelledby="dlExH"><h3 id="dlExH">Výsledek zápočtu nanečisto</h3><div id="dlExBody"></div>
+    <div class="dlact"><button class="pill ghost" id="dlExBack">Zpět k tréninku</button><button class="pill ghost" id="dlExAgain">Nový zápočet</button><button class="pill" id="dlExRev">Projít řešení</button></div></dialog>
+  <dialog id="dlTabDr" aria-labelledby="dlTabH">
+    <div class="tdh"><div><small>Povolená pomůcka na zápočet</small><h3 id="dlTabH">Tabulky 2026</h3></div><button class="pill" data-close>Zavřít</button></div>
+    <nav class="tnav"><a href="#dltb-slevy">Slevy</a><a href="#dltb-deti">Děti</a><a href="#dltb-limity">Limity</a><a href="#dltb-poz">Pozemky</a><a href="#dltb-stavby">Stavby</a><a href="#dltb-koef">Koeficienty</a></nav>
+    <div class="tbd">
+    <section id="dltb-slevy"><h4>Slevy na dani 2026</h4>
+    <table class="dltt"><thead><tr><th>Typ slevy</th><th>ročně</th><th>měsíčně</th></tr></thead><tbody>
+    <tr><td><b>Základní sleva na poplatníka</b></td><td>30 840</td><td>2 570</td></tr>
+    <tr><td><b>Sleva na manžela/manželku</b><br><small>poplatník žije ve společně hospodařící domácnosti s manželem/kou a vyživovaným dítětem, které nedovršilo 3 let, a manžel/ka nemá vlastní příjem přesahující 68 000 Kč za zdaňovací období (nezahrnují se dávky státní sociální podpory apod.)</small></td><td>24 840</td><td>nelze</td></tr>
+    <tr><td><b>Sleva na manželku/manžela ZTP/P</b></td><td>49 680</td><td>nelze</td></tr>
+    <tr><td>Invalidita I. a II. stupně</td><td>2 520</td><td>210</td></tr>
+    <tr><td>Invalidita III. stupně</td><td>5 040</td><td>420</td></tr>
+    <tr><td>Držitel průkazu ZTP/P</td><td>16 140</td><td>1 345</td></tr>
+    </tbody></table></section>
+    <section id="dltb-deti"><h4>Daňové zvýhodnění na děti 2026</h4>
+    <table class="dltt"><thead><tr><th>Dítě</th><th>ročně</th><th>měsíčně</th></tr></thead><tbody>
+    <tr><td><b>1. dítě</b></td><td>15 204</td><td>1 267</td></tr>
+    <tr><td><b>2. dítě</b></td><td>22 320</td><td>1 860</td></tr>
+    <tr><td><b>3. a další dítě</b></td><td>27 840</td><td>2 320</td></tr>
+    <tr><td>Dítě se ZTP/P (1., 2., 3. a další): dvojnásobek</td><td>30 408<br>44 640<br>55 680</td><td>2 534<br>3 720<br>4 640</td></tr>
+    <tr><td><b>Minimální bonus</b></td><td>100</td><td>50</td></tr>
+    </tbody></table></section>
+    <section id="dltb-limity"><h4>Mzdy a limity 2026</h4>
+    <table class="dltt"><tbody>
+    <tr><td>Průměrná mzda</td><td>48 967 Kč</td></tr>
+    <tr><td>3násobek průměrné mzdy</td><td>146 901 Kč</td></tr>
+    <tr><td>36násobek průměrné mzdy</td><td>1 762 812 Kč</td></tr>
+    <tr><td>Minimální mzda</td><td>22 400 Kč</td></tr>
+    <tr><td>6násobek minimální mzdy</td><td>134 400 Kč</td></tr>
+    <tr><td>36násobek minimální mzdy</td><td>806 400 Kč</td></tr>
+    <tr><td>Soc. pojištění: 48násobek průměrné mzdy</td><td>2 350 416 Kč</td></tr>
+    </tbody></table></section>
+    <section id="dltb-poz"><h4>Daň z pozemků: sazby</h4>
+    <table class="dltt"><tbody>
+    <tr><td>vybrané zemědělské pozemky (§ 6 odst. 1 písm. a)</td><td>1,35 %</td></tr>
+    <tr><td>trvalé travní porosty (§ 6 odst. 1 písm. b)</td><td>0,45 %</td></tr>
+    <tr><td>lesní pozemky</td><td>0,45 %</td></tr>
+    <tr><td>zemědělské zpevněné plochy (§ 6 odst. 2 písm. a)</td><td>1,80 Kč/m²</td></tr>
+    <tr><td>ostatní zpevněné plochy pozemku (§ 6 odst. 2 písm. b)</td><td>9,00 Kč/m²</td></tr>
+    <tr><td>stavební pozemky (§ 6 odst. 2 písm. c)</td><td>3,50 Kč/m²</td></tr>
+    <tr><td>nevyužitelné ostatní plochy (§ 6 odst. 2 písm. d)</td><td>0,08 Kč/m²</td></tr>
+    <tr><td>jiné plochy (§ 6 odst. 2 písm. e)</td><td>0,35 Kč/m²</td></tr>
+    <tr><td>vybrané ostatní plochy (§ 6 odst. 2 písm. f)</td><td>0,35 Kč/m²</td></tr>
+    <tr><td>zastavěné plochy a nádvoří (§ 6 odst. 2 písm. g)</td><td>0,35 Kč/m²</td></tr>
+    <tr><td>hospodářské lesy (cena pro základ)</td><td>3,80 Kč/m²</td></tr>
+    </tbody></table></section>
+    <section id="dltb-stavby"><h4>Daň ze staveb a jednotek: sazby</h4>
+    <table class="dltt"><tbody>
+    <tr><td>budovy obytného domu ve skupině obytných budov (§ 11 odst. 1 písm. a)</td><td>3,50 Kč/m²</td></tr>
+    <tr><td>jiné budovy ve skupině obytných budov, z výměry nad 16 m² zastavěné plochy (písm. b)</td><td>3,50 Kč/m²</td></tr>
+    <tr><td>budovy pro rodinnou rekreaci (písm. c)</td><td>11,00 Kč/m²</td></tr>
+    <tr><td>jiné budovy ve skupině rekreačních budov (písm. d)</td><td>3,50 Kč/m²</td></tr>
+    <tr><td>stavby a jednotky ve skupině garáží (písm. e)</td><td>14,50 Kč/m²</td></tr>
+    <tr><td>podnikání v zemědělské prvovýrobě, lesním nebo vodním hospodářství (písm. f)</td><td>3,50 Kč/m²</td></tr>
+    <tr><td>podnikání v průmyslu, stavebnictví, dopravě, energetice, ostatní zemědělské výrobě (písm. g)</td><td>18,00 Kč/m²</td></tr>
+    <tr><td>ostatní druhy podnikání (písm. h)</td><td>18,00 Kč/m²</td></tr>
+    <tr><td>ostatní zdanitelné stavby (písm. i)</td><td>11,00 Kč/m²</td></tr>
+    <tr><td>ostatní zdanitelné jednotky (písm. j)</td><td>3,50 Kč/m²</td></tr>
+    </tbody></table></section>
+    <section id="dltb-koef"><h4>Koeficienty</h4>
+    <table class="dltt"><tbody>
+    <tr><td><b>Koeficienty pro jednotky</b></td><td>1,20 nebo 1,22</td></tr>
+    <tr><td>obce do 1 000 obyvatel</td><td>1,0</td></tr>
+    <tr><td>nad 1 000 do 6 000 obyvatel</td><td>1,4</td></tr>
+    <tr><td>nad 6 000 do 10 000 obyvatel</td><td>1,6</td></tr>
+    <tr><td>nad 10 000 do 25 000 obyvatel</td><td>2,0</td></tr>
+    <tr><td>nad 25 000 do 50 000 obyvatel</td><td>2,5</td></tr>
+    <tr><td>nad 50 000 obyvatel, statutární města, Františkovy Lázně, Luhačovice, Poděbrady, Mariánské Lázně</td><td>3,5</td></tr>
+    <tr><td>Praha</td><td>4,5</td></tr>
+    <tr><td>chráněné krajinné oblasti a zóny národních parků</td><td>2</td></tr>
+    <tr><td>Inflační koeficient</td><td>1,0</td></tr>
+    <tr><td>Místní koeficient: zemědělské pozemky, travní porosty, nevyužitelné plochy</td><td>0,5–1,5</td></tr>
+    <tr><td>Místní koeficient ostatní (vyhláška obce, na 1 desetinné místo)</td><td>0,5–5,0</td></tr>
+    </tbody></table></section>
+    <section class="dlmiss"><h4>Co v tabulkách není (musíš umět nazpaměť)</h4>
+    <p>Pojistné zaměstnance 7,1 % (sociální) a 4,5 % (zdravotní = 1/3 z 13,5 %) · sazba daně 15 % / 23 % · DPP limit 12 000 Kč · paušály 80 / 60 / 40 / 30 % · odpočty (hypotéka, spoření na stáří, krev 3 000) · DPPO 21 %, dary, sleva 18 000 / 60 000 · DPH 21 % / 12 %, 10 000 Kč, registrace 2 000 000 / 2 536 500 · +1,40 Kč za další podlaží · kdy se koeficient obce použije · všechna zaokrouhlení.</p>
+    <p><small>Přepsáno z tabulek ze cvičení (tabulky.docx).</small></p></section>
+    </div>
+  </dialog>
+</section>
+
 <section id="plan" hidden>
   <h1 class="ttl" id="pttl">Plán</h1>
   <div class="tdrow"><span>Test píšeš <b id="tdnow"></b> – plán jde podle toho, co máš hotové. Co jsi nestihl, rozloží se do zbylých dnů.</span><div class="tdf"><input type="date" id="tdin2" aria-label="Změnit datum testu"><button class="pill" id="tdok2">Změnit a přepočítat</button></div><p class="tdmsg" id="tdmsg2"></p></div>
@@ -1055,7 +1340,7 @@ const COURSES=[
    FORMULA:'pojem jednou větou → definice a zákon (§) → prvky / znaky → druhy → čísla pro rok 2026 → příklad z praxe. Za každou otázku 1 bod, za neúplnou 0,5.',
    MORNING:['Taháky: srovnání pojmů, které se pletou (přímé × nepřímé, poplatník × plátce…).','Kartičky s čísly 2026 – slevy, sazby, limity.']})},
  {id:'czu-sasd-p',grp:'czu',kind:'kap',upd:'2026-12-05',subj:'SASD',subjName:'Systém a správa daní',title:'Zápočet – příklady',short:'SASD – příklady',
-  desc:'Zápočet: 4 příklady za 30 minut – variace na příklady ze cvičení. Všechny příklady vyřešené krok za krokem + generátor nových.',test:'2026-12-15',start:'2026-12-05',key:'czu-sasd-p-v1',doc:'sasdp',col:'p',
+  desc:'Zápočet: 4 příklady za 30 minut – variace na příklady ze cvičení. Všechny příklady ze cvičení vyřešené krok za krokem + Daňová dílna s neomezeně novými příklady.',test:'2026-12-15',start:'2026-12-05',key:'czu-sasd-p-v1',doc:'sasdp',col:'p',
   D:Object.assign(C_SASD_P,{DIA:[],TLK:[],BLOCKS:SASD_P_BLOCKS,
    SH:{e1:'mzda',e2:'DPP',e3:'roční zúčtování',m1:'OSVČ § 7',m2:'přiznání',m3:'DPPO',m4:'DPH',x1:'pozemky',x2:'stavby'},
    GR:[['Zaměstnanci',['e1','e2','e3']],['Podnikatelé a DPH',['m1','m2','m3','m4']],['Daň z nemovitých věcí',['x1','x2']]],
@@ -1101,7 +1386,7 @@ const hello=()=>{const h=now.getHours(),n=name();return (h<10?'Dobré ráno':h<1
 /* ===== sync (claude db, per-user private, doc per course) ===== */
 let ref=null,dbx=null,uid=null,unsub=null,pushT=null,writing=false,again=false,lastJ='',tmS=null;
 function syncUI(st){if(typeof auth==='function'&&auth()&&!dbx){cloudUI(cloudSt);return}const el=$('sync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Synchronizováno mezi zařízeními':st==='wait'?'Synchronizuji…':st==='slow'?'Server zatím neodpovídá – ukládám v zařízení':'Pokrok se ukládá jen v tomto zařízení'}
-const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0});
+const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null});
 function mergeObj(L,R){
   L=Object.assign(blank(),L||{});if(!R||typeof R!=='object')return L;
   const le=L.ep||0,re=R.ep||0;
@@ -1115,7 +1400,7 @@ function mergeObj(L,R){
   const mc={...(R.mc||{})};Object.entries(L.mc||{}).forEach(([k,v])=>{if(!mc[k]||v[1]>mc[k][1])mc[k]=v});L.mc=mc;
   const rx=Array.isArray(R.ex)?R.ex:[];if(rx.length>(L.ex||[]).length||(rx.length===(L.ex||[]).length&&newer))L.ex=rx;
   if((newer||!L.last)&&R.last)L.last=R.last;if(R.testSet&&(newer||!L.testSet)){L.test=R.test;L.start=R.start;L.testSet=1}
-  if(!L.start&&R.start)L.start=R.start;L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;L.u=Math.max(L.u||0,R.u||0);return L;
+  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;L.u=Math.max(L.u||0,R.u||0);return L;
 }
 function merge(R){S=mergeObj(S,R)}
 let synced=false;
@@ -1686,77 +1971,6 @@ function ustniPool(){const n=(C.D.EXAM&&(C.D.EXAM.oral||C.D.EXAM.open))||2;const
 function bdMig(){if(!S.bd)return;const keys=new Set(BLOCKS.map(b=>b[1]));Object.keys(S.bd).forEach(k=>{if(keys.has(k))return;const parts=k.split(',');
   BLOCKS.forEach(b=>{if(!S.bd[b[1]]&&b[1].split(',').every(t=>parts.includes(t)))S.bd[b[1]]=S.bd[k]})})}
 
-/* ===== SASD: generátor příkladů s novými čísly + zápočet nanečisto ===== */
-const gR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const gPick=a=>a[Math.floor(Math.random()*a.length)];
-const gFix=x=>Math.round(x*1e6)/1e6;
-const gUp=x=>Math.ceil(gFix(x)),gDown=x=>Math.floor(gFix(x));
-const gR2=x=>Math.round(gFix(x)*100)/100;
-const fK=(n,d)=>Number(n).toLocaleString('cs-CZ',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const OBCE=[[800,1.0],[3200,1.4],[8000,1.6],[14000,2.0],[31000,2.5],[72000,3.5]];
-const GEN={
- mzda(){const HM=gR(16000,95000),k=gPick([0,0,1,2,3]);const SP=gUp(HM*0.071),ZPS=gUp(HM*0.045),base=Math.ceil(HM/100)*100,zal=gUp(base*0.15);
-  const sl=Math.min(2570,zal),po=zal-sl,zvs=[1267,1860,2320].map((v,i)=>i<k?(i>=2?2320:v):0).slice(0,Math.max(k,0)),zv=[1267,1860,2320,2320].slice(0,k).reduce((a,b)=>a+b,0);
-  let dan=po-zv,bon=0;if(dan<0){bon=-dan;dan=0;if(bon<50)bon=0}const net=HM-SP-ZPS-dan+bon;
-  return{t:'Mzda',q:`Zaměstnanec má v měsíci (rok 2026) hrubou mzdu ${fK(HM)} Kč. Podepsal prohlášení k dani, uplatňuje slevu na poplatníka${k?` a daňové zvýhodnění na ${k} ${k===1?'dítě':'děti'}`:''}. Vypočti čistou mzdu.`,ask:'Čistá mzda (Kč)',ans:net,tol:0.5,
-   steps:[`Sociální pojištění 7,1 %: ${fK(HM)} × 0,071 = ${fK(gFix(HM*0.071),2)} → ${fK(SP)} Kč`,`Zdravotní pojištění 4,5 %: ${fK(HM)} × 0,045 = ${fK(gFix(HM*0.045),2)} → ${fK(ZPS)} Kč`,`Základ zálohy (stovky nahoru): ${fK(base)} Kč`,`Záloha 15 %: ${fK(zal)} Kč`,`Po slevě 2 570 Kč: ${fK(po)} Kč`,...(k?[`Zvýhodnění na děti: ${fK(zv)} Kč → ${bon?`záloha 0 Kč, bonus ${fK(bon)} Kč`:`záloha ${fK(dan)} Kč`}`]:[]),`Čistá mzda: ${fK(HM)} − ${fK(SP)} − ${fK(ZPS)} − ${fK(dan)}${bon?` + ${fK(bon)}`:''} = ${fK(net)} Kč`]}},
- osvc(){const [pct,lim,lab]=gPick([[80,1600000,'řemeslná živnost (80 %)'],[60,1200000,'neřemeslná živnost (60 %)'],[40,800000,'činnost s paušálem 40 % (např. tlumočník)']]);
-  const P=gR(25,180)*10000+gR(0,99)*10;const V=Math.min(gR2(P*pct/100),lim);const DZD=P-V;const kr=gPick([0,0,1,2,3]),ur=gPick([0,0,gR(5,60)*1000]);const nc=kr*3000+ur;
-  const ZD=Math.max(0,Math.floor((DZD-nc)/100)*100);const dan=gUp(ZD*0.15),po=Math.max(0,dan-30840);
-  return{t:'OSVČ',q:`OSVČ (${lab}) má v roce 2026 příjmy ${fK(P)} Kč a uplatní výdaje procentem z příjmů.${nc?` Nezdanitelné části: ${kr?`${kr}× bezplatný odběr krve`:''}${kr&&ur?', ':''}${ur?`úroky z hypotéky ${fK(ur)} Kč`:''}.`:''} Uplatní jen slevu na poplatníka. Vypočti daň po slevě.`,ask:'Daň po slevě (Kč)',ans:po,tol:0.5,
-   steps:[`Výdaje ${pct} %: ${fK(P)} × ${pct/100} = ${fK(V)} Kč${V===lim?' (strop)':''}`,`DZD § 7: ${fK(P)} − ${fK(V)} = ${fK(DZD)} Kč`,...(nc?[`Nezdanitelné části: ${fK(nc)} Kč`]:[]),`Základ daně na stovky dolů: ${fK(ZD)} Kč`,`Daň 15 %: ${fK(dan)} Kč`,`Po slevě 30 840 Kč: ${fK(po)} Kč`]}},
- dph(){const s=gPick([21,12]);if(Math.random()<.5){const C=gR(300,600000);const d=gR2(C*s/100);
-   return{t:'DPH',q:`Plátce dodá zboží (${s===21?'základní':'snížená'} sazba ${s} %), cena bez daně ${fK(C)} Kč. Vypočti DPH (výpočet zdola).`,ask:'DPH (Kč)',ans:d,tol:0.011,dec:2,
-    steps:[`Základ daně = cena bez daně = ${fK(C)} Kč`,`DPH = ${fK(C)} × ${s/100} = ${fK(d,2)} Kč (na haléře)`,`Cena s DPH: ${fK(gR2(C+d),2)} Kč`]}}
-  const CD=gR(200,9999);const ZD=Math.round(gFix(CD*10000/(100+s)))/100;const d=gR2(CD-ZD);
-  return{t:'DPH',q:`Plátce koupil zboží za ${fK(CD)} Kč včetně DPH (${s===21?'základní':'snížená'} sazba ${s} %) na zjednodušený doklad. Vypočti DPH (výpočet shora).`,ask:'DPH (Kč)',ans:d,tol:0.011,dec:2,
-   steps:[`Zjednodušený doklad lze – cena do 10 000 Kč včetně DPH`,`Základ daně = ${fK(CD)} / ${s===21?'1,21':'1,12'} = ${fK(ZD,2)} Kč`,`DPH = ${fK(CD)} − ${fK(ZD,2)} = ${fK(d,2)} Kč`]}},
- poz(){const typ=gPick(['F','Y','G','A','C']);const [ob,kob]=gPick(OBCE);let m2,q,st,dan;
-  if(typ==='F'){m2=gR(100,1500);const mk=gPick([1,1,2,3]);dan=gUp(m2*3.5*kob*mk);q=`stavební pozemek ${fK(m2)} m² v obci s ${fK(ob)} obyvateli${mk!==1?`, obec stanovila místní koeficient ${fK(mk,1)}`:''}`;st=[`Sazba 3,50 Kč/m² × koeficient podle obyvatel ${fK(kob,1)}${mk!==1?` × místní koef. ${fK(mk,1)}`:''} × inflační 1,0`,`${fK(m2)} × 3,50 × ${fK(kob,1)}${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(m2*3.5*kob*mk),2)} → ${fK(dan)} Kč`]}
-  else if(typ==='Y'){m2=gR(200,3000);const mk=gPick([1,1,2,3]);dan=gUp(m2*9*mk);q=`zpevněná plocha ${fK(m2)} m² užívaná k podnikání ve stavebnictví (obec ${fK(ob)} obyvatel)${mk!==1?`, místní koeficient ${fK(mk,1)}`:''}`;st=[`Sazba 9,00 Kč/m² – koeficient podle obyvatel se nepoužije`,`${fK(m2)} × 9,00${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(dan)} Kč`]}
-  else if(typ==='G'){m2=gR(200,3000);const mk=gPick([1,1,2,2.5]);dan=gUp(m2*0.35*mk);q=`vybraná ostatní plocha (G) ${fK(m2)} m²${mk!==1?`, místní koeficient ${fK(mk,1)}`:''}`;st=[`Sazba 0,35 Kč/m²`,`${fK(m2)} × 0,35${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(m2*0.35*mk),2)} → ${fK(dan)} Kč`]}
-  else if(typ==='A'){m2=gR(500,5000);const c=gR(200,1500)/100,mk=gPick([1,1,1.5]);const zd=gUp(m2*c);dan=gUp(zd*0.0135*mk);q=`zahrada ${fK(m2)} m², průměrná cena zemědělské půdy ${fK(c,2)} Kč/m²${mk!==1?`, místní koeficient pro zemědělské pozemky ${fK(mk,1)}`:''}`;st=[`Základ = ${fK(m2)} × ${fK(c,2)} = ${fK(gFix(m2*c),2)} → ${fK(zd)} Kč`,`Daň 1,35 %${mk!==1?` × ${fK(mk,1)}`:''}: ${fK(gFix(zd*0.0135*mk),2)} → ${fK(dan)} Kč`]}
-  else{m2=gR(5000,60000);const mk=gPick([1,1,2]);const zd=gUp(m2*3.8);dan=gUp(zd*0.0045*mk);q=`hospodářský les ${fK(m2)} m²${mk!==1?`, místní koeficient ${fK(mk,1)}`:''}`;st=[`Základ = ${fK(m2)} × 3,80 = ${fK(gFix(m2*3.8),2)} → ${fK(zd)} Kč`,`Daň 0,45 %${mk!==1?` × ${fK(mk,1)}`:''}: ${fK(gFix(zd*0.0045*mk),2)} → ${fK(dan)} Kč`]}
-  return{t:'Pozemek',q:`Vypočti daň z pozemku (rok 2026): ${q}.`,ask:'Daň (Kč)',ans:dan,tol:0.5,steps:[...st,'Daň se zaokrouhluje na celé Kč nahoru.']}},
- stav(){const typ=gPick(['H','L','N','R']);const [ob,kob]=gPick(OBCE);const mk=gPick([1,1,2,3]);let q,st,dan;
-  if(typ==='H'){const a=gR(60,250),p=gPick([1,2,3]);const s=gFix(3.5+1.4*(p-1));dan=gUp(a*s*kob*mk);q=`${p}podlažní rodinný dům, zastavěná plocha ${a} m², obec ${fK(ob)} obyvatel`;st=[`Sazba 3,50${p>1?` + ${p-1} × 1,40`:''} = ${fK(s,2)} Kč/m²`,`× koeficient podle obyvatel ${fK(kob,1)}${mk!==1?` × místní ${fK(mk,1)}`:''}`,`${a} × ${fK(s,2)} × ${fK(kob,1)}${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(a*s*kob*mk),2)} → ${fK(dan)} Kč`]}
-  else if(typ==='L'){const a=gR(15,60);dan=gUp(a*14.5*mk);q=`samostatná garáž ${a} m² zastavěné plochy, obec ${fK(ob)} obyvatel`;st=[`Sazba 14,50 Kč/m², koeficient podle obyvatel se nepoužije`,`${a} × 14,50${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(a*14.5*mk),2)} → ${fK(dan)} Kč`]}
-  else if(typ==='N'){const a=gR(100,900),p=gPick([1,2,3]);const s=gFix(18+1.4*(p-1));dan=gUp(a*s*mk);q=`${p}podlažní budova pro podnikání v dopravě, zastavěná plocha ${a} m²`;st=[`Sazba 18,00${p>1?` + ${p-1} × 1,40`:''} = ${fK(s,2)} Kč/m², bez koeficientu podle obyvatel`,`${a} × ${fK(s,2)}${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(a*s*mk),2)} → ${fK(dan)} Kč`]}
-  else{const a=gR(30,120);const k=gPick([1.22,1.2]);const up=gUp(a*k);dan=gUp(up*3.5*kob*mk);q=`byt ${a} m² podlahové plochy${k===1.22?' v bytovém domě, součástí je podíl na pozemku':' (bez podílu na pozemku)'}, obec ${fK(ob)} obyvatel`;st=[`Upravená plocha: ${a} × ${fK(k,2)} = ${fK(gFix(a*k),2)} → ${up} m² (podle přednášky na celé m² nahoru)`,`${up} × 3,50 × ${fK(kob,1)}${mk!==1?` × ${fK(mk,1)}`:''} = ${fK(gFix(up*3.5*kob*mk),2)} → ${fK(dan)} Kč`]}
-  return{t:'Stavba',q:`Vypočti daň ze staveb a jednotek (rok 2026): ${q}${mk!==1?`, obec stanovila místní koeficient ${fK(mk,1)}`:''}.`,ask:'Daň (Kč)',ans:dan,tol:0.5,steps:[...st,'Daň se zaokrouhluje na celé Kč nahoru.']}}
-};
-const GT={mzda:'Mzda',osvc:'OSVČ',dph:'DPH',poz:'Pozemek',stav:'Stavba'};
-const gNum=s=>{s=String(s).replace(/kč/i,'').replace(/[\s ]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/[.,]/g,'');const v=parseFloat(s);return isNaN(v)?null:v};
-let GS={k:'mix',p:null};
-function genStart(){$('gdesc').textContent='Nový příklad s jinými čísly podle vzoru ze cvičení (sazby 2026). Spočítej na papíře, zadej výsledek a pak si porovnej postup.';GS={k:GS.k||'mix',p:null};genNew()}
-function genNew(){const k=GS.k==='mix'?gPick(Object.keys(GEN)):GS.k;GS.p=GEN[k]();genUI()}
-function genUI(res){const p=GS.p,h=$('gamev');
-  h.innerHTML=`<div class="gen"><div class="gchips">${[['mix','Náhodně'],...Object.entries(GT)].map(([k,l])=>`<button class="pill${GS.k===k?'':' ghost'}" data-gk="${k}">${l}</button>`).join('')}</div>
-  <div class="quiz"><div class="qm"><span>${esc(p.t)}</span></div><h3>${esc(p.q)}</h3>
-  <form class="gform" data-gform><label>${esc(p.ask)}<input id="gans" inputmode="decimal" autocomplete="off" placeholder="např. 12 345${p.dec?',67':''}"></label><button class="pill">Zkontrolovat</button><button type="button" class="pill ghost" data-gshow>Ukaž postup</button></form>
-  <div id="gres">${res||''}</div><div class="qa"><button class="pill ghost" data-gnext>Další příklad →</button></div></div></div>`;
-  const i=$('gans');if(i&&!res)i.focus({preventScroll:true})}
-function genSteps(p){return `<ol class="gsteps2">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-gk]');if(c){GS.k=c.dataset.gk;genNew();return}
-  if(e.target.closest('[data-gnext]')){genNew();return}
-  if(e.target.closest('[data-gshow]')&&GS.p){$('gres').innerHTML=`<div class="expl"><b>Postup</b>${genSteps(GS.p)}<p>Výsledek: <b>${fK(GS.p.ans,GS.p.dec||0)} Kč</b></p></div>`}});
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-gform]');if(!f)return;e.preventDefault();const p=GS.p,v=gNum($('gans').value);if(v===null){$('gres').innerHTML='<p class="tip">Zadej číslo.</p>';return}
-  const ok=Math.abs(v-p.ans)<=p.tol;if(ok&&!p.done){p.done=1;award(15,f.querySelector('.pill'))}
-  $('gres').innerHTML=`<div class="expl ${ok?'gok':'gbad'}"><b>${ok?'Správně!':'Tentokrát ne – správně je '+fK(p.ans,p.dec||0)+' Kč.'}</b>${genSteps(p)}</div>`});
-/* zápočet nanečisto: 4 příklady, 30 minut, vyhodnocení na konci */
-let ZPS=null,zpT=null;
-function zapStart(){clearInterval(zpT);ZPS={i:0,items:[GEN.mzda(),GEN.osvc(),GEN.dph(),gPick([GEN.poz,GEN.stav])()],ans:[],end:Date.now()+1800000};$('gdesc').textContent='4 příklady jako u zápočtu (mzda, OSVČ, DPH, daň z nemovitých věcí), 30 minut. Výsledky uvidíš až na konci.';
-  zpT=setInterval(()=>{const el=$('zpt');if(!ZPS||!el){clearInterval(zpT);return}const l=Math.max(0,Math.round((ZPS.end-Date.now())/1000));el.textContent=fmt(l);if(!l){clearInterval(zpT);ZPS.i=ZPS.items.length;zapUI()}},1000);zapUI()}
-function zapUI(){const h=$('gamev');if(!ZPS)return;
-  if(ZPS.i>=ZPS.items.length){clearInterval(zpT);const ok=ZPS.items.filter((p,i)=>ZPS.ans[i]!=null&&Math.abs(ZPS.ans[i]-p.ans)<=p.tol).length;if(!ZPS.saved){ZPS.saved=1;award(ok*20,null);S.zap=(S.zap||[]).concat([ok]).slice(-20);save()}
-    h.innerHTML=`<div class="quiz"><div class="qm"><span>Zápočet nanečisto</span></div><div class="big">${ok} / ${ZPS.items.length}</div><p class="pisv ${ok>=3?'ok':'bad'}"><b>${ok===4?'Všechno správně!':ok>=3?'Skoro – projdi si chybu.':'Ještě potrénuj – projdi postupy níže.'}</b></p>
-    ${ZPS.items.map((p,i)=>{const a=ZPS.ans[i],g=a!=null&&Math.abs(a-p.ans)<=p.tol;return `<details class="pisw"${g?'':' open'}><summary>${g?'✓':'✗'} ${esc(p.t)} – tvoje: ${a==null?'nevyplněno':fK(a,p.dec||0)}, správně ${fK(p.ans,p.dec||0)} Kč</summary><p>${esc(p.q)}</p>${genSteps(p)}</details>`}).join('')}
-    <div class="qa"><button class="pill" data-zapagain>Nový zápočet</button><button class="pill ghost" data-gmenu>Zpět na hry</button></div></div>`;return}
-  const p=ZPS.items[ZPS.i];h.innerHTML=`<div class="quiz"><div class="qm"><span>Zápočet nanečisto · ${esc(p.t)}</span><span>Příklad <b>${ZPS.i+1}/${ZPS.items.length}</b> · zbývá <b id="zpt">${fmt(Math.max(0,Math.round((ZPS.end-Date.now())/1000)))}</b></span></div><div class="prog"><i style="width:${ZPS.i/ZPS.items.length*100}%"></i></div><h3>${esc(p.q)}</h3>
-  <form class="gform" data-zform><label>${esc(p.ask)}<input id="zans" inputmode="decimal" autocomplete="off"></label><button class="pill">${ZPS.i+1<ZPS.items.length?'Další příklad →':'Odevzdat'}</button></form></div>`;const i=$('zans');if(i)i.focus({preventScroll:true})}
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-zform]');if(!f||!ZPS)return;e.preventDefault();ZPS.ans[ZPS.i]=gNum($('zans').value);ZPS.i++;zapUI()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-zapagain]'))zapStart()});
-
 function home(){
   $('hgreet').textContent=hello();const mg=myG();
   xpUI();
@@ -2177,6 +2391,578 @@ $('tback').onclick=()=>{if(ts>0){const n=$('tname');if(n)setNick(n.value);$('tou
 $('tskip').onclick=closeTour;
 $('tour').addEventListener('click',e=>{if(e.target.id==='tour')closeTour()});
 document.addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='Escape')closeTour();if(e.key==='Tab'){const f=[...$('tour').querySelectorAll('button:not([hidden]),input,a[href]')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ===== SASD: Daňová dílna – příklady krok za krokem, kalkulačka, tabulky, zápočet nanečisto ===== */
+const DLT={e1:'mzda',e2:'dpp',e3:'rocni',m1:'osvc',m2:'dap',m3:'dppo',m4:'dphc',x1:'dznvp',x2:'dznvs'};
+const DL=(()=>{
+/* ---------- pomocné ---------- */
+const cdiv=(a,b)=>Math.floor((a+b-1)/b);
+const NB=' ';
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+const fmt=n=>(n<0?'−':'')+grp(String(Math.abs(Math.round(n))));
+const fmtD=(n,d=2)=>{const neg=n<0;let [i,f]=Math.abs(n).toFixed(d).split('.');return (neg?'−':'')+grp(i)+(f?','+f:'')};
+const fmtX=n=>{const r=Math.round(n*10000)/10000;return Number.isInteger(r)?fmt(r):fmtD(r,(String(r).split('.')[1]||'').length)};
+const r2=x=>Math.round((x+Number.EPSILON*Math.sign(x||1))*100)/100;
+const up=x=>Math.ceil(Math.round(x*1e6)/1e6);
+const parse=s=>{s=String(s).replace(/\s| |Kč|%/gi,'').replace(/[−–]/g,'-').replace(',','.');return s===''||isNaN(+s)?null:+s};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const E=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ---------- konstanty 2026 ---------- */
+const DPP_LIM=12000,LIM=146901,LIM36=1762812,SLEVA=2570,KIDS=[1267,1860,2320],BONUS_MIN=50,BONUS_INC=11200;
+const SLEVA_R=30840,MANZ_R=24840,KIDS_R=[15204,22320,27840],BONUS_MIN_R=100,BONUS_INC_R=134400;
+const kidsSum=k=>{let s=0;for(let i=0;i<k;i++)s+=KIDS[Math.min(i,2)];return s};
+const kidsSumR=k=>{let s=0;for(let i=0;i<k;i++)s+=KIDS_R[Math.min(i,2)];return s};
+const kidsTxt=(k,arr)=>{const a=[];for(let i=0;i<k;i++)a.push(fmt(arr[Math.min(i,2)]));return a.join(' + ')};
+const MONTHS=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+
+/* ---------- mzda a DPP ---------- */
+function solveM(HM,k,p,dpp){
+  const ins=!dpp||HM>=DPP_LIM,sraz=!!dpp&&!p&&HM<DPP_LIM;
+  const sp=ins?cdiv(HM*71,1000):0,zpC=ins?cdiv(HM*135,1000):0,zp=ins?cdiv(zpC,3):0;
+  const zak=sraz?HM:(HM<=100?HM:cdiv(HM,100)*100);
+  let zal,zalTxt;
+  if(sraz){zal=Math.floor(zak*15/100);zalTxt=fmt(zak)+' × 15 % = '+fmtD(zak*0.15)+' → dolů (srážková daň)'}
+  else if(zak<=LIM){zal=cdiv(zak*15,100);zalTxt=fmt(zak)+' × 15 %'}
+  else{const a=cdiv(LIM*15,100),b=cdiv((zak-LIM)*23,100);zal=a+b;zalTxt=fmt(LIM)+' × 15 % = '+fmt(a)+' a '+fmt(zak-LIM)+' × 23 % = '+fmt(b)+', součet'}
+  const sl=p?Math.min(SLEVA,zal):0,po=zal-sl,d=p?kidsSum(k):0,res=po-d;
+  let bonus=0,zaloha=Math.max(res,0),bonusNote='';
+  if(res<0){if(HM<BONUS_INC)bonusNote='Mzda je pod 11 200 Kč, nárok na bonus nevzniká, záloha je 0.';
+    else if(-res<BONUS_MIN)bonusNote='Bonus by byl pod 50 Kč, nevyplácí se, záloha je 0.';
+    else{bonus=-res;bonusNote='Záporné číslo = bonus '+fmt(bonus)+' Kč, zaměstnanec ho dostane.'}}
+  return {HM,sp,zpC,zp,zak,zal,zalTxt,sl,po,d,res,bonus,zaloha,bonusNote,net:HM-sp-zp-zaloha+bonus,ins,sraz};
+}
+function buildMzda(HM,k,p,dpp){
+  const s=solveM(HM,k,p,dpp);const T=(a,b)=>dpp&&b?b:a;
+  const st=[
+   {id:'sp',t:'Sociální pojištění',h:T('HM × 7,1 % → nahoru na Kč','od 12 000 Kč × 7,1 % ↑, jinak 0'),want:s.sp,
+    sol:()=>dpp&&!s.ins?'Odměna pod 12 000 Kč → pojistné se neplatí → 0':fmt(HM)+' × 0,071 = '+fmtD(HM*0.071)+' → '+fmt(s.sp),
+    hint:v=>dpp&&!s.ins&&v!==0?'U DPP pod 12 000 Kč se pojistné neplatí, napiš 0.':dpp&&s.ins&&v===0?'Odměna je aspoň 12 000 Kč, pojistné se platí jako u mzdy.':v===Math.floor(HM*71/1000)?'Zaokrouhlil jsi dolů. Pojistné jde vždy NAHORU.':v===s.zp||v===s.zpC?'Tohle je zdravotní. Sociální je 7,1 %.':'Spočítej HM × 0,071 a zaokrouhli nahoru na celé Kč.'},
+   {id:'zp',t:'Zdravotní pojištění (zaměstnanec)',h:T('4,5 % = 1/3 z 13,5 %: HM × 13,5 % ↑, ÷ 3 ↑','od 12 000 Kč: 4,5 % (HM × 13,5 % ↑ ÷ 3 ↑), jinak 0'),want:s.zp,
+    sol:()=>dpp&&!s.ins?'Odměna pod 12 000 Kč → pojistné se neplatí → 0':fmt(HM)+' × 0,135 → '+fmt(s.zpC)+', ÷ 3 → '+fmt(s.zp)+' (= 4,5 % z HM, nahoru)',
+    hint:v=>dpp&&!s.ins&&v!==0?'U DPP pod 12 000 Kč se pojistné neplatí, napiš 0.':dpp&&s.ins&&v===0?'Odměna je aspoň 12 000 Kč, pojistné se platí jako u mzdy.':v===s.zpC?'To je celé zdravotní pojištění. Zaměstnanec platí jen třetinu, takže ještě ÷ 3.':(Math.abs(v*10-s.zp)<=10)?'Chybí ti jedna nula. Násobíš 0,135, ne 0,0135.':'Nejdřív HM × 0,135 (nahoru), pak výsledek ÷ 3 (nahoru).'},
+   {id:'zak',t:T('Základ pro zálohu','Základ daně'),h:T('HM → na celé stovky nahoru','zálohová: ↑ na 100 · srážková: celé Kč ↓'),want:s.zak,
+    sol:()=>s.sraz?fmt(HM)+' → samostatný základ daně, celé Kč dolů → '+fmt(s.zak):fmt(HM)+' → '+fmt(s.zak),
+    hint:v=>s.sraz&&v===cdiv(HM,100)*100?'Bez Prohlášení a pod 12 000 Kč jde o srážkovou daň: samostatný základ se nezaokrouhluje na stovky, jen na celé Kč dolů.':!s.sraz&&v===HM&&HM%100?'Základ zálohy se zaokrouhluje na celé stovky NAHORU.':v===Math.floor(HM/100)*100?'Zaokrouhlil jsi dolů. Základ zálohy jde na stovky NAHORU.':'Vezmi hrubou mzdu a zaokrouhli ji na celé stovky nahoru.'},
+   {id:'zal',t:T('Záloha před slevami','Daň (záloha nebo srážková)'),h:T('základ × 15 % (část nad 146 901 × 23 %)','× 15 % · záloha ↑ Kč · srážková ↓ Kč'),want:s.zal,
+    sol:()=>s.zalTxt+' → '+fmt(s.zal),
+    hint:v=>s.sraz&&v===cdiv(s.zak*15,100)?'Srážková daň se zaokrouhluje DOLŮ na celé Kč.':!s.sraz&&v===cdiv(HM*15,100)?'Počítáš z hrubé mzdy. Záloha se počítá ze ZAOKROUHLENÉHO základu (krok 3).':s.zak>LIM?'Základ je nad 146 901 Kč. Do této částky 15 %, ze zbytku 23 %, každou část nahoru a sečti.':'Základ z kroku 3 × 0,15.'},
+   {id:'po',t:'Po slevě na poplatníka',h:T('záloha − 2 570 (nejvýš na 0)','jen s Prohlášením − 2 570 (nejvýš na 0)'),want:s.po,
+    sol:()=>p?(s.zal<SLEVA?fmt(s.zal)+' − 2 570 = '+fmt(s.zal-SLEVA)+' → sleva sníží zálohu nejvýš na 0, zbylých '+fmt(SLEVA-s.zal)+' Kč propadá → 0':fmt(s.zal)+' − 2 570 = '+fmt(s.po)):'Bez Prohlášení se sleva neuplatní → '+fmt(s.po),
+    hint:v=>!p&&v===s.zal-SLEVA?'Bez Prohlášení se sleva na poplatníka neuplatňuje.':!p?'Bez Prohlášení se sleva neuplatní, opiš číslo z kroku 4.':(v===HM-SLEVA||v===s.zak-SLEVA)?'Slevu odečítáš od mzdy. Sleva se odečítá od ZÁLOHY (krok 4).':v<0?'Sleva sníží zálohu nejvýš na nulu, nemůže jít do mínusu.':'Záloha z kroku 4 minus 2 570.'},
+   {id:'res',t:'Po zvýhodnění na děti',h:T('− 1 267 / 1 860 / 2 320; záporné = bonus','student bez dětí → stejné jako krok 5'),want:s.res,note:s.bonusNote,
+    sol:()=>(dpp?'Bez dětí → '+fmt(s.res):k&&p?fmt(s.po)+' − ('+kidsTxt(k,KIDS)+') = '+fmt(s.res):k?'Bez Prohlášení se děti neuplatní → '+fmt(s.res):'Bez dětí → '+fmt(s.res))+(s.bonusNote?'. '+s.bonusNote:''),
+    hint:v=>dpp?'Student nemá děti, opiš číslo z kroku 5.':k>1&&v===s.po-KIDS[0]*k?'Každé dítě má jinou částku: 1. 1 267, 2. 1 860, 3. a další 2 320.':(v===0&&s.res<0)?'Napiš skutečný výsledek, i když je záporný. Záporné číslo je bonus.':!p&&k?'Bez Prohlášení se zvýhodnění na děti neuplatní.':'Od výsledku kroku 5 odečti částky za všechny děti. Klidně ti vyjde záporné číslo.'},
+   {id:'net',t:T('Čistá mzda','Čistá odměna'),h:T('HM − sociální − zdravotní − záloha (+ bonus)','odměna − pojistné − daň'),final:true,want:s.net,
+    sol:()=>s.sraz?fmt(HM)+' − '+fmt(s.zal)+' (srážková daň) = '+fmt(s.net):fmt(HM)+' − '+fmt(s.sp)+' − '+fmt(s.zp)+' − '+fmt(s.zaloha)+(s.bonus?' + '+fmt(s.bonus)+' (bonus)':'')+' = '+fmt(s.net),
+    hint:v=>s.bonus&&v===HM-s.sp-s.zp-s.bonus?'Bonus jsi odečetl. Bonus se k výplatě PŘIČÍTÁ.':s.bonus&&v===HM-s.sp-s.zp-s.zal?'Při bonusu je záloha 0, neodečítej ji.':dpp?'Odměna minus pojistné (kroky 1 a 2) minus daň z kroku 6.':'HM minus sociální, minus zdravotní, minus záloha (po dětech, ne méně než 0), plus případný bonus.'}
+  ];
+  return {type:dpp?'dpp':'mzda',sk:dpp?'dpp':'mzda',meta:{sraz:s.sraz},big:(dpp?'Odměna z DPP ':'Hrubá mzda ')+fmt(HM)+NB+'Kč',
+    facts:dpp?['Student, DPP u jednoho zaměstnavatele',p?'Prohlášení k dani: <b>podepsané</b>':'Prohlášení k dani: <b>NEpodepsané</b>','Děti: <b>žádné</b>']
+      :[p?'Prohlášení k dani: <b>podepsané</b>':'Prohlášení k dani: <b>NEpodepsané</b>','Děti: <b>'+(k===0?'žádné':k)+'</b>','Sleva na poplatníka: <b>'+(p?'ano':'ne')+'</b>'],steps:st};
+}
+function genMzda(){const r=Math.random();let HM;
+  if(r<0.1)HM=rnd(150000,220000);else if(r<0.5)HM=rnd(14000,27000);else HM=rnd(27001,72000);
+  const kr=Math.random(),k=kr<0.22?0:kr<0.5?1:kr<0.82?2:3;return buildMzda(HM,k,Math.random()<0.88,false)}
+function genDpp(){return buildMzda(Math.random()<0.55?rnd(3000,11999):rnd(12000,20000),0,Math.random()<0.5,true)}
+
+/* ---------- DPFO: rodina, odpočty, roční výpočet ---------- */
+function genFamily(){
+  const k=pick([0,1,1,2,2,3]);const ages=[];for(let i=0;i<k;i++)ages.push(rnd(1,17));ages.sort((a,b)=>b-a);
+  const young=ages.some(a=>a<3);let sp=null;const r=Math.random();
+  if(r<0.2)sp=null;
+  else if(young&&r<0.6)sp={txt:'Manželka je na rodičovské dovolené, rodičovský příspěvek '+fmt(rnd(96,150)*1000)+' Kč/rok.',ok:true,why:'rodičovský příspěvek se do příjmu manželky nezapočítává'};
+  else if(young&&r<0.75){const x=rnd(20,66)*1000;sp={txt:'Manželka měla vlastní příjem z DPP '+fmt(x)+' Kč/rok.',ok:true,why:'příjem manželky nepřesáhl 68 000 Kč'}}
+  else{const x=rnd(180,480)*1000+rnd(0,999);sp={txt:'Manželka má vlastní příjem ze zaměstnání '+fmt(x)+' Kč/rok.',ok:false,why:young?'manželka má příjem nad 68 000 Kč':'manželka má příjem nad 68 000 Kč a žádné dítě není mladší 3 let'}}
+  return {k,ages,sp};
+}
+function genOdp(){
+  const hyp=Math.random()<0.6?rnd(8,70)*1000+rnd(0,999):0,pen=Math.random()<0.5?rnd(2,24)*1000:0,krev=Math.random()<0.5?rnd(1,4):0;
+  const lines=[];if(hyp)lines.push('Potvrzení banky: úroky z hypotečního úvěru '+fmt(hyp)+' Kč.');
+  if(pen)lines.push('Potvrzení penzijní společnosti: k odpočtu '+fmt(pen)+' Kč.');if(krev)lines.push('Potvrzení o '+krev+' bezplatných odběrech krve.');
+  return {hyp,pen,krev,sum:hyp+pen+krev*3000,lines};
+}
+function famFacts(f){const a=[];a.push(f.k?'Děti: '+f.ages.map(x=>x+' let').join(', ')+(f.sp?' (manželka zvýhodnění neuplatňuje).':' (zvýhodnění uplatňuje on).'):'Děti: žádné.');
+  a.push(f.sp?f.sp.txt:'Svobodný, bez manželky.');return a}
+function taxSteps(ZD,odp,f,inc){
+  const zdr=Math.max(0,Math.floor((ZD-odp.sum)/100)*100);
+  const dan=zdr<=LIM36?cdiv(zdr*15,100):cdiv(LIM36*15,100)+cdiv((zdr-LIM36)*23,100);
+  const sl=SLEVA_R+(f.sp&&f.sp.ok?MANZ_R:0),pos=Math.max(0,dan-sl),det=kidsSumR(f.k);
+  let res=pos-det,note='';
+  if(res<0){if(inc<BONUS_INC_R){note='Příjmy pod 134 400 Kč → bonus nevzniká, daň je 0.';res=0}else if(-res<BONUS_MIN_R){note='Bonus pod 100 Kč se nevyplácí, daň je 0.';res=0}else note='Záporné číslo = daňový bonus '+fmt(-res)+' Kč.'}
+  const st=[
+   {id:'zdr',t:'Základ po odpočtech, ↓ na 100',h:'nezdanitelné části: hypotéka, penzijní, krev 3 000/odběr',want:zdr,
+    sol:()=>fmt(ZD)+' − '+fmt(odp.sum)+' ('+([odp.hyp?'úroky '+fmt(odp.hyp):'',odp.pen?'penzijní '+fmt(odp.pen):'',odp.krev?odp.krev+' × 3 000':''].filter(Boolean).join(' + ')||'žádné odpočty')+') = '+fmt(ZD-odp.sum)+' → ↓ '+fmt(zdr),
+    hint:v=>v===ZD-odp.sum?'Ještě zaokrouhli na celé stovky DOLŮ.':v===cdiv(ZD-odp.sum,100)*100&&v!==zdr?'Roční základ se zaokrouhluje DOLŮ.':odp.krev&&v===Math.floor((ZD-odp.hyp-odp.pen)/100)*100?'Zapomněl jsi krev: 3 000 Kč za každý odběr.':odp.krev&&v===Math.floor((ZD-odp.hyp-odp.pen-odp.krev)/100)*100?'Krev se oceňuje 3 000 Kč za každý odběr, ne 1 Kč.':v===Math.floor(ZD/100)*100&&odp.sum?'Odečti nezdanitelné části (úroky, penzijní, krev).':'Od základu odečti všechny nezdanitelné části a zaokrouhli na stovky dolů.'},
+   {id:'dan',t:'Daň 15 %',h:'základ × 15 % → ↑ Kč (nad 1 762 812 × 23 %)',want:dan,sol:()=>fmt(zdr)+' × 15 % = '+fmt(dan),
+    hint:v=>v===cdiv((ZD-odp.sum)*15,100)?'Daň počítej ze ZAOKROUHLENÉHO základu (krok výše).':'Základ z předchozího kroku × 0,15.'},
+   {id:'pos',t:'Daň po slevách',h:'− 30 840 (poplatník) − 24 840 (manželka, jen když splňuje podmínky); nejvýš na 0',want:pos,
+    sol:()=>fmt(dan)+' − '+fmt(SLEVA_R)+(f.sp&&f.sp.ok?' − '+fmt(MANZ_R)+' (sleva na manželku: '+f.sp.why+')':'')+' = '+(dan-sl<0?fmt(dan-sl)+' → 0':fmt(pos))+(f.sp&&!f.sp.ok?'. Sleva na manželku ne: '+f.sp.why+'.':''),
+    hint:v=>f.sp&&f.sp.ok&&v===Math.max(0,dan-SLEVA_R)?'Patří i sleva na manželku 24 840 Kč: '+f.sp.why+' a dítě je mladší 3 let.':f.sp&&!f.sp.ok&&v===Math.max(0,dan-SLEVA_R-MANZ_R)?'Slevu na manželku nelze: '+f.sp.why+'.':v<0?'Slevy sníží daň nejvýš na nulu.':v===dan-SLEVA*12?'Ročně je sleva na poplatníka 30 840 Kč.':'Od daně odečti roční slevy.'},
+   {id:'res',t:'Po zvýhodnění na děti',h:'− 15 204 / 22 320 / 27 840; záporné = bonus',want:res,note,
+    sol:()=>(f.k?fmt(pos)+' − ('+kidsTxt(f.k,KIDS_R)+') = '+fmt(pos-det):'Bez dětí → '+fmt(res))+(note?'. '+note:''),
+    hint:v=>f.k>1&&v===pos-KIDS_R[0]*f.k?'Každé dítě má jinou částku: 15 204 / 22 320 / 27 840.':f.k&&v===pos-kidsSum(f.k)?'To jsou měsíční částky. Ročně: 15 204 / 22 320 / 27 840.':v===0&&res<0?'Napiš skutečný výsledek, i záporný (= bonus).':'Od daně po slevách odečti roční zvýhodnění na všechny děti.'}
+  ];
+  return {st,zdr,dan,pos,res};
+}
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function genRocni(){
+  const HM=rnd(380,900)*1000+rnd(0,999),f=genFamily(),odp=genOdp();
+  const m=solveM(Math.round(HM/12),0,true,false),zal=12*m.zaloha;
+  const T=taxSteps(HM,odp,f,HM),fin=T.res-zal;
+  const st=T.st.concat([{id:'fin',t:'Přeplatek (−) / nedoplatek (+)',h:'daň po zvýhodnění − sražené zálohy',final:true,want:fin,
+    sol:()=>fmt(T.res)+' − '+fmt(zal)+' = '+fmt(fin)+(fin<0?' → přeplatek '+fmt(-fin)+' Kč (dostane zpět)':' → nedoplatek'),
+    hint:v=>v===T.res+zal?'Zálohy se ODEČÍTAJÍ (už je zaplatil).':v===-fin?'Pozor na znaménko: daň minus zálohy. Záporné = přeplatek.':'Výsledek po zvýhodnění minus sražené zálohy.'}]);
+  return {type:'rocni',sk:'rocni',big:'Roční zúčtování: HM '+fmt(HM)+NB+'Kč',facts:['Prohlášení k dani: <b>podepsané</b>','Sražené zálohy: <b>'+fmt(zal)+' Kč</b>'],
+    data:ul(['Hrubá mzda za rok 2026: <b>'+fmt(HM)+' Kč</b>, sražené zálohy <b>'+fmt(zal)+' Kč</b>.'].concat(famFacts(f).map(E)).concat(odp.lines.length?odp.lines.map(E):['Žádné doklady k odpočtům.'])),steps:st};
+}
+function genOsvc(){
+  const rem=Math.random()<0.5,pct=rem?80:60,cap=rem?1600000:1200000;
+  const P=rnd(45,150)*10000+rnd(0,99)*10;
+  const mat=Math.round(P*rnd(20,45)/100),rez=Math.round(P*rnd(8,20)/100),odpis=rnd(20,90)*1000,poj=rnd(60,110)*1000+rnd(0,999);
+  const vs=mat+rez+odpis,vp=Math.min(P*pct/100,cap),V=Math.max(vs,vp),dzd=P-V;
+  const f=genFamily(),odp=genOdp(),T=taxSteps(dzd,odp,f,P);
+  const st=[
+   {id:'vs',t:'Skutečné výdaje (uznatelné)',h:'materiál + režie + odpisy; pojistné OSVČ NE',want:vs,sol:()=>fmt(mat)+' + '+fmt(rez)+' + '+fmt(odpis)+' = '+fmt(vs)+' (pojistné OSVČ není daňový výdaj)',
+    hint:v=>v===vs+poj?'Pojistné OSVČ na sociální a zdravotní pojištění není daňově uznatelný výdaj.':'Sečti materiál, režii a odpisy.'},
+   {id:'vp',t:'Výdaje paušálem',h:'80 % řemeslná · 60 % neřemeslná (strop 1,6 / 1,2 mil.)',want:vp,sol:()=>fmt(P)+' × '+pct+' % = '+fmt(P*pct/100)+(P*pct/100>cap?' → strop '+fmt(cap):''),
+    hint:v=>v===P*(rem?60:80)/100?(rem?'Řemeslná živnost má paušál 80 %.':'Neřemeslná živnost má paušál 60 %.'):'Příjmy × '+pct+' %.'},
+   {id:'dzd',t:'Dílčí základ § 7 (výhodnější varianta)',h:'příjmy − VYŠŠÍ z výdajů',want:dzd,sol:()=>fmt(P)+' − '+fmt(V)+' ('+(vp>=vs?'paušální':'skutečné')+' výdaje jsou vyšší) = '+fmt(dzd),
+    hint:v=>v===P-Math.min(vs,vp)?'Vyber VYŠŠÍ výdaje, ty dají nižší základ a nižší daň.':'Příjmy minus vyšší z obou výdajů.'}
+  ].concat(T.st);
+  st[st.length-1].final=true;
+  return {type:'osvc',sk:'osvc',big:'Podnikání § 7: příjmy '+fmt(P)+NB+'Kč',facts:[(rem?'Řemeslná':'Neřemeslná')+' živnost','Daňová evidence, výdaje skutečné nebo paušálem'],
+    data:ul(['Příjmy ze samostatné činnosti 2026: <b>'+fmt(P)+' Kč</b> ('+(rem?'řemeslná':'neřemeslná')+' živnost).',
+      'Evidované výdaje: materiál <b>'+fmt(mat)+'</b>, režie <b>'+fmt(rez)+'</b>, odpisy hmotného majetku <b>'+fmt(odpis)+'</b>, pojistné na sociální a zdravotní pojištění <b>'+fmt(poj)+'</b> Kč.',
+      'Spočítej skutečné výdaje i paušál a použij výhodnější variantu.'].concat(famFacts(f).map(E)).concat(odp.lines.map(E))),steps:st};
+}
+function genDap(){
+  const HM=rnd(300,700)*1000+rnd(0,999),f=genFamily(),odp=genOdp();
+  const m=solveM(Math.round(HM/12),0,true,false),zal=12*m.zaloha;
+  const rem=Math.random()<0.4,pct=rem?80:60;
+  const P7=rnd(10,40)*10000+rnd(0,99)*10,d7=P7-Math.min(P7*pct/100,rem?1600000:1200000);
+  const P9=rnd(6,24)*6000,d9=P9-P9*30/100,ZD=HM+d7+d9;
+  const T=taxSteps(ZD,odp,f,HM+P7),fin=T.res-zal;
+  const st=[
+   {id:'d6',t:'Dílčí základ § 6',h:'hrubá mzda za rok',want:HM,sol:()=>'= hrubá mzda '+fmt(HM),hint:()=>'Dílčí základ § 6 je celá hrubá mzda.'},
+   {id:'d7',t:'Dílčí základ § 7',h:'příjmy − '+pct+' % paušál',want:d7,sol:()=>fmt(P7)+' − '+pct+' % = '+fmt(d7),hint:v=>v===P7-P7*(rem?60:80)/100?(rem?'Řemeslná živnost: 80 %.':'Neřemeslná živnost: 60 %.'):'Příjmy minus '+pct+' % z příjmů.'},
+   {id:'d9',t:'Dílčí základ § 9 (nájem)',h:'příjmy − 30 % paušál',want:d9,sol:()=>fmt(P9)+' − 30 % = '+fmt(d9),hint:v=>v===P9*0.3?'Tohle je výdaj. Dílčí základ je příjem MINUS výdaj.':'Nájem: příjmy minus 30 %.'},
+   {id:'zd',t:'Celkový základ daně',h:'§ 6 + § 7 + § 9',want:ZD,sol:()=>fmt(HM)+' + '+fmt(d7)+' + '+fmt(d9)+' = '+fmt(ZD),hint:()=>'Sečti všechny dílčí základy.'}
+  ].concat(T.st,[{id:'fin',t:'Přeplatek (−) / nedoplatek (+)',h:'výsledek − zálohy sražené ze mzdy',final:true,want:fin,
+    sol:()=>fmt(T.res)+' − '+fmt(zal)+' = '+fmt(fin)+(fin<0?' → přeplatek':' → nedoplatek'),hint:v=>v===T.res+zal?'Zálohy se ODEČÍTAJÍ.':'Výsledek po zvýhodnění minus sražené zálohy.'}]);
+  return {type:'dap',sk:'dap',big:'Daňové přiznání: § 6 + § 7 + § 9',facts:['Zálohy ze mzdy: <b>'+fmt(zal)+' Kč</b>','Prohlášení u zaměstnavatele podepsané'],
+    data:ul(['Hrubá roční mzda <b>'+fmt(HM)+' Kč</b>, sražené zálohy <b>'+fmt(zal)+' Kč</b>.',
+      'Příjmy z podnikání ('+(rem?'řemeslná':'neřemeslná')+' živnost) <b>'+fmt(P7)+' Kč</b>, výdaje procentem z příjmů.',
+      'Příjmy z nájmu bytu (neobchodní majetek) <b>'+fmt(P9)+' Kč</b>, výdaje procentem z příjmů.'].concat(famFacts(f).map(E)).concat(odp.lines.map(E))),steps:st};
+}
+
+/* ---------- DPPO ---------- */
+function genDppo(){for(let i=0;i<50;i++){const c=genDppo1();if(c)return c}return genDppo1(true)}
+function genDppo1(force){
+  const K=x=>x*1000;
+  const tz=K(rnd(1500,3000)),ts=K(rnd(2000,4000));
+  const mat=K(rnd(900,1900)),zb=K(rnd(400,900)),mz=K(rnd(1000,1600)),cest=K(rnd(20,60)),dnv=K(rnd(5,20));
+  const smlP=K(rnd(3,12)),nesml=K(rnd(5,25));
+  const kal=Math.random()<0.5,ks=rnd(60,150),cena=Math.random()<0.7?rnd(90,480):rnd(520,900),kalU=kal&&cena<=500;
+  const rep=kal?ks*cena:K(rnd(8,25));
+  const dEl=K(rnd(10,60)),dEl2=Math.random()<0.5?K(rnd(5,20)):0,dNe=Math.random()<0.6?K(rnd(5,15)):0;
+  const dary=dEl+dEl2+dNe,uod=K(rnd(100,250)),dod=uod-K(rnd(20,60));
+  const naklady=mat+zb+mz+cest+dnv+smlP+nesml+rep+dary+uod;
+  const nezap=Math.random()<0.6?K(rnd(10,40)):0,ztr=Math.random()<0.7?K(rnd(50,200)):0,zrok=rnd(2021,2025);
+  const n1=rnd(0,2),u=pick([0.4,0.5,0.6,0.75,0]);
+  const zalohy=K(rnd(40,200)),vh=tz+ts-naklady;
+  const pric=nesml+(kalU?0:rep)+dary+uod+nezap;
+  const zd1=vh+pric-dod,zd2=zd1-ztr;
+  if(!force&&zd2<300000)return null;
+  const el=dEl+dEl2,darOd=el>=2000?Math.max(0,Math.min(el,Math.floor(zd2*0.3))):0;
+  const zdr=Math.max(0,Math.floor((zd2-darOd)/1000)*1000),dan=zdr*21/100;
+  const slR=18000*(n1+u),sl=Math.min(dan,Math.round(slR)),fin=dan-sl-zalohy;
+  const repTxt=kal?'Náklady na reprezentaci: '+ks+' ks kalendářů s logem firmy pro obchodní partnery, '+cena+' Kč/ks bez DPH':'Náklady na reprezentaci: občerstvení a dárkové koše pro obchodní partnery';
+  const rows=[['Tržby za zboží',tz,1],['Tržby za služby',ts,1],['Spotřeba materiálu',mat],['Náklady na prodané zboží',zb],['Mzdové náklady',mz],['Cestovné do zákonného limitu',cest],['Zaplacená daň z nemovitých věcí (obchodní majetek)',dnv],['Smluvní pokuty a penále (zaplacené)',smlP],['Pokuty nesmluvní (od úřadu)',nesml],[repTxt,rep],
+    ['Dary celkem: '+[fmt(dEl)+' obci na sport mládeže',dEl2?fmt(dEl2)+' nemocnici na přístroje':'',dNe?fmt(dNe)+' obchodnímu partnerovi (firmě)':''].filter(Boolean).join(', '),dary],['Účetní odpisy',uod]];
+  const tbl='<div class="dldl">'+rows.map(r=>'<div class="r'+(r[2]?' vy':'')+'"><span>'+E(r[0])+'</span><b>'+fmt(r[1])+'</b></div>').join('')+'<div class="r sum"><span>Náklady celkem</span><b>'+fmt(naklady)+'</b></div></div>';
+  const extra=['Daňové odpisy činí <b>'+fmt(dod)+' Kč</b>.',nezap?'Nezaplacené pojistné na sociální zabezpečení <b>'+fmt(nezap)+' Kč</b> (nezaplaceno ani do termínu přiznání).':'',ztr?'Daňová ztráta z roku '+zrok+' ve výši <b>'+fmt(ztr)+' Kč</b>, uplatňuje ji celou.':'',
+    (n1||u)?'Zaměstnanci se zdravotním postižením (invalidita I./II. st.): '+(n1?n1+' na plný úvazek':'')+(n1&&u?', ':'')+(u?'1 s přepočteným úvazkem '+String(u).replace('.',','):'')+'.':'Nezaměstnává osoby se zdravotním postižením.',
+    'Zaplacené zálohy na daň <b>'+fmt(zalohy)+' Kč</b>.'].filter(Boolean);
+  const st=[
+   {id:'vh',t:'Výsledek hospodaření',h:'výnosy − náklady',want:vh,sol:()=>fmt(tz+ts)+' − '+fmt(naklady)+' = '+fmt(vh),hint:()=>'Výnosy (tržby) minus všechny náklady.'},
+   {id:'pric',t:'Přičitatelné položky celkem',h:'nedaňové náklady: pokuty od úřadu, reprezentace, VŠECHNY dary, účetní odpisy, nezaplacené pojistné',want:pric,
+    sol:()=>[fmt(nesml)+' pokuty',kalU?'':fmt(rep)+' reprezentace',fmt(dary)+' dary',fmt(uod)+' účetní odpisy',nezap?fmt(nezap)+' nezaplacené pojistné':''].filter(Boolean).join(' + ')+' = '+fmt(pric)+(kalU?'. Kalendáře s logem do 500 Kč/ks jsou uznatelné, nepřičítají se.':kal?'. Kalendáře nad 500 Kč/ks nejsou uznatelný reklamní předmět → přičíst.':''),
+    hint:v=>kalU&&v===pric+rep?'Kalendáře s logem firmy do 500 Kč/ks bez DPH jsou uznatelný reklamní předmět, nepřičítají se.':kal&&!kalU&&v===pric-rep?'Kalendáře stojí přes 500 Kč/ks → nejsou uznatelný reklamní předmět, přičti je.':!kal&&v===pric-rep?'Občerstvení a dárky pro partnery (reprezentace) jsou neuznatelné, přičítají se.':v===pric+smlP?'Zaplacené smluvní pokuty a penále jsou uznatelné, nepřičítají se.':v===pric-dary+dNe||v===pric-el?'Přičti VŠECHNY dary, i ty, které pak odečteš od základu.':v===pric-uod?'Účetní odpisy se přičítají (nahradí je daňové).':nezap&&v===pric-nezap?'Nezaplacené pojistné je neuznatelný náklad, přičti ho.':v===pric+cest||v===pric+dnv?'Cestovné do limitu a daň z nemovitých věcí jsou uznatelné.':'Sečti neuznatelné náklady.'},
+   {id:'odc',t:'Odčitatelné: daňové odpisy',h:'daňové odpisy nahrazují účetní',want:dod,sol:()=>'= '+fmt(dod),hint:v=>v===uod?'Tohle jsou účetní odpisy. Odečítají se DAŇOVÉ.':'Odečti daňové odpisy.'},
+   {id:'zd1',t:'Základ daně',h:'VH + přičitatelné − odčitatelné',want:zd1,sol:()=>fmt(vh)+' + '+fmt(pric)+' − '+fmt(dod)+' = '+fmt(zd1),hint:()=>'Výsledek hospodaření plus přičitatelné minus daňové odpisy.'},
+   {id:'zd2',t:'Po odečtení ztráty',h:'− daňová ztráta z minulých let (až 5 let zpětně vzniklá)',want:zd2,sol:()=>ztr?fmt(zd1)+' − '+fmt(ztr)+' = '+fmt(zd2):'Ztráta není → '+fmt(zd2),hint:v=>v===zd1&&ztr?'Odečti ztrátu z minulých let.':'Základ minus ztráta.'},
+   {id:'dar',t:'Odpočet darů',h:'jen dary obcím a na veřejně prospěšné účely; min. 2 000, max. 30 % základu po ztrátě',want:darOd,
+    sol:()=>'Odečitatelné dary '+fmt(el)+(dNe?' (dar firmě ne)':'')+', limit 30 % × '+fmt(zd2)+' = '+fmt(Math.floor(zd2*0.3))+' → '+fmt(darOd),
+    hint:v=>dNe&&v===dary?'Dar obchodnímu partnerovi (firmě) odečíst nelze.':el>Math.floor(zd2*0.3)&&v===el?'Dary jsou nad limitem 30 % základu.':v===Math.min(el,Math.floor(zd2*0.1))?'Do 2/2027 platí zvýšený limit 30 %, ne 10 %.':'Sečti odečitatelné dary a zkontroluj limit 30 %.'},
+   {id:'zdr',t:'Základ daně ↓ na tisíce',h:'po ztrátě a darech, zaokrouhlit DOLŮ na 1 000',want:zdr,sol:()=>fmt(zd2-darOd)+' → '+fmt(zdr),hint:v=>v===zd2-darOd?'Zaokrouhli na celé tisíce dolů.':v===cdiv(zd2-darOd,1000)*1000?'Dolů, ne nahoru.':'Základ po ztrátě minus dary, na tisíce dolů.'},
+   {id:'dan',t:'Daň 21 %',h:'základ × 21 %',want:dan,sol:()=>fmt(zdr)+' × 21 % = '+fmt(dan),hint:v=>v===zdr*0.19?'Sazba je 21 %, 19 % už neplatí.':'Základ × 0,21.'},
+   {id:'sl',t:'Sleva za zaměstnance se zdr. postižením',h:'18 000 × přepočtené úvazky (III. st. 60 000)',want:sl,sol:()=>'18 000 × '+String(n1+u).replace('.',',')+' = '+fmt(slR)+(slR>dan?' → max. do výše daně '+fmt(sl):''),
+    hint:v=>u&&v===18000*(n1+1)?'Zaměstnanec na částečný úvazek se počítá jen poměrně (× '+String(u).replace('.',',')+').':'18 000 Kč × součet úvazků.'},
+   {id:'fin',t:'Nedoplatek (+) / přeplatek (−)',h:'daň − sleva − zaplacené zálohy',final:true,want:fin,sol:()=>fmt(dan)+' − '+fmt(sl)+' − '+fmt(zalohy)+' = '+fmt(fin)+(fin<0?' → přeplatek':' → nedoplatek'),hint:v=>v===dan-sl+zalohy?'Zálohy se odečítají.':'Daň minus sleva minus zálohy.'}
+  ];
+  return {type:'dppo',sk:'dppo',big:'DPPO: ABC s.r.o., rok 2026',facts:['Účetní i zdaňovací období = kalendářní rok','Přiznání zpracovává a podává daňový poradce na základě plné moci'],
+    data:tbl+ul(extra),steps:st};
+}
+
+/* ---------- DPH ---------- */
+function genDphCalc(){
+  const zakl=Math.random()<0.6,s=zakl?21:12,kk=zakl?1.21:1.12,sel=[{v:'21',l:'21 %'},{v:'12',l:'12 %'}];
+  if(Math.random()<0.45){
+    const C=rnd(1000,400000)+(Math.random()<0.4?rnd(1,99)/100:0),d=r2(C*s/100),CD=r2(C+d);
+    return {type:'dphc',sk:'dphc',big:'DPH zdola: cena bez daně '+fmtD(C)+NB+'Kč',facts:['Plátce dodává zboží tuzemské firmě','Sazba: <b>'+(zakl?'základní':'snížená')+'</b>'],
+      steps:[
+       {id:'zd',t:'Základ daně',h:'= cena bez daně',kind:'dec',want:C,sol:()=>'= '+fmtD(C),hint:()=>'Výpočet zdola: základ je cena bez DPH.'},
+       {id:'s',t:'Sazba daně',h:'základní / snížená',kind:'sel',opts:sel,want:String(s),sol:()=>s+' %',hint:()=>zakl?'Základní sazba je 21 %.':'Snížená sazba je 12 %.'},
+       {id:'d',t:'DPH',h:'základ × sazba, na haléře',kind:'dec',want:d,sol:()=>fmtD(C)+' × '+s+' % = '+fmtD(d),hint:v=>Math.abs(v-r2(C*(zakl?12:21)/100))<0.006?'Špatná sazba.':'Základ × 0,'+s+'.'},
+       {id:'cd',t:'Cena s DPH',h:'základ + DPH',kind:'dec',final:true,want:CD,sol:()=>fmtD(C)+' + '+fmtD(d)+' = '+fmtD(CD),hint:()=>'Sečti základ a daň.'}]};
+  }
+  const CD=Math.random()<0.65?rnd(500,9999):rnd(10001,15000),ZD=r2(CD/kk),d=r2(CD-ZD),ok=CD<=10000,K=String(kk).replace('.',',');
+  return {type:'dphc',sk:'dphc',big:'DPH shora: cena s DPH '+fmt(CD)+NB+'Kč',facts:['Plátce koupil od plátce, platba v hotovosti','Chce zjednodušený daňový doklad','Sazba: <b>'+(zakl?'základní':'snížená')+'</b>'],
+    steps:[
+     {id:'zj',t:'Smí být zjednodušený doklad?',h:'jen do 10 000 Kč včetně DPH',kind:'sel',opts:[{v:'ano',l:'ano'},{v:'ne',l:'ne'}],want:ok?'ano':'ne',sol:()=>ok?'Ano, cena nepřesahuje 10 000 Kč.':'Ne, cena přesahuje 10 000 Kč, musí být běžný daňový doklad.',hint:()=>'Hranice je 10 000 Kč včetně DPH.'},
+     {id:'s',t:'Sazba daně',h:'základní / snížená',kind:'sel',opts:sel,want:String(s),sol:()=>s+' %',hint:()=>zakl?'Základní sazba je 21 %.':'Snížená sazba je 12 %.'},
+     {id:'zd',t:'Základ daně',h:'cena s DPH ÷ '+K+', na haléře',kind:'dec',want:ZD,sol:()=>fmt(CD)+' ÷ '+K+' = '+fmtD(ZD),
+      hint:v=>Math.abs(v-r2(CD*0.79))<0.01||Math.abs(v-r2(CD*(1-s/100)))<0.01?'Shora se NEodečítá '+s+' %. Cenu vyděl '+K+'.':'Cena s DPH ÷ '+K+'.'},
+     {id:'d',t:'DPH',h:'cena s DPH − základ',kind:'dec',final:true,want:d,sol:()=>fmt(CD)+' − '+fmtD(ZD)+' = '+fmtD(d),hint:v=>Math.abs(v-r2(CD*s/100))<0.006?'Shora se daň nepočítá × '+s+' %, ale jako cena − základ.':'Cena s DPH minus základ.'}]};
+}
+function genDphReg(){
+  let start,ob,m2,tot;
+  for(let i=0;i<200;i++){start=rnd(0,4);ob=[];let cum=0;m2=-1;
+    for(let m=0;m<12;m++){const v=m<start?0:rnd(150,330)*1000;ob.push(v);cum+=v;if(m2<0&&cum>2000000)m2=m}
+    tot=cum;if(m2>=0&&tot<=2536500)break}
+  const mo=MONTHS.map((l,i)=>({v:String(i),l}));
+  const tbl='<div class="dldl months">'+ob.map((v,i)=>i<start?'':'<div class="r"><span>'+MONTHS[i]+'</span><b>'+fmt(v)+'</b></div>').join('')+'</div>';
+  return {type:'dphr',sk:'dphr',big:'Registrace k DPH: XYZ s.r.o.',facts:['Začala podnikat v '+['lednu','únoru','březnu','dubnu','květnu'][start]+' 2026','Obraty v tuzemsku po měsících (Kč)'],
+    data:tbl,steps:[
+     {id:'m',t:'Ve kterém měsíci obrat překročil 2 000 000 Kč?',h:'sčítej obraty od začátku roku',kind:'sel',opts:mo,want:String(m2),sol:()=>{let c=0;return ob.slice(0,m2+1).filter(v=>v).map(v=>(c+=v,fmt(c))).join(' → ')+' → překročeno v měsíci '+MONTHS[m2]},hint:()=>'Sčítej obraty měsíc po měsíci, dokud součet nepřekročí 2 000 000.'},
+     {id:'tot',t:'Obrat za celý rok 2026',h:'překročil i 2 536 500 Kč?',want:tot,sol:()=>'= '+fmt(tot)+(tot>2536500?' → nad 2 536 500':' → pod 2 536 500, plátcem se nestane hned'),hint:()=>'Sečti všechny měsíční obraty.'},
+     {id:'od',t:'Od kdy je plátcem DPH?',h:'nad 2 000 000 vs. nad 2 536 500',kind:'sel',opts:[{v:'a',l:'od 1. 1. 2027'},{v:'b',l:'den po překročení 2 000 000'},{v:'c',l:'od 1. 1. 2026'},{v:'d',l:'nestane se plátcem'}],want:'a',sol:()=>'Obrat nepřekročil 2 536 500 → plátcem od 1. 1. 2027.',hint:()=>'Hned je plátcem jen při překročení 2 536 500 Kč. Jinak od 1. ledna následujícího roku.'},
+     {id:'lh',t:'Do kdy podat přihlášku k registraci?',h:'lhůta od překročení obratu',kind:'sel',opts:[{v:'10',l:'do 10 dnů'},{v:'15',l:'do 15 dnů'},{v:'25',l:'do 25. dne následujícího měsíce'},{v:'31',l:'do konce roku'}],want:'10',sol:()=>'Do 10 dnů od překročení 2 000 000 Kč.',hint:()=>'Přihláška k registraci se podává do 10 dnů.'},
+     {id:'zo',t:'První zdaňovací období',h:'u DPH',kind:'sel',opts:[{v:'m',l:'leden 2027 (kalendářní měsíc)'},{v:'q',l:'1. čtvrtletí 2027'},{v:'y',l:'rok 2027'}],want:'m',sol:()=>'Kalendářní měsíc → leden 2027.',hint:()=>'Zdaňovacím obdobím DPH je kalendářní měsíc.'},
+     {id:'dap',t:'Přiznání a platba za první období',h:'do 25. dne po skončení období',kind:'sel',final:true,opts:[{v:'a',l:'25. 1. 2027'},{v:'b',l:'25. 2. 2027'},{v:'c',l:'31. 3. 2027'},{v:'d',l:'1. 4. 2027'}],want:'b',sol:()=>'Za leden do 25. 2. 2027, přiznání i platba (jen elektronicky).',hint:()=>'Do 25. dne PO skončení zdaňovacího období (leden).'}]};
+}
+
+/* ---------- daň z nemovitých věcí ---------- */
+const KOBS=[[1000,1.0],[6000,1.4],[10000,1.6],[25000,2.0],[50000,2.5],[Infinity,3.5]];
+const KOBL=[1.0,1.4,1.6,2.0,2.5,3.5,4.5];
+const KINDS=[
+ {c:'F',n:'stavební pozemek',pl:'výměra',kob:true,saz:3.5,poz:1},
+ {c:'Y',n:'zpevněná plocha pozemku užívaná k podnikání ve stavebnictví',pl:'výměra',saz:9,poz:1},
+ {c:'G',n:'ostatní plocha (sk. vybraných ostatních ploch)',pl:'výměra',saz:0.35,poz:1},
+ {c:'A',n:'zahrada (sk. vybraných zemědělských pozemků)',pl:'výměra',pct:1.35,cena:true,mkmax:1.5,poz:1},
+ {c:'C',n:'hospodářský les',pl:'výměra',pct:0.45,les:true,poz:1},
+ {c:'H',n:'rodinný dům',pl:'zastavěná plocha',kob:true,saz:3.5,fl:true},
+ {c:'R',n:'byt (součástí jednotky je pozemek)',pl:'podlahová plocha',kob:true,saz:3.5,unit:true},
+ {c:'L',n:'samostatně stojící garáž',pl:'zastavěná plocha',saz:14.5},
+ {c:'N',n:'budova k podnikání v dopravě',pl:'zastavěná plocha',saz:18,fl:true}];
+function genDznv(forExam,only){
+  const K=pick(KINDS.filter(k=>!only||(only==='p'?k.poz:!k.poz)));
+  const area=K.les?rnd(5000,40000):K.c==='A'?rnd(400,3000):K.unit?rnd(45,120):K.c==='L'?rnd(18,40):K.c==='N'?rnd(150,600):K.c==='H'?rnd(80,180):rnd(150,1800);
+  const floors=K.fl?rnd(1,3):1;
+  const ob=pick([800,1200,4000,8000,11000,20000,30000,60000,'stat','praha']);
+  const baseIdx=ob==='praha'?6:ob==='stat'?5:KOBS.findIndex(x=>ob<=x[0]);
+  const ozv=!forExam&&baseIdx<6&&Math.random()<0.5,idx=ozv?Math.min(6,baseIdx+1):baseIdx;
+  const kob=K.kob?KOBL[idx]:1,mk=ozv?(K.mkmax?1.5:pick([1.5,2,2.5,3,4])):1;
+  const cena=K.cena?rnd(300,1400)/100:0;
+  let zd,zdTxt,saz,sazTxt;
+  if(K.cena){zd=up(area*cena);zdTxt=fmt(area)+' m² × '+fmtD(cena)+' Kč/m² = '+fmtD(area*cena)+' → ↑ '+fmt(zd)+' Kč'}
+  else if(K.les){zd=up(area*3.8);zdTxt=fmt(area)+' m² × 3,80 Kč/m² = '+fmtD(area*3.8)+' → ↑ '+fmt(zd)+' Kč'}
+  else if(K.unit){zd=up(area*1.22);zdTxt=fmt(area)+' m² × 1,22 = '+fmtD(area*1.22)+' → ↑ '+fmt(zd)+' m²'}
+  else{zd=area;zdTxt='= '+fmt(area)+' m²'}
+  if(K.pct){saz=K.pct;sazTxt=fmtX(saz)+' %'}else{saz=Math.round((K.saz+1.4*(floors-1))*100)/100;sazTxt=floors>1?fmtX(K.saz)+' + '+(floors-1)+' × 1,40 = '+fmtX(saz)+' Kč/m²':fmtX(saz)+' Kč/m²'}
+  const dan=K.pct?up(zd*saz/100*mk):up(zd*saz*kob*mk);
+  const obTxt=ob==='praha'?'v Praze':ob==='stat'?'ve statutárním městě':'v obci s '+fmt(ob)+' obyvateli';
+  const facts=[K.n.charAt(0).toUpperCase()+K.n.slice(1)+', '+K.pl+' <b>'+fmt(area)+' m²</b>'+(K.fl?', '+floors+' nadzemní podlaží':''),'Nachází se '+obTxt+(K.cena?', průměrná cena zem. půdy <b>'+fmtD(cena)+' Kč/m²</b>':'')];
+  if(ozv)facts.push('Obec vyhláškou zvýšila koeficient o jednu kategorii a stanovila místní koeficient <b>'+fmtX(mk)+'</b> pro tuto skupinu.');
+  const st=[
+   {id:'zd',t:'Základ daně',h:K.cena?'m² × průměrná cena půdy → ↑ Kč':K.les?'m² × 3,80 Kč/m² → ↑ Kč':K.unit?'podlahová plocha × 1,22 → ↑ m²':K.pl+' v m²',want:zd,sol:()=>zdTxt,
+    hint:v=>v===area&&(K.cena||K.les)?(K.les?'U lesa je základ cena: m² × 3,80 Kč/m².':'U zemědělského pozemku je základ cena: m² × průměrná cena půdy.'):K.unit&&v===area?'Podlahovou plochu jednotky vynásob 1,22 (součástí je pozemek).':K.unit&&v===up(area*1.2)?'Součástí jednotky je pozemek → koeficient 1,22, ne 1,20.':'Základ zaokrouhli na celé m² / Kč nahoru.'},
+   {id:'saz',t:'Sazba '+(K.pct?'(v %)':'(Kč/m²)'),h:K.pct?'zadej jen číslo, např. 1,35':(K.fl?'základní sazba + 1,40 za každé DALŠÍ nadzemní podlaží':'podle druhu stavby / pozemku'),kind:'dec',want:saz,sol:()=>sazTxt,
+    hint:v=>K.fl&&floors>1&&Math.abs(v-K.saz)<0.001?'Za každé další nadzemní podlaží (nad prvním) +1,40 Kč/m².':K.fl&&Math.abs(v-(K.saz+1.4*floors))<0.001?'Přičítá se jen za podlaží NAD prvním: '+(floors-1)+' × 1,40.':K.pct&&v===saz/100?'Zadej sazbu v procentech, např. 1,35.':'Najdi sazbu pro kód '+K.c+' v tabulce.'},
+   {id:'kob',t:'Koeficient obce (KOB)',h:'jen stavební pozemek, obytný dům, byt; jinak 1',kind:'dec',want:kob,sol:()=>K.kob?'Obec '+obTxt.replace(/^ve? /,'')+' → '+fmtX(KOBL[baseIdx])+(ozv?', zvýšeno o kategorii → '+fmtX(kob):''):'U kódu '+K.c+' se koeficient obce nepoužívá → 1',
+    hint:v=>!K.kob&&v!==1?'U tohoto druhu ('+K.c+') se koeficient obce nepoužívá → 1.':K.kob&&ozv&&Math.abs(v-KOBL[baseIdx])<0.001?'Obec zvýšila koeficient o jednu kategorii → posuň o řádek výš.':'Podívej se do tabulky koeficientů podle počtu obyvatel.'},
+   {id:'mk',t:'Místní koeficient',h:'když ho obec nestanovila → 1',kind:'dec',want:mk,sol:()=>ozv?'Obec stanovila '+fmtX(mk):'Nestanoven → 1',hint:()=>ozv?'Místní koeficient je v zadání.':'Obec místní koeficient nestanovila → 1.'},
+   {id:'dan',t:'Daň',h:K.pct?'základ × sazba % × MK → ↑ Kč':'základ × sazba × KOB × MK → ↑ Kč',final:true,want:dan,
+    sol:()=>K.pct?fmt(zd)+' × '+fmtX(saz)+' % × '+fmtX(mk)+' = '+fmtD(zd*saz/100*mk,3)+' → ↑ '+fmt(dan):fmt(zd)+' × '+fmtX(saz)+' × '+fmtX(kob)+' × '+fmtX(mk)+' = '+fmtD(zd*saz*kob*mk)+' → ↑ '+fmt(dan),
+    hint:v=>v===Math.floor(K.pct?zd*saz/100*mk:zd*saz*kob*mk)?'Daň se zaokrouhluje NAHORU.':'Vynásob základ, sazbu a koeficienty.'}];
+  let meta=null;
+  if(forExam){const idxB=K.kob?Math.min(6,baseIdx+1):baseIdx,kobB=K.kob?KOBL[idxB]:1,mkB=K.mkmax?1.5:pick([1.5,2,2.5,3,4]);
+    const danB=K.pct?up(zd*saz/100*mkB):up(zd*saz*kobB*mkB);
+    facts.push('b) Obec by vyhláškou zvýšila koeficient podle počtu obyvatel o jednu kategorii a stanovila místní koeficient <b>'+fmtX(mkB)+'</b> pro tuto skupinu.');
+    meta={danB,solB:()=>(K.pct?fmt(zd)+' × '+fmtX(saz)+' % × '+fmtX(mkB):fmt(zd)+' × '+fmtX(saz)+' × '+fmtX(kobB)+(K.kob?' (zvýšený KOB)':' (KOB se nepoužívá)')+' × '+fmtX(mkB))+' → ↑ '+fmt(danB)}}
+  return {type:'dznv',sk:K.poz?'dznvp':'dznvs',big:forExam?'Daň z nemovitých věcí':'Daň z nemovitých věcí: kód '+K.c,facts,steps:st,meta};
+}
+
+/* ---------- typy ---------- */
+const TYPES={
+ mzda:{ey:'DPFO § 6 · měsíční mzda',v:'m',q:['m:0.071','m:0.135','d:3','m:0.15']},
+ dpp:{ey:'DPFO § 6 · dohoda o provedení práce',v:'m',q:['m:0.071','m:0.135','d:3','m:0.15']},
+ rocni:{ey:'DPFO § 6 · roční zúčtování',v:'r',q:['m:0.15']},
+ osvc:{ey:'DPFO § 7 · samostatná činnost',v:'r',q:['m:0.8','m:0.6','m:0.4','m:0.15']},
+ dap:{ey:'DPFO · daňové přiznání',v:'r',q:['m:0.6','m:0.8','m:0.3','m:0.15']},
+ dppo:{ey:'Daň z příjmů právnických osob',v:'p',q:['m:0.21','m:0.3','dn1000']},
+ dphc:{ey:'DPH · výpočet daně',v:'d',q:['m:0.21','m:0.12','d:1.21','d:1.12','r2']},
+ dphr:{ey:'DPH · registrace plátce',v:'d',q:[]},
+ dznv:{ey:'Daň z nemovitých věcí',v:'n',q:['m:1.22','m:3.8','m:0.0135','m:0.0045']}
+};
+const SEL={
+ mzda:['Mzda (měsíčně)',genMzda,'y'],dpp:['DPP',genDpp,'y'],rocni:['Roční zúčtování',genRocni,'y'],osvc:['Podnikání § 7',genOsvc,'y'],dap:['Daňové přiznání § 6–9',genDap,'y'],
+ dppo:['DPPO',genDppo,'p'],dphc:['DPH zdola / shora',genDphCalc,'b'],dphr:['DPH registrace',genDphReg,'b'],
+ dznvp:['Daň z pozemků',()=>genDznv(false,'p'),'o'],dznvs:['Daň ze staveb a jednotek',()=>genDznv(false,'s'),'o']
+};
+const MIX_W={mzda:2,dpp:1,rocni:1,osvc:1,dap:1,dppo:2,dphc:2,dphr:1,dznvp:2,dznvs:2};
+const label=k=>k==='mix'?'Mix všeho':k==='exam'?'Zápočet nanečisto':(SEL[k]||['?'])[0];
+const tr=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+const VALS={
+ m:'<table>'+[['Sociální, zaměstnanec','7,1 %'],['Zdravotní, zaměstnanec','4,5 %'],['Zdravotní celkem (zaměstnanec 1/3)','13,5 %'],['Sazba zálohy','15 %'],['23 % z části nad','146 901'],['Sleva na poplatníka','2 570'],['1. dítě','1 267'],['2. dítě','1 860'],['3. a další dítě','2 320'],['Bonus min. / příjem','50 / 11 200'],['DPP: pojistné od','12 000']].map(x=>tr(...x)).join('')+'</table><p>Pojistné a záloha ↑ Kč, základ zálohy ↑ 100. Srážková daň a její základ ↓ Kč.</p>',
+ r:'<table>'+[['Sleva na poplatníka','30 840'],['Sleva na manžela/ku','24 840'],['1. dítě','15 204'],['2. dítě','22 320'],['3. a další dítě','27 840'],['Hypotéka max.','150 000'],['Spoření na stáří max.','48 000'],['Krev','3 000 / odběr'],['Paušál řemeslná / neřem.','80 / 60 %'],['Paušál nájem','30 %'],['Bonus min. / příjem','100 / 134 400']].map(x=>tr(...x)).join('')+'</table><p>Manželka: dítě do 3 let a její příjem do 68 000 (rodičovský příspěvek se nepočítá). Základ ↓ 100, daň ↑ Kč.</p>',
+ p:'<table>'+[['Sazba','21 %'],['Dary: min. / max.','2 000 / 30 %'],['Sleva OZP I./II. st.','18 000'],['Sleva OZP III. st.','60 000'],['Reklamní předmět','do 500 Kč'],['Termín DAP s poradcem','1. 7.']].map(x=>tr(...x)).join('')+'</table><p>Přičíst: pokuty od úřadu, reprezentace, všechny dary, účetní odpisy, nezaplacené pojistné. Odečíst: daňové odpisy, ztráta, dary. Základ ↓ 1 000.</p>',
+ d:'<table>'+[['Sazby','21 % / 12 %'],['Shora: dělit','1,21 / 1,12'],['Zjednodušený doklad','do 10 000'],['Registrace','nad 2 000 000'],['Plátce hned','nad 2 536 500'],['Přihláška','do 10 dnů'],['Přiznání + platba','do 25. dne']].map(x=>tr(...x)).join('')+'</table><p>Daň na haléře.</p>',
+ n:'<table>'+[['F stavební pozemek','3,50'],['A zahrada, orná','1,35 %'],['B, C travní, les','0,45 %'],['Y zpevněná k podnikání','9,00'],['G ostatní plocha','0,35'],['H obytný dům, R byt','3,50'],['L garáž','14,50'],['N, O podnikání','18,00'],['+ další podlaží','1,40'],['KOB do 1 000 obyv.','1,0'],['do 6 000','1,4'],['do 10 000','1,6'],['do 25 000','2,0'],['do 50 000','2,5'],['nad 50 000, statutární','3,5'],['Praha','4,5']].map(x=>tr(...x)).join('')+'</table><p>KOB jen F, H, I, R, Z. Byt × 1,22. Les 3,80 Kč/m². Vše ↑.</p>'
+};
+const qLabel=q=>{if(q.startsWith('m:')){const x=+q.slice(2);return '× '+(x<1?fmtX(x*100)+' %':fmtX(x))}
+  if(q.startsWith('d:'))return '÷ '+fmtX(+q.slice(2));return {dn1000:'↓ 1 000',r2:'na haléře'}[q]};
+
+/* ---------- stav (ukládá se do kurzu a synchronizuje) ---------- */
+let cur=null,ctype='mzda',hints=true,instant=false,EX=null,exTimer=null,hintsBefore=true,inited=false;
+try{instant=localStorage.getItem('dilnaInstant')==='on';hints=localStorage.getItem('dilnaHints')!=='off'}catch(_){}
+const D=()=>{if(!S.dl||typeof S.dl!=='object')S.dl={ok:0,all:0,s:0,t:{},k:{},m:{},x:[]};const d=S.dl;['t','k','m'].forEach(k=>{if(!d[k])d[k]={}});if(!d.x)d.x=[];return d};
+function record(win,el){const d=D();d.all++;if(win){d.ok++;d.s++}else d.s=0;const t=d.t[cur.sk]=d.t[cur.sk]||[0,0];t[1]++;if(win)t[0]++;save();
+  award(win?pf(15,'dl'+cur.sk):3,el||$('dlCheck'));showScore(win);if(typeof plan==='function'&&!$('plan').hidden)plan()}
+function noteErr(kk,m){const d=D();d.k[kk]=(d.k[kk]||0)+1;const key=kk+'|'+m;d.m[key]=(d.m[key]||0)+1;
+  const mk=Object.keys(d.m);if(mk.length>80){mk.sort((a,b)=>d.m[a]-d.m[b]).slice(0,mk.length-80).forEach(x=>delete d.m[x])}}
+function weak(){const d=(S&&S.dl)||{t:{}};return Object.entries(d.t||{}).filter(([k,v])=>SEL[k]&&v[1]>=3&&v[0]/v[1]<0.6).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(x=>x[0])}
+
+/* ---------- vykreslení ---------- */
+const sec=()=>$('dilna');
+function render(){
+  const c=cur,T=TYPES[c.type];
+  $('dlEy').textContent=T.ey+' · rok 2026';
+  const z=$('dlZad');z.className='dlzad '+(SEL[c.sk]?SEL[c.sk][2]:'y');
+  $('dlBig').textContent=c.big;
+  $('dlFacts').innerHTML=c.facts.map(x=>'<span>'+x+'</span>').join('');
+  const d=$('dlData');if(c.data){d.innerHTML=c.data;d.hidden=false}else{d.innerHTML='';d.hidden=true}
+  $('dlVals').innerHTML=VALS[T.v];
+  $('dlQuick').innerHTML=T.q.map(q=>'<button type="button" class="q" data-q="'+q+'">'+qLabel(q)+'</button>').join('');$('dlQuick').hidden=!T.q.length;
+  $('dlSheet').innerHTML=c.steps.map((st,i)=>{
+    const inp=st.kind==='sel'?'<select id="dli_'+st.id+'" aria-label="'+E(st.t)+'"><option value="">vyber…</option>'+st.opts.map(o=>'<option value="'+E(o.v)+'">'+E(o.l)+'</option>').join('')+'</select>'
+      :'<input id="dli_'+st.id+'" inputmode="decimal" autocomplete="off" aria-label="'+E(st.t)+'">';
+    return '<div class="dlrow'+(st.final?' final':'')+'" id="dlr_'+st.id+'"><span class="n">'+(i+1)+'</span><div class="tx"><b>'+E(st.t)+'</b><small class="h">'+E(st.h||'')+'</small><small class="fb" id="dlf_'+st.id+'" aria-live="polite"></small></div>'+inp+'</div>'}).join('');
+  c.steps.forEach(st=>{const el=$('dli_'+st.id);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(instant){checkOne(st.id);const i=c.steps.indexOf(st),nx=c.steps[i+1];if(nx)$('dli_'+nx.id).focus()}else check()}});
+    if(st.kind==='sel')el.addEventListener('change',()=>checkOne(st.id));else el.addEventListener('blur',()=>{if(el.value!=='')checkOne(st.id)})});
+  showScore();
+}
+function showScore(win){const d=(S&&S.dl)||{ok:0,all:0,s:0};$('dlOk').textContent=d.ok||0;$('dlAll').textContent=d.all||0;$('dlSt').textContent=d.s||0;
+  $('dlScore').textContent=win===true?'Celý příklad správně! Dej Nový příklad.':win===false?'Tenhle se nepočítá jako správný. Oprav chyby a jdi na další.':'';
+  $('dlScore').className='dlscore'+(win===true?' ok':win===false?' bad':'')}
+function applyHints(){sec().classList.toggle('nohints',!hints);$('dlHints').checked=hints}
+function same(st,v){if(st.kind==='sel')return v===st.want;if(st.kind==='dec')return Math.abs(v-st.want)<0.0051;return v===st.want}
+function markStep(st){
+  const c=cur,r=$('dlr_'+st.id),fb=$('dlf_'+st.id),raw=$('dli_'+st.id).value,v=st.kind==='sel'?(raw||null):parse(raw);
+  r.classList.remove('ok','bad','sol','okn');
+  if(v===null){fb.textContent='';return null}
+  const note=m=>{c.hadErr=true;if(c.errSeen.has(st.id))return;c.errSeen.add(st.id);noteErr(label(c.sk)+' · '+st.t,m);save()};
+  if(st.kind!=='sel'&&st.kind!=='dec'&&!Number.isInteger(v)){r.classList.add('bad');fb.textContent=hints?'Zaokrouhli na celé koruny (v kalkulačce ↑ Kč / ↓ 100…).':'Špatně, zkus to znovu.';note('Nezaokrouhlené číslo.');return 'bad'}
+  if(same(st,v)){r.classList.add('ok');fb.textContent='';if(st.note){r.classList.add('okn');fb.textContent=st.note}return 'ok'}
+  r.classList.add('bad');let m;try{m=st.hint(v)}catch(_){m='Zkontroluj výpočet.'}fb.textContent=hints?m:'Špatně, zkus to znovu.';note(m);return 'bad'}
+function tryCount(){const c=cur;if(c.counted)return;
+  const st=c.steps.map(s=>{const raw=$('dli_'+s.id).value;if(raw==='')return null;const v=s.kind==='sel'?raw:parse(raw);return v!==null&&(s.kind==='sel'||s.kind==='dec'||Number.isInteger(v))&&same(s,v)});
+  if(st.every(x=>x===true)){c.counted=true;record(!c.hadErr)}}
+function check(){if(EX&&!EX.review)return;const c=cur;let good=0,filled=0;
+  c.steps.forEach(st=>{const r=markStep(st);if(r)filled++;if(r==='ok')good++});
+  if(filled===c.steps.length&&!c.counted){c.counted=true;record(good===c.steps.length&&!c.hadErr)}
+  else if(filled<c.steps.length)$('dlScore').textContent='Vyplněno '+filled+' z '+c.steps.length+' kroků.'}
+function checkOne(id){if(!instant||(EX&&!EX.review)||!cur)return;const st=cur.steps.find(s=>s.id===id);if(!st)return;markStep(st);tryCount()}
+const showW=st=>st.kind==='sel'?(st.opts.find(o=>o.v===st.want)||{}).l:st.kind==='dec'?fmtX(st.want):fmt(st.want);
+function showSol(){const c=cur;
+  c.steps.forEach(st=>{const r=$('dlr_'+st.id),inp=$('dli_'+st.id),raw=inp.value,v=st.kind==='sel'?raw:parse(raw);
+    if(!(v!==null&&v!==''&&same(st,v))){r.classList.remove('ok','bad','okn');r.classList.add('sol');$('dlf_'+st.id).textContent=st.sol();
+      if(st.kind!=='sel'&&inp.value==='')inp.placeholder=showW(st)}});
+  if(!c.counted){c.counted=true;record(false,$('dlSol'))}}
+function setCase(cs){cs.counted=false;cs.errSeen=new Set();cur=cs;render();target=firstNum(0);paint()}
+function randomCase(){let t=ctype;
+  if(t==='mix'){const tot=Object.values(MIX_W).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const k in MIX_W){r-=MIX_W[k];if(r<0){t=k;break}}}
+  setCase(SEL[t][1]())}
+function fillSel(){$('dlType').innerHTML='<optgroup label="Daň z příjmů FO">'+['mzda','dpp','rocni','osvc','dap'].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')+'</optgroup>'+
+  '<optgroup label="Další daně">'+['dppo','dphc','dphr','dznvp','dznvs'].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')+'</optgroup><option value="mix">Mix všeho</option><optgroup label="Zápočet"><option value="exam">Zápočet nanečisto (4 příklady)</option></optgroup>';
+  $('dlType').value=ctype}
+
+/* ---------- chyby ---------- */
+function errHTML(){const d=D();const ent=Object.entries(d.k).sort((a,b)=>b[1]-a[1]);
+  const tt=Object.entries(d.t).filter(([k])=>SEL[k]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  const types=tt.length?'<h4>Úspěšnost podle typu</h4>'+tt.map(([k,v])=>'<div class="dleb"><span>'+E(label(k))+'</span><span class="bar"><i style="width:'+Math.round(v[0]/v[1]*100)+'%"></i></span><b>'+v[0]+'/'+v[1]+'</b></div>').join(''):'';
+  if(!ent.length)return types+'<p class="tip">Zatím žádné zaznamenané chyby. Počítá se první špatná odpověď v každém kroku příkladu.</p>';
+  const mx=ent[0][1];
+  const bars=ent.slice(0,8).map(([k,n])=>'<div class="dleb"><span>'+E(k)+'</span><span class="bar"><i style="width:'+(n/mx*100)+'%"></i></span><b>'+n+'</b></div>').join('');
+  const top=Object.entries(d.m).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>{const i=k.indexOf('|');return '<li><b>'+n+'×</b> '+E(k.slice(0,i))+': '+E(k.slice(i+1))+'</li>'}).join('');
+  const w=weak();
+  return (w.length?'<p class="dlweak">Nejvíc ti nejde: <b>'+E(label(w[0]))+'</b>. <button type="button" class="pill" data-dl="'+w[0]+'">Spočítat teď</button></p>':'')+types+'<h4>Kroky s nejvíc chybami</h4>'+bars+'<h4>Nejčastější konkrétní chyby</h4><ol class="dltops">'+top+'</ol>'}
+
+/* ---------- zápočet nanečisto ---------- */
+const EX_LIMIT=30*60;
+const AREAS=[{n:'DPFO',k:['mzda','mzda','rocni','rocni','osvc','dap','dpp']},{n:'DPPO',k:['dppo']},{n:'DPH',k:['dphc','dphc','dphr']},{n:'Nemovitosti',k:['dznv']}];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const XQ={
+ mzda:{task:'Proveďte výpočet povinných odvodů zaměstnance, zálohy na daň z příjmů a čisté měsíční mzdy.',q:[['sp','Sociální pojištění (zaměstnanec)'],['zp','Zdravotní pojištění (zaměstnanec)'],['res','Záloha na daň po slevách a zvýhodnění (bonus jako záporné číslo)'],['net','Čistá mzda']]},
+ dpp:{task:'Vypočtěte čistou odměnu. Určete, jakou daní je odměna zdaněna.',q:[['sp','Sociální pojištění'],['zp','Zdravotní pojištění'],['zal','Daň (záloha / srážková daň) před slevou'],['net','Čistá odměna']],x:cs=>[{id:'xzp',t:'Jakou daní je odměna zdaněna?',kind:'sel',opts:[{v:'z',l:'zálohovou daní'},{v:'s',l:'srážkovou daní (samostatný základ daně)'}],want:cs.meta.sraz?'s':'z',sol:()=>cs.meta.sraz?'Bez Prohlášení a pod 12 000 Kč → srážková daň 15 % ze samostatného základu daně.':'Zálohová daň (podepsané Prohlášení nebo odměna od 12 000 Kč).',hint:()=>'Srážková daň jen bez Prohlášení a pod 12 000 Kč.'}]},
+ rocni:{task:'Rozhodněte, jaké nezdanitelné části, slevy a zvýhodnění lze uplatnit, a proveďte roční zúčtování.',q:[['zdr','Základ daně po odečtení nezdanitelných částí (zaokrouhlený)'],['dan','Daň'],['pos','Daň po slevách'],['res','Daň po zvýhodnění na děti (bonus jako záporné číslo)'],['fin','Přeplatek (−) / nedoplatek (+)']]},
+ osvc:{task:'Stanovte základ daně při výhodnější variantě výdajů, rozhodněte o odpočtech a slevách a vypočtěte daň.',q:[['vs','Skutečné daňově uznatelné výdaje'],['vp','Výdaje procentem z příjmů'],['dzd','Dílčí základ daně § 7'],['zdr','Základ daně po odpočtech (zaokrouhlený)'],['res','Daň po slevách a zvýhodnění (bonus jako záporné číslo)']]},
+ dap:{task:'Stanovte dílčí základy daně a celkový základ daně, rozhodněte o odpočtech, slevách a zvýhodnění a vypočtěte výsledek.',q:[['d7','Dílčí základ § 7'],['d9','Dílčí základ § 9'],['zd','Celkový základ daně'],['zdr','Základ po odpočtech (zaokrouhlený)'],['res','Daň po slevách a zvýhodnění'],['fin','Přeplatek (−) / nedoplatek (+)']]},
+ dppo:{task:'Uveďte termín pro podání daňového přiznání. Určete daňovou povinnost a vypočtěte nedoplatek / přeplatek na dani.',q:[['vh','Výsledek hospodaření'],['zd1','Základ daně (před ztrátou a dary)'],['zdr','Základ daně po ztrátě a darech (zaokrouhlený)'],['dan','Daň'],['fin','Nedoplatek (+) / přeplatek (−)']],
+   x:()=>[{id:'xterm',t:'Termín pro podání přiznání',kind:'sel',opts:[{v:'a',l:'1. 4. 2027'},{v:'b',l:'1. 5. 2027'},{v:'c',l:'1. 7. 2027'}],want:'c',sol:()=>'Přiznání zpracovává daňový poradce → prodloužený termín 1. 7. 2027.',hint:()=>'S daňovým poradcem se termín prodlužuje.'}],first:true},
+ dphr:{task:'Vznikne povinnost registrace k DPH? Do kdy se musí registrovat, od kdy bude plátcem, jaké bude 1. zdaňovací období a kdy podá přiznání a zaplatí daň?',q:null},
+ dznv:{task:'a) Vypočtěte daň. b) Vypočtěte daň po změně koeficientů podle bodu b).',q:[['dan','a) Daň']],x:cs=>[{id:'xb',t:'b) Daň po změně koeficientů',want:cs.meta.danB,sol:cs.meta.solB,hint:()=>'Zvyš koeficient obce o kategorii (jen kde se používá) a vynásob místním koeficientem.'}]}
+};
+function examify(cs){const X=XQ[cs.type];let st;
+  if(!X||!X.q)st=cs.steps.map(s=>Object.assign({},s));
+  else st=X.q.map(([id,t])=>Object.assign({},cs.steps.find(x=>x.id===id),{t}));
+  if(X&&X.x){const ex=X.x(cs);st=X.first?ex.concat(st):st.concat(ex)}
+  st.forEach(s=>{s.final=false;s.h=''});
+  let task=X&&X.task;if(cs.type==='dphc')task=cs.steps.some(s=>s.id==='zj')?'Může být vystaven zjednodušený daňový doklad? Určete základ daně, sazbu daně a daň.':'Určete základ daně, sazbu daně, daň a cenu s DPH.';
+  return {st,task}}
+function saveAns(){if(!EX||EX.review)return;const a=EX.ans[EX.idx];cur.steps.forEach(st=>{const el=$('dli_'+st.id);if(el)a[st.id]=el.value})}
+function showExam(i){
+  saveAns();EX.idx=i;const cs=EX.cases[i];cs.counted=true;cs.errSeen=new Set();cs.steps=EX.full?cs.fullSteps:cs.xsteps;cur=cs;render();
+  if(!EX.full)cur.steps.forEach(st=>{const el=$('dli_'+st.id),v=EX.ans[i][st.id];if(el&&v!=null)el.value=v});
+  if(EX.review)markReview();
+  document.querySelectorAll('#dlExTabs button').forEach((b,j)=>{b.setAttribute('aria-current',String(j===i));b.classList.toggle('filled',EX.cases[j].xsteps.every(st=>(EX.ans[j][st.id]||'')!==''))});
+  target=firstNum(0);paint()}
+function stepOk(st,raw){if(raw==null||raw==='')return false;const v=st.kind==='sel'?raw:parse(raw);if(v===null)return false;if(st.kind!=='sel'&&st.kind!=='dec'&&!Number.isInteger(v))return false;return same(st,v)}
+function markReview(){const a=EX.ans[EX.idx];cur.steps.forEach(st=>{const r=$('dlr_'+st.id),fb=$('dlf_'+st.id),inp=$('dli_'+st.id);r.classList.remove('ok','bad','sol','okn');
+  if(EX.full){r.classList.add('sol');fb.textContent=st.sol();if(inp&&st.kind!=='sel'){inp.value='';inp.placeholder=showW(st)}else if(inp)inp.value=st.want;return}
+  const ok=stepOk(st,a[st.id]);r.classList.add(ok?'ok':'bad');fb.textContent=ok?'':'Správně: '+(st.kind==='sel'?showW(st)+'. ':'')+st.sol()})}
+function startExam(){
+  if(EX)endExam(true);
+  hintsBefore=hints;hints=false;applyHints();
+  EX={cases:AREAS.map(a=>{const t=pick(a.k),cs=t==='dznv'?genDznv(true):SEL[t][1](),x=examify(cs);cs.fullSteps=cs.steps.concat(x.st.filter(s=>!cs.steps.some(o=>o.id===s.id)));cs.xsteps=x.st;if(x.task)cs.facts=cs.facts.concat(['<span class="xtask"><b>Úkol:</b> '+E(x.task)+'</span>']);return cs}),
+      ans:[{},{},{},{}],idx:0,start:Date.now(),review:false,full:false};
+  sec().classList.add('exam');sec().classList.remove('exrev');
+  $('dlEx').hidden=false;$('dlExTabs').innerHTML=EX.cases.map((c,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> '+AREAS[i].n+'</button>').join('');
+  $('dlExSub').hidden=false;$('dlExSub').textContent='Odevzdat';$('dlExFull').hidden=true;$('dlEx').classList.remove('warn');
+  clearInterval(exTimer);exTimer=setInterval(tickExam,1000);$('dlExT').textContent=mmss(EX_LIMIT);
+  $('dlType').value='exam';showExam(0)}
+function tickExam(){if(!EX||EX.review)return;if(!document.body.contains($('dlExT'))){clearInterval(exTimer);return}const left=EX_LIMIT-Math.floor((Date.now()-EX.start)/1000);
+  $('dlExT').textContent=mmss(Math.max(0,left));$('dlEx').classList.toggle('warn',left<=300);
+  if(left<=0){EX.timeout=true;submitExam()}}
+function submitExam(){
+  saveAns();EX.review=true;clearInterval(exTimer);const sec2=Math.min(EX_LIMIT,Math.floor((Date.now()-EX.start)/1000));
+  const res=EX.cases.map((c,i)=>{let ok=0;c.xsteps.forEach(st=>{const raw=EX.ans[i][st.id];if(stepOk(st,raw))ok++;
+      else if(raw!=null&&raw!==''){let m;try{const v=st.kind==='sel'?raw:parse(raw);m=v===null?'Neplatné číslo.':st.hint(v)}catch(_){m='Zkontroluj výpočet.'}noteErr(label(c.sk)+' · '+st.t,m)}});
+    return {ok,n:c.xsteps.length,t:label(c.sk),sk:c.sk}});
+  const tot=res.reduce((a,r)=>a+r.ok,0),all=res.reduce((a,r)=>a+r.n,0),full=res.filter(r=>r.ok===r.n).length,pc=Math.round(tot/all*100);
+  const d=D();res.forEach(r=>{const t=d.t[r.sk]=d.t[r.sk]||[0,0];t[1]++;if(r.ok===r.n)t[0]++});
+  d.x.unshift({d:todayS,p:pc,f:full,s:sec2});d.x=d.x.slice(0,10);save();award(Math.round(pc*0.6),$('dlExSub'));
+  const hist=d.x.slice(1,6);
+  $('dlExBody').innerHTML=(EX.timeout?'<p class="dlover">Čas vypršel, test se odevzdal automaticky.</p>':'')+
+    '<div class="dlsum"><div class="y"><b>'+full+' / 4</b><span>příklady celé správně</span></div><div class="b"><b>'+pc+' %</b><span>správných odpovědí</span></div><div class="p"><b>'+mmss(sec2)+'</b><span>z 30:00</span></div></div>'+
+    res.map((r,i)=>'<div class="dleb"><span>'+(i+1)+' · '+E(AREAS[i].n)+' ('+E(r.t)+')</span><span class="bar"><i style="width:'+(r.ok/r.n*100)+'%"></i></span><b>'+r.ok+'/'+r.n+'</b></div>').join('')+
+    (hist.length?'<h4>Předchozí pokusy</h4><ol class="dltops">'+hist.map(x=>'<li>'+E(x.d.split('-').reverse().map(Number).join('. '))+': '+x.p+' %, celé správně '+x.f+'/4, '+mmss(x.s)+'</li>').join('')+'</ol>':'')+
+    '<p class="tip">Na skutečném zápočtu se píše na papír a hodnotí se i postup. Tady se kontrolují jen výsledky. V „Projít řešení“ uvidíš u každé odpovědi správný výpočet, přes „Celý postup“ i všechny mezikroky.</p>';
+  $('dlExDlg').showModal();
+  sec().classList.add('exrev');$('dlExSub').hidden=true;$('dlExFull').hidden=false}
+function endExam(silent){clearInterval(exTimer);if(EX)EX.cases.forEach(c=>{if(c.fullSteps)c.steps=c.fullSteps});EX=null;sec().classList.remove('exam','exrev');$('dlEx').hidden=true;if($('dlExDlg').open)$('dlExDlg').close();
+  hints=hintsBefore;applyHints();$('dlType').value=ctype;if(!silent)randomCase()}
+
+/* ---------- kalkulačka ---------- */
+let ex='',fresh2=false,target=0,pvEl=null;
+const ops={'*':'×','/':'÷','-':'−','+':'+'};
+const show=e=>e.replace(/[*\/\-+]/g,m=>' '+ops[m]+' ').replace(/\d+(\.\d*)?/g,n=>{const [a,d]=n.split('.');return grp(a)+(d!==undefined?','+d:'')});
+const nfmt=v=>{if(!isFinite(v))return 'Chyba';v=Math.round(v*1e4)/1e4;const neg=v<0;let [i,d]=Math.abs(v).toString().split('.');if(i.includes('e'))return String(v);return (neg?'−':'')+grp(i)+(d?','+d:'')};
+function ev(e){if(!e||!/^[0-9+\-*/().]*$/.test(e))return null;try{const v=Function('"use strict";return('+e+')')();return typeof v==='number'&&isFinite(v)?Math.round(v*1e10)/1e10:null}catch(_){return null}}
+const curV=()=>{const v=ev(ex);return v===null?0:v};
+const firstNum=i=>{const s=cur?cur.steps:[];for(let j=i;j<s.length;j++)if(s[j].kind!=='sel')return j;return Math.min(i,Math.max(0,s.length-1))};
+function paint(){$('dlExpr').textContent=ex?show(ex):NB;const v=ev(ex);$('dlRes').textContent=v===null?(ex?'…':'0'):nfmt(v);$('dlTgt').textContent=target+1;
+  if(!cur)return;
+  document.querySelectorAll('#dlSheet .dlrow.act').forEach(r=>r.classList.remove('act'));const st=cur.steps[target],row=st&&$('dlr_'+st.id);if(row)row.classList.add('act');
+  if(pvEl){pvEl.placeholder=pvEl.dataset.ph||'';pvEl.classList.remove('pv');pvEl=null}
+  if(st&&st.kind!=='sel'&&ex&&v!==null){const inp=$('dli_'+st.id);if(inp&&inp.value===''){inp.dataset.ph=inp.placeholder||'';inp.placeholder=nfmt(v);inp.classList.add('pv');pvEl=inp}}
+  $('dlIns').disabled=!(st&&st.kind!=='sel')}
+function tape(t){const li=document.createElement('li');li.textContent=t;$('dlTape').appendChild(li);while($('dlTape').children.length>6)$('dlTape').firstChild.remove();$('dlTape').scrollTop=1e6}
+function key(k){
+  if(k==='C'){ex='';fresh2=false}
+  else if(k==='B'){ex=fresh2?'':ex.slice(0,-1);fresh2=false}
+  else if(k==='='){const v=ev(ex);if(v!==null&&ex!==String(v)){tape(show(ex)+' = '+nfmt(v));ex=String(v);fresh2=true}}
+  else{if(fresh2&&/[0-9.(]/.test(k))ex='';fresh2=false;
+    if(/[*\/+]/.test(k)&&/[*\/+\-]$/.test(ex))ex=ex.slice(0,-1);
+    if(k==='.'){const last=ex.split(/[*\/+\-()]/).pop();if(last.includes('.'))return paint();if(last==='')ex+='0'}
+    ex+=k}
+  paint()}
+function quick(q){const v=curV();let r,t;
+  if(q.startsWith('m:')){r=v*(+q.slice(2));t=nfmt(v)+' '+qLabel(q)}
+  else if(q.startsWith('d:')){const f=+q.slice(2);r=v/f;t=nfmt(v)+' ÷ '+fmtX(f)}
+  else if(q==='up1'){r=Math.ceil(v-1e-9);t=nfmt(v)+' ↑ Kč'}
+  else if(q==='up100'){r=Math.ceil(v/100-1e-9)*100;t=nfmt(v)+' ↑ 100'}
+  else if(q==='dn100'){r=Math.floor(v/100+1e-9)*100;t=nfmt(v)+' ↓ 100'}
+  else if(q==='dn1'){r=Math.floor(v+1e-9);t=nfmt(v)+' ↓ Kč'}
+  else if(q==='dn1000'){r=Math.floor(v/1000+1e-9)*1000;t=nfmt(v)+' ↓ 1 000'}
+  else{r=r2(v);t=nfmt(v)+' na haléře'}
+  r=Math.round(r*1e10)/1e10;tape(t+' = '+nfmt(r));ex=String(r);fresh2=true;paint()}
+function insert(){const v=ev(ex);if(v===null||!cur)return;if(pvEl){pvEl.placeholder=pvEl.dataset.ph||'';pvEl.classList.remove('pv');pvEl=null}target=firstNum(target);const st=cur.steps[target];if(!st||st.kind==='sel')return;const inp=$('dli_'+st.id);
+  inp.value=nfmt(v);checkOne(st.id);target=firstNum(Math.min(target+1,cur.steps.length-1));ex='';fresh2=false;paint();
+  if(sec().clientWidth<820)sec().classList.remove('calc-on')}
+
+/* ---------- události ---------- */
+function bind(){
+  fillSel();applyHints();$('dlInst').checked=instant;
+  $('dlType').addEventListener('change',e=>{const v=e.target.value;if(v==='exam'){startExam();return}if(EX)endExam(true);ctype=SEL[v]||v==='mix'?v:'mzda';randomCase()});
+  $('dlNew').addEventListener('click',()=>{if(EX)return;randomCase();$('dlZad').scrollIntoView({block:'nearest',behavior:'smooth'})});
+  $('dlCheck').addEventListener('click',check);$('dlSol').addEventListener('click',showSol);
+  $('dlHints').addEventListener('change',e=>{hints=e.target.checked;try{localStorage.setItem('dilnaHints',hints?'on':'off')}catch(_){}applyHints()});
+  $('dlInst').addEventListener('change',e=>{instant=e.target.checked;try{localStorage.setItem('dilnaInstant',instant?'on':'off')}catch(_){}});
+  $('dlOwnGo').addEventListener('click',()=>{const HM=parse($('dlOHM').value);if(!HM||HM<1||!Number.isInteger(HM)){$('dlOHM').focus();return}
+    if(EX)endExam(true);setCase(buildMzda(HM,+$('dlOK').value,$('dlOP').checked,$('dlOD').checked));$('dlOwn').open=false});
+  $('dlErr').addEventListener('click',()=>{$('dlErrBody').innerHTML=errHTML();$('dlErrDlg').showModal()});
+  $('dlErrClear').addEventListener('click',()=>{const d=D();d.k={};d.m={};d.t={};save();$('dlErrBody').innerHTML=errHTML()});
+  $('dlTabs').addEventListener('click',()=>$('dlTabDr').showModal());
+  document.querySelectorAll('#dilna dialog').forEach(dg=>{dg.addEventListener('click',e=>{if(e.target===dg||e.target.closest('[data-close]'))dg.close()})});
+  document.querySelectorAll('#dlTabDr .tnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({block:'start',behavior:'smooth'})}));
+  $('dlExTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&EX)showExam(+b.dataset.i)});
+  $('dlExSub').addEventListener('click',()=>{if(!EX)return;saveAns();const b=$('dlExSub'),empty=EX.cases.reduce((a,c,i)=>a+c.xsteps.filter(st=>(EX.ans[i][st.id]||'')==='').length,0);
+    if(empty&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Nevyplněno '+empty+' polí. Odevzdat?';setTimeout(()=>{delete b.dataset.sure;if(EX&&!EX.review)b.textContent='Odevzdat'},4000);return}
+    delete b.dataset.sure;submitExam()});
+  $('dlExFull').addEventListener('click',()=>{if(!EX||!EX.review)return;EX.full=!EX.full;$('dlExFull').textContent=EX.full?'Jen moje odpovědi':'Celý postup';$('dlExFull').setAttribute('aria-pressed',String(EX.full));showExam(EX.idx)});
+  $('dlExQuit').addEventListener('click',()=>endExam(false));
+  $('dlExRev').addEventListener('click',()=>{$('dlExDlg').close();showExam(0)});
+  $('dlExAgain').addEventListener('click',()=>{$('dlExDlg').close();startExam()});
+  $('dlExBack').addEventListener('click',()=>endExam(false));
+  $('dlCalc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)key(b.dataset.k);else if(b.dataset.q)quick(b.dataset.q)});
+  $('dlIns').addEventListener('click',insert);
+  $('dlSheet').addEventListener('focusin',e=>{if(!cur)return;const i=cur.steps.findIndex(s=>e.target.id==='dli_'+s.id);if(i>=0){target=i;paint()}});
+  $('dlSheet').addEventListener('click',e=>{const row=e.target.closest('.dlrow');if(!row||!cur||e.target.closest('input,select'))return;const i=cur.steps.findIndex(s=>row.id==='dlr_'+s.id);if(i>=0){target=i;paint()}});
+  $('dlFab').addEventListener('click',()=>sec().classList.add('calc-on'));$('dlCalcX').addEventListener('click',()=>sec().classList.remove('calc-on'));
+  document.addEventListener('keydown',e=>{const s=sec();if(!s||s.hidden||!C||!C.D.GEN)return;const a=document.activeElement;
+    if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('#dilna dialog[open]'))return;
+    let k=e.key;if(k===',')k='.';if(k==='Enter')k='=';if(k==='Backspace')k='B';if(k==='Escape')k='C';
+    if(/^[0-9.+\-*/()=BC]$/.test(k)){e.preventDefault();key(k)}});
+}
+function ensure(){if(!inited){inited=true;bind()}if(!cur||!SEL[cur.sk])randomCase();else showScore()}
+function open(k){if(!C||!C.D.GEN)return;showTab('dilna',true);if(!inited){inited=true;bind()}
+  if(k==='exam'){startExam();return}
+  if(k==='auto'){const cp=typeof curPlan==='function'?curPlan():null;const w=weak();k=w[0]||(cp&&keyFor(cp[5]))||ctype}
+  if(SEL[k]||k==='mix'){if(EX)endExam(true);ctype=k;$('dlType').value=k;randomCase()}else ensure()}
+const keyFor=g=>{g=String(g||'');if(g==='pis')return 'exam';const t=g.split(',').map(x=>DLT[x]).find(Boolean);return t||'mix'};
+return {open,ensure,label,weak,keyFor,SEL,TYPES,buildMzda,solveM,gen:k=>SEL[k][1](),cur:()=>cur,exam:()=>EX};
+})();
+
+/* ---------- napojení na Učebnu ---------- */
+TABS.push('dilna');
+{const _st=showTab;showTab=function(t,scroll){if(t==='dilna'&&!(C&&C.D.GEN))t='prehled';_st(t,scroll);if(t==='dilna')DL.ensure()}}
+{const _oc=openCourse;openCourse=function(id){_oc(id);const g=!!(C&&C.D.GEN);document.querySelectorAll('[data-tab="dilna"],#dlHome').forEach(b=>b.hidden=!g)}}
+{const _go=go;go=function(v){if(v==='pis'&&C&&C.D.GEN){DL.open('exam');return}_go(v)}}
+{const _pb=pBtn;pBtn=function(p){return p[5]==='pis'&&C&&C.D.GEN?'Spustit zápočet nanečisto':_pb(p)}}
+{const _bt=bTasks;bTasks=function(g,later){const r=_bt(g,later);if(!(C&&C.D.GEN))return r;const ks=[...new Set(g.map(b=>DLT[b[1]]).filter(Boolean))],tips=g.map(b=>b[3]).filter(Boolean);
+  return [r[0],[...(String(r[1][0]||'').startsWith('5 min')?['5 min: v Dílně jeden příklad z minulého okruhu.']:[]),'Projdi vyřešený příklad krok za krokem (Učení → Čtení).',`Dílna: spočítej 2 příklady${ks.length?' – '+ks.map(DL.label).join(', '):''}. První s nápovědami, druhý bez.`,'Zkontroluj zaokrouhlení v každém kroku.',...tips]]}}
+{const _gp=genPlan;genPlan=function(a,b){const out=_gp(a,b);if(!(C&&C.D.GEN))return out;
+  out.forEach(p=>{if(p[5]==='pis'){p[3]='Zápočet nanečisto';p[4]=['Dílna → Zápočet nanečisto: 4 příklady za 30 minut.','Projdi chybné kroky (Projít řešení → Celý postup).','Moje chyby: dopočítej 2 příklady z typu, kde chybuješ nejvíc.']}});
+  const w=DL.weak()[0],f=out.find(p=>!p[7]&&p[5]!=='pis');if(w&&f)f[4]=f[4].concat([`Navíc: 2× ${DL.label(w)} v Dílně – tady zatím nejvíc chybuješ.`]);return out}}
+{const _pl=plan;plan=function(){_pl();if(!(C&&C.D.GEN))return;document.querySelectorAll('#pgrid .pd').forEach((el,j)=>{const p=PLAN[j],pb=el.querySelector('.pbt');if(p&&pb&&!pb.querySelector('[data-dl]')&&p[5]!=='pis')pb.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-dl="${DL.keyFor(p[5])}">Do dílny</button>`)});
+  const h=$('dlHome');if(h){const w=DL.weak()[0],cp=curPlan();$('dlHomeT').textContent=w?`Procvič: ${DL.label(w)} – tady nejvíc chybuješ`:`Dnes: ${DL.label(DL.keyFor(cp&&cp[5]))}`}}}
+{const _a=ansHTML;ansHTML=function(q,full){const h=_a(q,full);return C&&C.D.GEN&&DLT[q[1]]?h+`<div class="dltry"><button class="pill" data-dl="${DLT[q[1]]}">Zkusit podobný s jinými čísly →</button></div>`:h}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const dg=b.closest('dialog');if(dg)dg.close();DL.open(b.dataset.dl)});
+function genStart(){DL.open('mix')}function zapStart(){DL.open('exam')}var zpT=0;
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
