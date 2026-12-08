@@ -199,9 +199,9 @@ body.home .cnav{display:none!important}body:not(.home) .hnav{display:none!import
   <button class="homeb cnav" data-home aria-label="Zpět na všechny kurzy"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Kurzy</span></button>
   <div class="cname cnav"><small id="csubj"></small><b id="cname"></b></div>
   <nav class="nav cnav">
-    <button data-tab="prehled"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Přehled</button>
-    <button data-tab="uceni"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Učení</button>
-    <button data-tab="hry"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Hry</button>
+    <button data-tab="prehled"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dnes</button>
+    <button data-tab="uceni"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Učit se</button>
+    <button data-tab="hry"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Trénovat</button>
     <button data-tab="dilna" hidden><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>Dílna</button>
     <button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plán</button>
     <button data-tab="tahaky"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Taháky</button>
@@ -298,9 +298,11 @@ body.home .search,body.home .sicon{visibility:hidden}
 <div class="ovl">
   <button class="xpstrip" data-xp aria-label="Body, úrovně a odznaky"></button>
   <div class="tdask" id="tdask" hidden><div><b>Kdy píšeš test?</b><p>Nastav si datum a appka ti podle něj rozplánuje učení den po dni.</p></div><div class="tdf"><input type="date" id="tdin" aria-label="Datum testu"><button class="pill" id="tdok">Uložit a naplánovat</button></div><p class="tdmsg" id="tdmsg"></p></div>
+  <button class="cont" id="ss10" data-game="quick" hidden><span class="ci"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><small>Nejrychlejší cesta k lepší známce</small><b>Trénuj 10 minut</b></div><span class="go">Začít →</span></button>
   <button class="cont" id="cont"><span class="ci"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><small id="contS">Pokračovat v učení</small><b id="contT"></b></div><span class="go">Pokračovat →</span></button>
   <button class="cont dlhome" id="dlHome" data-dl="auto" hidden><span class="ci"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><div><small>Daňová dílna · krok za krokem s kalkulačkou</small><b id="dlHomeT">Spočítej příklad</b></div><span class="go">Do dílny →</span></button>
   <div class="dlready" id="dlReady" hidden></div>
+  <div class="oklist" id="oklist" hidden></div>
 <style>
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .stats .row2{display:contents}
@@ -409,14 +411,14 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 .bar .tip{margin:0;flex:1 1 260px}
 </style>
 <section id="uceni" hidden>
-  <h1 class="ttl">Učení</h1>
+  <h1 class="ttl">Učit se</h1>
   <div class="gbar" id="gbar" hidden></div>
   <div class="steps" role="group" aria-label="Krok učení">
     <button class="y" data-mode="read" aria-pressed="true"><i>1</i><span><b>Číst</b><small>výpisky k tématu</small></span></button>
     <button class="b" data-mode="abcd" aria-pressed="false"><i>2</i><span><b>Procvičit</b><small>ABCD a víc možností</small></span></button>
     <button class="p" data-mode="open" aria-pressed="false"><i>3</i><span><b>Psát</b><small>otevřené odpovědi jako v testu</small></span></button>
   </div>
-  <div class="bar"><p class="tip" id="mtip"></p><button class="pill ghost sm" data-ok>Okruhy</button><select class="pill" id="qsel" aria-label="Téma"></select></div>
+  <div class="bar"><p class="tip" id="mtip"></p><button class="pill ghost sm" data-ok>Okruhy</button><button class="pill ghost sm" data-tab="tahaky">Taháky</button><span class="qnav"><button class="qb" data-qnav="-1" aria-label="Předchozí okruh">‹</button><select class="pill" id="qsel" aria-label="Téma"></select><button class="qb" data-qnav="1" aria-label="Další okruh">›</button></span></div>
 
 <style>
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -512,8 +514,8 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 @container (max-width:520px){.mgrid{gap:6px}.mt{font-size:13px;padding:8px 9px}}
 </style>
 <section id="hry" hidden>
-  <h1 class="ttl">Hry a opakování</h1>
-  <div class="hgbar"><span class="tip">Hry losují jen ze zaškrtnutých okruhů.</span><button class="pill ghost sm" data-ok>Okruhy</button></div>
+  <h1 class="ttl">Trénovat</h1>
+  <div class="hgbar"><span class="tip">Hry a testy losují jen ze zaškrtnutých okruhů.</span><button class="pill ghost sm" data-ok>Okruhy</button><button class="pill ghost sm" data-go="weak">Slabá místa</button></div>
   <div id="gmenu" class="games">
     <button class="game b" data-dl="exam" data-ex="zap" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h6M26 24h6M16 32h6M26 32h6"/></svg><b>Zápočet nanečisto</b><small>4 příklady za 30 minut v Dílně, výsledky až na konci</small></button>
     <button class="game y" data-dl="mix" data-ex="gen" hidden><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0 1 28-10M40 24a16 16 0 0 1-28 10"/><path d="M36 6v8h-8M12 42v-8h8"/></svg><b>Daňová dílna</b><small>10 typů příkladů, každý krok zvlášť, nápověda ke každé chybě</small></button>
@@ -918,6 +920,36 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 .okact{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 .pdone{margin:0;padding-left:18px}.pdone li{margin:3px 0}.pdone small{color:var(--mut)}
 .hgbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px}
+</style>
+
+<style>
+.side .tools,.side h4.tools,.side .foot{display:none!important}
+.side .cnav [data-tab="tahaky"]{display:none}
+#prehled .stats{display:none!important}
+.lv-vs #prehled .ovr .calh,.lv-vs #prehled .ovr .cal,.lv-vs #prehled .ovr .legend{display:none}
+.oklist{background:var(--y);color:#151515;border-radius:22px;padding:16px 18px;margin-top:14px}
+.oklist[hidden]{display:none}
+.okh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.okh h3{font-size:19px;margin:0}.okh>span{font-size:13px;opacity:.7;flex:1}
+.okh .pill.ghost{border-color:#151515;color:#151515}
+.okls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px}
+.okli{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;border:0;background:transparent;color:inherit;text-align:left;padding:8px 6px;border-radius:12px;cursor:pointer;font:inherit}
+.okli:hover{background:#ffffff70}
+.okli span{font-size:14.5px;font-weight:600;line-height:1.3}.okli b{font-size:14px;font-variant-numeric:tabular-nums}
+.okli i{grid-column:1/-1;height:6px;border-radius:99px;background:#15151522;overflow:hidden}.okli i u{display:block;height:100%;background:#151515;border-radius:99px}
+.okoff{font-size:13px;margin:8px 6px 0;opacity:.75}.okhint{font-size:12.5px;margin:6px 6px 0;opacity:.6}
+#ss10{background:var(--p);color:#151515}#ss10 .ci{background:#151515}#ss10 .ci svg{fill:#fff}
+.steps{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-bottom:10px!important}
+.steps button{flex:1 1 0!important;flex-direction:row!important;align-items:center!important;min-height:46px!important;padding:6px 12px!important;gap:8px!important;border-radius:99px!important}
+.steps i{width:26px!important;height:26px!important;font-size:13px}
+.steps small{display:none!important}.steps b{font-size:15px!important}
+#mtip{display:none}
+#uceni .bar{gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.qnav{display:inline-flex;align-items:center;gap:4px;margin-left:auto;max-width:100%}
+.qnav select{max-width:min(420px,60vw)}
+.qb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;flex:none}
+.lv-vs #gmenu [data-game="pis"],.lv-vs #gmenu [data-game="ustni"]{order:-2}
+#ss10 small{color:#151515a6}
+@container (max-width:520px){.steps i{display:none!important}.steps button{justify-content:center;padding:6px 8px!important}.steps b{font-size:14px!important}.qnav{margin-left:0;width:100%}.qnav select{flex:1;max-width:none}}
 </style>
 
 <section id="plan" hidden>
@@ -3299,6 +3331,19 @@ function archUI(){if(!C)return;document.querySelectorAll('[data-ok]').forEach(b=
 {const _po=pOpen;pOpen=function(){_po();const cs=COURSES.filter(c=>myG().includes(c.grp)&&(archOf(c)||{}).s==='done');if(!cs.length)return;
   const sec=document.createElement('div');sec.className='pmsec';sec.innerHTML=`<h3>Složené zkoušky a testy</h3><ul class="pdone">${cs.map(c=>`<li><b>${esc(c.subjName)}</b> – ${esc(c.title)} <small>${tDate(pD(archOf(c).d))}</small></li>`).join('')}</ul>`;
   const b=$('pmbody'),secs=b.querySelectorAll('.pmsec');b.insertBefore(sec,secs[2]||null)}}
+
+/* ===== v11: přehlednější ovládání – Dnes · Učit se · Trénovat · Plán ===== */
+function renderOk(){const el=$('oklist');if(!el||!C)return;if(C.D.GEN){el.hidden=true;return}el.hidden=false;
+  const W=okW(),all=Object.keys(C.D.T),on=Object.keys(T),off=all.filter(k=>!T[k]);
+  el.innerHTML=`<div class="okh"><h3>${W[2]}</h3><span>${on.length} z ${all.length}</span><button class="pill ghost sm" data-ok>Upravit</button></div><div class="okls">${on.map(k=>{const p=tPct(k);return `<button class="okli" data-gotopic="${k}"><span>${esc(T[k])}</span><b>${p} %</b><i><u style="width:${p}%"></u></i></button>`}).join('')}</div>${off.length?`<p class="okoff">Vynecháno: ${off.map(k=>esc(C.D.T[k])).join(', ')}</p>`:''}<p class="okhint">% = otázky, které umíš. Ťukni na ${LVL(C)==='ss'?'kapitolu':'okruh'} a začni se ho učit.</p>`}
+{const _s=stats;stats=function(){_s();renderOk()}}
+{const _oc=openCourse;openCourse=function(id){_oc(id);const ss=LVL(C)==='ss';const h=$('ss10');if(h)h.hidden=!ss||!!C.D.GEN;renderOk()}}
+{const _po=pOpen;pOpen=function(){_po();const b=$('pmbody');const sec=document.createElement('div');sec.className='pmsec';
+  sec.innerHTML=`<h3>Další</h3><div class="rnav" style="justify-content:flex-start"><button class="pill ghost" data-report="nefunguje">Nahlásit chybu</button>${C&&!document.body.classList.contains('home')?'<button class="pill ghost" data-go="weak">Slabá místa</button><button class="pill ghost" id="pmreset">Smazat pokrok kurzu</button>':''}</div>`;b.appendChild(sec);
+  const r=$('pmreset');if(r){let n=0;r.onclick=()=>{if(!n){n=1;r.textContent='Opravdu smazat? Klikni znovu';setTimeout(()=>{n=0;r.textContent='Smazat pokrok kurzu'},4000);return}$('pm').hidden=true;const o=$('reset').onclick;o();o()}}}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-gotopic]');if(t){go(t.dataset.gotopic);return}
+  const q=e.target.closest('[data-qnav]');if(q){const s=$('qsel'),n=s.options.length;if(n<2)return;let i=s.selectedIndex+ +q.dataset.qnav;if(i<1)i=n-1;if(i>n-1)i=1;s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(e.target.closest('#pm [data-go],#pm [data-report]'))$('pm').hidden=true});
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
