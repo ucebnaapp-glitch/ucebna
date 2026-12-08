@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261208110409">
+<meta name="ucebna-build" content="20261208113133">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – uč se chytře, sbírej body, dej ten test">
@@ -196,7 +196,7 @@ body.home .cnav{display:none!important}body:not(.home) .hnav{display:none!import
 <div class="app">
 <aside class="side" aria-label="Menu">
   <div class="logo">učebna</div>
-  <nav class="nav hnav"><button data-home aria-current="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Kurzy</button></nav>
+  <nav class="nav hnav"><button data-home aria-current="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Kurzy</button><button data-duels aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M19 19l-9-9M9 5l3 3 3-3M4 17l3 3M20 17l-3 3"/></svg>Souboje<i class="dbadge" hidden></i></button></nav>
   <button class="homeb cnav" data-home aria-label="Zpět na všechny kurzy"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Kurzy</span></button>
   <div class="cname cnav"><small id="csubj"></small><b id="cname"></b></div>
   <nav class="nav cnav">
@@ -205,6 +205,7 @@ body.home .cnav{display:none!important}body:not(.home) .hnav{display:none!import
     <button data-tab="hry"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Trénovat</button>
     <button data-tab="dilna" hidden><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>Dílna</button>
     <button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plán</button>
+    <button data-duels aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M19 19l-9-9M9 5l3 3 3-3M4 17l3 3M20 17l-3 3"/></svg>Souboje<i class="dbadge" hidden></i></button>
     <button data-tab="tahaky"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Taháky</button>
   </nav>
   <h4 class="tools">Nástroje</h4>
@@ -272,6 +273,10 @@ body.home .search,body.home .sicon{visibility:hidden}
   <button class="xpstrip" data-xp aria-label="Body, úrovně a odznaky"></button>
   <div id="subjects"></div>
 </section>
+<section id="souboje" hidden>
+  <div class="hello"><h1>Souboje</h1><p>Vyzvi spolužáka na 10 stejných otázek. Kdo dá víc správně (při shodě rychleji), bere body do žebříčku.</p></div>
+  <div id="sbody"></div>
+</section>
 <style>
 .ttl{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 6px}
 .ov{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:start;margin-top:22px}
@@ -302,6 +307,7 @@ body.home .search,body.home .sicon{visibility:hidden}
   <button class="cont" id="ss10" data-game="quick" hidden><span class="ci"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><small>Nejrychlejší cesta k lepší známce</small><b>Trénuj 10 minut</b></div><span class="go">Začít →</span></button>
   <button class="cont" id="revc" data-go="due" hidden><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg></span><div><small id="revs">Dnes zopakuj</small><b id="revn"></b></div><span class="go">Zopakovat →</span></button>
   <button class="cont" id="cont"><span class="ci"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><small id="contS">Pokračovat v učení</small><b id="contT"></b></div><span class="go">Pokračovat →</span></button>
+  <button class="cont dinc" id="dinc" hidden></button>
   <button class="cont lgw" id="lgw" data-xp hidden></button>
   <button class="cont dlhome" id="dlHome" data-dl="auto" hidden><span class="ci"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><div><small>Daňová dílna · krok za krokem s kalkulačkou</small><b id="dlHomeT">Spočítej příklad</b></div><span class="go">Do dílny →</span></button>
   <div class="dlready" id="dlReady" hidden></div>
@@ -526,7 +532,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
     <button class="game p" data-dr="dppo" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><b>DPPO třídička</b><small>Přičíst k VH, odečíst, nebo nic?</small></button>
     <button class="game b" data-dr="upl" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><b>Uplatní se?</b><small>Sleva na manželku, bonus, srážková daň, KOB</small></button>
     <button class="game o" data-dr="dnv" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><b>Nemovitosti</b><small>Sazba, základ daně, podlaží</small></button>
-    <button class="game p" data-duel hidden><svg viewBox="0 0 48 48"><path d="M10 38l14-14M38 38L24 24M14 10l10 10 10-10M8 34l6 6M40 34l-6 6"/></svg><b>Souboj s kamarádem</b><small>10 stejných otázek – kdo dá víc?</small></button>
+    <button class="game p" data-duel hidden><svg viewBox="0 0 48 48"><path d="M10 38l14-14M38 38L24 24M14 10l10 10 10-10M8 34l6 6M40 34l-6 6"/></svg><b>Vyzvat spolužáka</b><small>Souboj o 10 otázek, výhra +20 b</small></button>
     <button class="game b" data-game="pis" data-ex="mc" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h16M16 32h9"/></svg><b>Písemka nanečisto</b><small>30 ABCD ze všech okruhů, 18 bodů na postup</small></button>
     <button class="game y" data-go="ustni" data-ex="oral" hidden><svg viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 7v-7H8z"/><path d="M16 18h16M16 24h10"/></svg><b>Ústní nanečisto</b><small>Vylosuj 2 pojmy a vysvětli je podle kostry</small></button>
     <button class="game p" data-game="quick"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 5M20 4h8"/></svg><b>Rychlé opakování</b><small>5 minut, mix toho, co ti zatím nejde</small></button>
@@ -983,6 +989,31 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 .duelink{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.duelink input{flex:1 1 220px;min-height:42px;border-radius:12px;border:1.5px solid #15151530;padding:6px 10px;font:inherit;font-size:13px;background:#fffdf8;color:#151515}
 .duelvs{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}.duelvs div{display:grid;text-align:center}.duelvs span{font-size:28px;font-weight:700}.duelvs i{font-style:normal;opacity:.6}
 #gmenu[hidden]~#duels{display:none!important}
+</style>
+
+<style>
+.side [data-duels]{position:relative}
+.dbadge{font-style:normal;background:#d2452c;color:#fff;border-radius:99px;font-size:11.5px;font-weight:700;min-width:19px;height:19px;padding:0 5px;display:inline-grid;place-items:center;margin-left:6px;line-height:1}
+.dbadge[hidden]{display:none}
+#souboje .hello{margin-bottom:18px}
+.dgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@container (max-width:760px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
+.dcol{display:grid;gap:16px}
+.dbox{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px}
+.dbox h3{font-size:18px;margin:0 0 10px}
+.dnew{background:var(--p);color:#151515;border:0}.dnew .tip{color:#151515b3;margin:10px 0 0}
+.dnew label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:10px}.dnew select{width:100%;min-height:44px;font-size:15px;background:#fffdf8;color:#151515}
+.dmsg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}.dmsg:last-child{border-bottom:0}
+.dmsg>div{flex:1 1 180px;min-width:0}.dmsg b{display:block;font-size:15px}.dmsg small{display:block;color:var(--mut);font-size:13px}
+.dmsg .dic{font-size:24px;line-height:1}.dmsg.new b::after{content:'nové';margin-left:8px;font-size:11px;background:var(--y);color:#151515;border-radius:99px;padding:2px 7px;vertical-align:2px}
+.dmsg.mut{opacity:.75}
+.rival{padding:12px 0;border-bottom:1px dashed var(--line)}.rival:last-child{border-bottom:0}
+.rvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rvh b{font-size:16px}.rvs{font-size:22px;font-weight:700}.rvs small{font-size:12px;font-weight:500;color:var(--mut)}
+.rvc{display:block;color:var(--mut);font-size:12.5px;margin:4px 0 4px}
+.rvb{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:13px;margin:3px 0}.rvb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvb b{text-align:right}
+.rvb i{height:10px;border-radius:99px;background:var(--card);overflow:hidden;display:block}.rvb em{display:block;height:100%;border-radius:99px;background:var(--b)}.rvb em.me{background:var(--y)}
+.rvf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}.rvf small{color:var(--mut)}
+.cont.dinc{background:var(--p);color:#151515}.dinc small{color:#151515a6}.dinc span:not(.go):not(.lgm){display:block;font-size:13.5px;opacity:.8}.dinc .lgm{font-size:30px}
 </style>
 
 <section id="plan" hidden>
@@ -3398,7 +3429,7 @@ function revUI(){const b=$('revc');if(!b||!C)return;if(C.D.GEN){b.hidden=true;re
 {const _s=stats;stats=function(){_s();revUI()}}
 
 /* ===== v13: žebříčky spolužáků po předmětech, ligy, souboje, body jen za správné odpovědi ===== */
-const lbvsOn=()=>ls('ucebna-lbvs')==='1';
+const lbvsOn=()=>true;
 function lbvsSet(on){ls('ucebna-lbvs',on?'1':'0');ls('ucebna-lbvst',String(Date.now()));saveProfile();cloudLast='';LGC={};
   return cloudSave().then(()=>{boardLoad();lgUI();if(!$('pm').hidden)pOpen()})}
 {const _ap=applyProf;applyProf=function(d){_ap(d);try{if(d&&d.lbvs&&(+d.lbvst||0)>(+(ls('ucebna-lbvst')||0))){ls('ucebna-lbvs',String(d.lbvs));ls('ucebna-lbvst',String(d.lbvst))}}catch(e){}}}
@@ -3427,7 +3458,7 @@ boardLoad=async function(){const box=$('lbin');if(!box)return;const a=auth();
       const mine=b.me&&b.me.rank>30?`<div class="lbrow me"><span class="lbrk">${b.me.rank}</span><span class="lbnm">${esc(b.me.nick)}</span>${lbFl(b.me.streak)}<b>${fmtN(b.me.pts)}</b></div>`:'';
       body=`<div class="lblist">${b.top.map(x=>`<div class="lbrow${x.nick.toLowerCase()===me?' me':''}"><span class="lbrk r${x.rank}">${x.rank}</span><span class="lbnm">${esc(x.nick)}<small>úroveň ${x.lvl}</small></span>${lbFl(x.streak)}<b>${fmtN(x.pts)}</b></div>`).join('')||'<p class="tip" style="text-align:center;padding:10px">Zatím tu nikdo nemá body.</p>'}${mine}</div>
         <p class="tip" style="margin:6px 0 0">${lbTab==='week'?'Týdenní pořadí se nuluje v pondělí.':'Součet bodů od začátku.'} ${lbSubj?'Jen předmět '+esc(sj[lbSubj].n)+'.':'Všechny předměty dohromady.'} 🔥 = kolik dní v řadě se učí.</p>`}
-    box.innerHTML=head+body+(lbGrp==='czu'?'<p class="tip" style="margin:6px 0 0"><button class="alink" data-lbvs="0">Vypnout žebříčky na vysoké</button></p>':'')}
+    box.innerHTML=head+body}
   catch(e){if(e.auth){logout(true);boardLoad()}else box.innerHTML=head+'<p class="tip">Žebříček se teď nepodařilo načíst. Jsi online?</p> <button class="rep" data-lbre>Zkusit znovu</button>'}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lbt]');if(t){lbTab=t.dataset.lbt;boardLoad()}
   const v=e.target.closest('[data-lbvs]');if(v){v.disabled=true;lbvsSet(v.dataset.lbvs==='1')}});
@@ -3441,7 +3472,7 @@ async function lgUI(){const el=$('lgw');if(!el)return;const a=auth();if(!C||!a||
   const m=L.me,ab=m&&m.rank>1?L.list[m.rank-2]:null;
   el.innerHTML=`<span class="lgm">${LGI[L.tier]}</span><div><small>${esc(L.name)} liga · zbývá ${L.daysLeft} ${daysWord(L.daysLeft)}</small><b>${m?`Jsi ${m.rank}. z ${L.list.length}`:'Tento týden ještě nemáš body'}</b><span>${m?(ab?`Před tebou je ${esc(ab.nick)} – chybí ti ${fmtN(ab.pts-m.pts+1)} b`:'Vedeš! 👑'):'Stačí jedna správná odpověď a jsi tam.'}${L.up&&m&&m.rank<=L.up&&m.pts>0?' · teď bys postoupil':''}</span></div><span class="go">Žebříčky →</span>`;el.hidden=false}
 {const _s=stats;stats=function(){_s();lgUI()}}
-{const _po=pOpen;pOpen=function(){_po();if(!myG().includes('czu'))return;const s=document.createElement('div');s.className='pmsec';
+{const _po=pOpen;pOpen=function(){_po();return;const s=document.createElement('div');s.className='pmsec';
   s.innerHTML=`<h3>Žebříčky na vysoké</h3><p style="margin:0 0 10px">${lbvsOn()?'Zapnuté – vidíš spolužáky a oni tebe.':'Vypnuté – nejsi vidět a žebříčky se ti nezobrazují.'}</p><button class="pill ghost" data-lbvs="${lbvsOn()?0:1}">${lbvsOn()?'Vypnout':'Zapnout'} žebříčky</button>`;
   const b=$('pmbody'),secs=b.querySelectorAll('.pmsec');b.insertBefore(s,secs[2]||null)}}
 /* souboje */
@@ -3449,16 +3480,16 @@ let DUEL=null;
 function duelStart(mode,d){if(!C)return;const all=C.D.MC;let idx;
   if(mode==='play')idx=d.items.filter(i=>all[i]);else{idx=shuffle(all.map((m,i)=>T[m[0]]?i:-1).filter(i=>i>=0)).slice(0,10)}
   if(idx.length<5){toast(ico('check','ti'),'Málo otázek','K souboji je potřeba aspoň 5 otázek ABCD.');return}
-  DUEL={mode,d,idx};showTab('hry',true);$('gmenu').hidden=true;$('gplay').hidden=false;$('gtitle').textContent='Souboj s kamarádem';
-  $('gdesc').textContent=mode==='play'?`${d.p1} dal ${d.s1}/${d.items.length} za ${fmt(Math.round(d.t1/1000))}. Dáš víc?`:'10 otázek. Pak pošleš odkaz kamarádovi a ten dostane úplně stejné otázky.';
+  DUEL={mode,d,idx};showTab('hry',true);$('gmenu').hidden=true;$('gplay').hidden=false;$('gtitle').textContent=mode==='play'?'Souboj: ty vs '+d.p1:d&&d.to?'Souboj: ty vs '+d.to:'Souboj';
+  $('gdesc').textContent=mode==='play'?`Soupeř ${d.p1}: ${d.s1}/${d.items.length} za ${fmt(Math.round(d.t1/1000))}. Dáš víc?`:(d&&d.to?d.to+' pak dostane':'Soupeř pak dostane')+' úplně stejných 10 otázek. Při shodě rozhoduje čas.';
   runQuiz($('gamev'),idx.map(i=>mkHand(all[i])),{label:'Souboj',duel:1});Z.t0=Date.now()}
 async function duelEnd(v){if(Z.dsaved)return;Z.dsaved=1;const a=auth(),sc=Z.ok,ms=Date.now()-Z.t0,n=Z.items.length;
   v.innerHTML=`<div class="quiz"><div class="qm"><span>Souboj</span></div><div class="big">${sc} / ${n}</div><p>Ukládám…</p></div>`;
-  try{if(DUEL.mode==='new'){const r=await api('duelNew',{nick:a.nick,token:a.token,grp:C.grp,course:C.id,items:DUEL.idx,score:sc,ms});const url=location.origin+location.pathname+'?duel='+r.id;
+  try{if(DUEL.mode==='new'){const r=await api('duelNew',{nick:a.nick,token:a.token,grp:C.grp,course:C.id,items:DUEL.idx,score:sc,ms,to:DUEL.d&&DUEL.d.to||''});if(DUEL.d&&DUEL.d.to){v.innerHTML=dSentHTML(DUEL.d.to,sc,n,ms);duelsUI();return}const url=location.origin+location.pathname+'?duel='+r.id;
       v.innerHTML=`<div class="quiz"><div class="qm"><span>Souboj</span></div><div class="big">${sc} / ${n}</div><p>Čas ${fmt(Math.round(ms/1000))}. Teď pošli odkaz kamarádovi – dostane stejných ${n} otázek.</p>
       <div class="duelink"><input readonly value="${esc(url)}" aria-label="Odkaz na souboj"><button class="pill" data-dcopy="${esc(url)}">Zkopírovat</button>${navigator.share?`<button class="pill ghost" data-dshare="${esc(url)}">Poslat…</button>`:''}</div><div class="qa"><button class="pill ghost" data-gmenu>Zpět na Trénovat</button></div></div>`}
     else{const r=await api('duelPlay',{nick:a.nick,token:a.token,id:DUEL.d.id,score:sc,ms});const d=r.duel,w=d.s2>d.s1||(d.s2===d.s1&&d.t2<d.t1),tie=d.s2===d.s1&&d.t2===d.t1;
-      v.innerHTML=`<div class="quiz"><div class="qm"><span>Souboj</span></div><div class="big">${w?'Vyhrál jsi! 🏆':tie?'Remíza':'Tentokrát ne'}</div><div class="duelvs"><div><b>${esc(d.p2)}</b><span>${d.s2}/${n}</span><small>${fmt(Math.round(d.t2/1000))}</small></div><i>vs</i><div><b>${esc(d.p1)}</b><span>${d.s1}/${n}</span><small>${fmt(Math.round(d.t1/1000))}</small></div></div><p class="tip">Při stejném počtu správných rozhoduje čas.</p><div class="qa"><button class="pill" data-duel>Vyzvat někoho dalšího</button><button class="pill ghost" data-gmenu>Zpět na Trénovat</button></div></div>`}}
+      v.innerHTML=`<div class="quiz"><div class="qm"><span>Souboj</span></div><div class="big">${w?'Vyhrál jsi! 🏆':tie?'Remíza':'Tentokrát ne'}</div><div class="duelvs"><div><b>${esc(d.p2)}</b><span>${d.s2}/${n}</span><small>${fmt(Math.round(d.t2/1000))}</small></div><i>vs</i><div><b>${esc(d.p1)}</b><span>${d.s1}/${n}</span><small>${fmt(Math.round(d.t1/1000))}</small></div></div><p class="tip">${d.r2?`<b>+${d.r2} b</b> do žebříčku · `:''}Při stejném počtu správných rozhoduje čas.</p><div class="qa"><button class="pill" data-duels>Zpět na Souboje</button><button class="pill ghost" data-gmenu>Trénovat dál</button></div></div>`}}
   catch(e){v.innerHTML=`<div class="quiz"><h3>Souboj se nepodařilo uložit</h3><p>${esc(e.message||'Jsi online?')}</p><div class="qa"><button class="pill ghost" data-gmenu>Zpět</button></div></div>`}
   duelsUI()}
 async function duelsUI(){const el=$('duels');if(!el)return;const a=auth();if(!a||!C||C.D.GEN){el.hidden=true;return}
@@ -3467,7 +3498,7 @@ async function duelsUI(){const el=$('duels');if(!el)return;const a=auth();if(!a|
       let st;if(!d.p2)st=`<span>Čeká na soupeře</span><button class="rep" data-dcopy="${esc(location.origin+location.pathname+'?duel='+d.id)}">Zkopírovat odkaz</button>`;
       else{const my=i1?[d.s1,d.t1]:[d.s2,d.t2],th=i1?[d.s2,d.t2]:[d.s1,d.t1],w=my[0]>th[0]||(my[0]===th[0]&&my[1]<th[1]);st=`<b class="${w?'w':'l'}">${my[0]}:${th[0]} ${w?'výhra':'prohra'}</b>`}
       return `<div class="drow"><span><b>${d.p2?'vs '+esc(op):'Výzva'}</b><small>${esc(c?c.title:d.course)}</small></span>${st}</div>`}).join('')}catch(e){el.hidden=true}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-duel]')){if(!auth()){toast(ico('check','ti'),'Přihlas se','Souboje fungují jen s účtem – přihlas se v profilu.');return}duelStart('new');return}
+document.addEventListener('click',e=>{if(e.target.closest('[data-duel]')){if(!auth()){toast(ico('check','ti'),'Přihlas se','Souboje fungují jen s účtem – přihlas se v profilu.');return}duelsOpen(C&&C.id);return}
   const c=e.target.closest('[data-dcopy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.dcopy).then(()=>toast(ico('check','ti'),'Zkopírováno','Pošli odkaz kamarádovi.'));return}
   const s=e.target.closest('[data-dshare]');if(s){navigator.share({title:'Souboj v Učebně',text:'Vyzývám tě na souboj v Učebně!',url:s.dataset.dshare}).catch(()=>{})}});
 {const _gm=gameMenu;gameMenu=function(){_gm();const b=document.querySelector('#gmenu [data-duel]');if(b)b.hidden=!C||!!C.D.GEN||(C.D.MC||[]).length<10;duelsUI()}}
@@ -3483,6 +3514,90 @@ if(duelId){try{history.replaceState(null,'',location.pathname+location.hash)}cat
       dg.innerHTML=`<h3>⚔️ Souboj!</h3><p><b>${esc(d.p1)}</b> tě vyzval v kurzu <b>${esc(c.subjName)} – ${esc(c.title)}</b>: ${d.s1}/${d.items.length} správně za ${fmt(Math.round(d.t1/1000))}.</p><p class="tip">Dostaneš úplně stejné otázky. Při rovnosti rozhoduje čas.</p><div class="okact"><button class="pill ghost" id="dno">Teď ne</button><button class="pill" id="dgo">Přijmout souboj</button></div>`;
       dg.showModal();$('dno').onclick=()=>dg.close();$('dgo').onclick=()=>{dg.close();openCourse(c.id);duelStart('play',d)}}
     catch(e){toast(ico('check','ti'),'Souboj nenalezen',e.message||'')}},1800)}
+
+/* ===== v14: Souboje v liště – výzvy spolužákům do schránky, rivalové, +20 b za výhru ===== */
+const _dHash=location.hash==='#souboje';
+let DB=null,dPeers={},dSel='',dLoading=null;
+const dCourses=()=>COURSES.filter(c=>myG().includes(c.grp)&&!c.D.GEN&&(c.D.MC||[]).length>=10);
+const dSeen=()=>{try{return JSON.parse(ls('ucebna-dseen')||'null')}catch(e){return null}};
+const dOpp=(d,me)=>d.p1.toLowerCase()===me?(d.p2||d.to):d.p1;
+const dMine=(d,me)=>d.p1.toLowerCase()===me?[d.s1,d.t1,d.r1,d.c1]:[d.s2,d.t2,d.r2,d.c2];
+const dTheir=(d,me)=>d.p1.toLowerCase()===me?[d.s2,d.t2]:[d.s1,d.t1];
+const dRes=(d,me)=>d.win==='='?'tie':d.win.toLowerCase()===me?'w':'l';
+const cOf=id=>COURSES.find(c=>c.id===id);
+const cLbl=c=>c?`${c.subjName} – ${c.title}`:'Smazaný kurz';
+function awardTo(cid,n){if(!n)return;if(C&&C.id===cid){award(n,null,true);return}const c=cOf(cid);if(!c)return;
+  const o=loadS(c.key);o.pts=o.pts||{};o.pts[todayS]=(o.pts[todayS]||0)+n;o.u=Date.now();try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}xpUI();cloudPush(3000)}
+/* načtení schránky, vyzvednutí odměn, odznak v liště */
+async function dLoad(force){const a=auth();if(!a){DB=null;dBadge();return null}
+  if(!force&&DB&&Date.now()-DB.t<60000)return DB;if(dLoading)return dLoading;
+  dLoading=(async()=>{try{const r=await api('duelInbox',{nick:a.nick,token:a.token});DB={t:Date.now(),duels:r.duels||[],week:r.week||{}};
+      const me=a.nick.toLowerCase();if(dSeen()==null)ls('ucebna-dseen',JSON.stringify(DB.duels.filter(d=>d.p2).map(d=>d.id)));
+      for(const d of DB.duels){const m=dMine(d,me);if(d.p2&&m[2]>0&&!m[3]){try{const c=await api('duelClaim',{nick:a.nick,token:a.token,id:d.id});
+        if(c.pts>0){awardTo(c.course,c.pts);toast(ico('medal','ti'),`Souboj · ${dOpp(d,me)}: ${d.win==='='?'remíza':'výhra'} +${c.pts} b`,'Body se počítají i do ligy.')}
+        if(d.p1.toLowerCase()===me)d.c1=true;else d.c2=true}catch(e){}}}}
+    catch(e){if(e.auth)logout(true)}dLoading=null;dBadge();return DB})();return dLoading}
+function dCounts(){if(!DB||!auth())return{inc:[],res:[]};const me=auth().nick.toLowerCase(),seen=dSeen()||[];
+  return{inc:DB.duels.filter(d=>!d.p2&&!d.no&&d.to&&d.to.toLowerCase()===me&&cOf(d.course)),
+    res:DB.duels.filter(d=>d.p2&&d.p1.toLowerCase()===me&&!seen.includes(d.id))}}
+function dBadge(){const k=dCounts(),n=k.inc.length+k.res.length;
+  document.querySelectorAll('.dbadge').forEach(b=>{b.hidden=!n;b.textContent=n});
+  document.title=(n?`(${n}) `:'')+document.title.replace(/^\(\d+\) /,'');
+  const el=$('dinc');if(el){const d=k.inc[0];el.hidden=!d||!C;if(d)el.innerHTML=`<span class="lgm">⚔️</span><div><small>Nová výzva${k.inc.length>1?` · a další ${k.inc.length-1}`:''}</small><b>Souboj: ty vs ${esc(d.p1)}</b><span>${esc(cLbl(cOf(d.course)))} · ${d.s1}/${d.items.length} za ${fmt(Math.round(d.t1/1000))}</span></div><span class="go">Hrát →</span>`}}
+/* sekce Souboje */
+function duelsOpen(cid){if(cid)dSel=cid;document.querySelectorAll('.main>section').forEach(s=>s.hidden=s.id!=='souboje');
+  document.querySelectorAll('.side [data-tab],.side .hnav [data-home]').forEach(b=>b.setAttribute('aria-current','false'));document.querySelectorAll('.side [data-duels]').forEach(b=>b.setAttribute('aria-current','true'));
+  try{history.replaceState(null,'','#souboje')}catch(e){}scrollTo({top:0});dRender(true)}
+{const _sh=showHome;showHome=function(){document.querySelectorAll('.side [data-duels]').forEach(b=>b.setAttribute('aria-current','false'));document.querySelectorAll('.side .hnav [data-home]').forEach(b=>b.setAttribute('aria-current','true'));_sh()}}
+{const _st=showTab;showTab=function(t,s){document.querySelectorAll('.side [data-duels]').forEach(b=>b.setAttribute('aria-current','false'));_st(t,s)}}
+async function dRender(load){const box=$('sbody');if(!box)return;const a=auth();
+  if(!a){box.innerHTML='<div class="dbox"><p style="margin:0 0 10px">Souboje fungují jen s účtem – přihlas se přezdívkou a PINem.</p><button class="pill" data-prof>Přihlásit se</button></div>';return}
+  const cs=dCourses();if(!cs.length){box.innerHTML='<div class="dbox"><p class="tip" style="margin:0">Zatím nemáš kurz, ve kterém by šel souboj (potřebuje aspoň 10 otázek ABCD).</p></div>';return}
+  if(load||!DB){if(!DB)box.innerHTML='<p class="tip">Načítám souboje…</p>';await dLoad(true)}
+  if(!$('sbody')||$('souboje').hidden&&!load)return;
+  const me=a.nick.toLowerCase(),k=dCounts(),ds=DB?DB.duels:[];
+  if(!dSel||!cs.some(c=>c.id===dSel))dSel=(C&&cs.some(c=>c.id===C.id))?C.id:cs[0].id;
+  const inc=k.inc.map(d=>`<div class="dmsg"><span class="dic">⚔️</span><div><b>Výzva od: ${esc(d.p1)}</b><small>${esc(cLbl(cOf(d.course)))} · soupeř ${d.s1}/${d.items.length} za ${fmt(Math.round(d.t1/1000))}</small></div><button class="pill" data-dplay="${d.id}">Hrát</button><button class="rep" data-dno="${d.id}">Odmítnout</button></div>`);
+  const res=k.res.map(d=>{const r=dRes(d,me),m=dMine(d,me),t=dTheir(d,me);return `<div class="dmsg new"><span class="dic">${r==='w'?'🏆':r==='tie'?'🤝':'💪'}</span><div><b>${r==='w'?'Výhra':r==='tie'?'Remíza':'Prohra'} ${m[0]}:${t[0]} · ${esc(d.p2)}</b><small>Soupeř odehrál tvoji výzvu · ${esc(cLbl(cOf(d.course)))}${m[2]?` · +${m[2]} b`:''}</small></div><button class="rep" data-dre="${d.id}">Odveta</button></div>`});
+  const wait=ds.filter(d=>!d.p2&&d.p1.toLowerCase()===me&&d.to&&(!d.no||Date.now()-d.at<3*864e5)).slice(0,6).map(d=>`<div class="dmsg mut"><span class="dic">${d.no?'✋':'⏳'}</span><div><b>${d.no?'Odmítnuto: ':'Čeká: '}${esc(d.to)}</b><small>${esc(cLbl(cOf(d.course)))} · ty ${d.s1}/${d.items.length}</small></div></div>`);
+  /* rivalové */
+  const rv={};ds.filter(d=>d.p2).forEach(d=>{const o=dOpp(d,me),key=o.toLowerCase(),x=rv[key]||(rv[key]={nick:o,w:0,l:0,t:0,last:d});const r=dRes(d,me);x[r==='tie'?'t':r]++;if(d.done>x.last.done)x.last=d});
+  const wkp=(nick,c)=>{const w=DB&&DB.week[nick.toLowerCase()]||{};return COURSES.filter(x=>x.grp===c.grp&&x.subj===c.subj).reduce((s,x)=>s+(w[x.id]||0),0)};
+  const rivals=Object.values(rv).sort((a,b)=>b.last.done-a.last.done).map(x=>{const d=x.last,c=cOf(d.course),r=dRes(d,me),m=dMine(d,me),t=dTheir(d,me);
+    const pm=c?wkp(a.nick,c):0,po=c?wkp(x.nick,c):0,mx=Math.max(pm,po,1);
+    return `<div class="rival"><div class="rvh"><b>Ty vs ${esc(x.nick)}</b><span class="rvs">${x.w} : ${x.l}${x.t?` <small>(${x.t}× remíza)</small>`:''}</span></div>
+      ${c?`<small class="rvc">${esc(c.subjName)} · body tento týden</small><div class="rvb"><span>Ty</span><i><em class="me" style="width:${Math.round(pm/mx*100)}%"></em></i><b>${fmtN(pm)} b</b></div><div class="rvb"><span>${esc(x.nick)}</span><i><em style="width:${Math.round(po/mx*100)}%"></em></i><b>${fmtN(po)} b</b></div>`:''}
+      <div class="rvf"><small>Poslední: ${r==='w'?'výhra':r==='tie'?'remíza':'prohra'} ${m[0]}:${t[0]}</small>${c&&dCourses().includes(c)?`<button class="rep" data-dre="${d.id}">Odveta ⚔️</button>`:''}</div></div>`});
+  box.innerHTML=`<div class="dgrid2"><div class="dcol">
+    ${inc.length||res.length?`<div class="dbox"><h3>📬 Schránka</h3>${inc.join('')}${res.join('')}</div>`:''}
+    <div class="dbox dnew"><h3>Vyzvat spolužáka</h3>
+      <label>Předmět<select class="pill" id="dcourse">${cs.map(c=>`<option value="${c.id}"${c.id===dSel?' selected':''}>${esc(cLbl(c))}</option>`).join('')}</select></label>
+      <label>Spolužák<select class="pill" id="dpeer"><option value="">Načítám…</option></select></label>
+      <button class="pill" id="dgo" disabled>Vyzvat ⚔️</button>
+      <p class="tip">Zahraješ 10 otázek a spolužákovi přijde výzva se stejnými otázkami. Výhra <b>+20 b</b>, remíza <b>+10 b</b> (odměna max. 3× denně a proti stejnému soupeři 1× denně).</p></div>
+    ${wait.length?`<div class="dbox"><h3>Odeslané výzvy</h3>${wait.join('')}</div>`:''}
+    </div><div class="dbox"><h3>Rivalové</h3>${rivals.join('')||'<p class="tip" style="margin:0">Až s někým odehraješ souboj, uvidíš tady vaši bilanci a kdo se tento týden víc učí.</p>'}</div></div>`;
+  dPeerUI();
+  if(!$('souboje').hidden&&k.res.length){const s=new Set(dSeen()||[]);k.res.forEach(d=>s.add(d.id));ls('ucebna-dseen',JSON.stringify([...s].slice(-300)));setTimeout(dBadge,1500)}}
+async function dPeerUI(){const sel=$('dpeer'),c=cOf(dSel),a=auth();if(!sel||!c||!a)return;
+  let L=dPeers[c.grp];if(!L){try{L=(await api('classmates',{nick:a.nick,token:a.token,grp:c.grp})).list;dPeers[c.grp]=L}catch(e){sel.innerHTML='<option value="">Nepodařilo se načíst</option>';return}}
+  if(!$('dpeer')||cOf(dSel)!==c)return;
+  sel.innerHTML=L.length?'<option value="">Vyber spolužáka…</option>'+L.map(p=>`<option value="${esc(p.nick)}">${esc(p.nick)}${p.streak?' 🔥'+p.streak:''}</option>`).join(''):'<option value="">Ve třídě zatím nikdo další není</option>';
+  $('dgo').disabled=true}
+function dChallenge(cid,to){const c=cOf(cid);if(!c||!to)return;openCourse(c.id);duelStart('new',{to})}
+document.addEventListener('change',e=>{if(e.target.id==='dcourse'){dSel=e.target.value;dPeerUI()}if(e.target.id==='dpeer')$('dgo').disabled=!e.target.value});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-duels]')){duelsOpen(C&&C.id);return}
+  if(e.target.closest('#dgo')){dChallenge(dSel,$('dpeer').value);return}
+  const p=e.target.closest('[data-dplay]');if(p){const d=DB&&DB.duels.find(x=>x.id===p.dataset.dplay),c=d&&cOf(d.course);if(!c)return;openCourse(c.id);duelStart('play',d);return}
+  const r=e.target.closest('[data-dre]');if(r){const d=DB&&DB.duels.find(x=>x.id===r.dataset.dre);if(d)dChallenge(d.course,dOpp(d,auth().nick.toLowerCase()));return}
+  const n=e.target.closest('[data-dno]');if(n){n.disabled=true;const a=auth();try{await api('duelDecline',{nick:a.nick,token:a.token,id:n.dataset.dno});const d=DB.duels.find(x=>x.id===n.dataset.dno);if(d)d.no=true}catch(err){toast(ico('check','ti'),'Nepovedlo se',err.message||'Jsi online?')}dBadge();dRender()}
+  const i=e.target.closest('#dinc');if(i){const d=dCounts().inc[0],c=d&&cOf(d.course);if(c){openCourse(c.id);duelStart('play',d)}}});
+duelsUI=async function(){const el=$('duels');if(el)el.hidden=true;if(auth()){await dLoad(true);if(!$('souboje').hidden)dRender()}};
+const dSentHTML=(to,sc,n,ms)=>`<div class="quiz"><div class="qm"><span>Souboj</span></div><div class="big">${sc} / ${n}</div><p>Čas ${fmt(Math.round(ms/1000))}. Výzva odešla, soupeř <b>${esc(to)}</b> ji najde v Soubojích. Výsledek ti přijde do schránky.</p><div class="qa"><button class="pill" data-duels>Zpět na Souboje</button><button class="pill ghost" data-gmenu>Trénovat dál</button></div></div>`;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth())dLoad().then(()=>{if(!$('souboje').hidden)dRender()})});
+setInterval(()=>{if(!document.hidden&&auth())dLoad(true)},180000);
+setTimeout(()=>{if(auth())dLoad();if(_dHash)duelsOpen()},700);
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
