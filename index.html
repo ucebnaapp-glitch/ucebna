@@ -293,7 +293,7 @@ body.home .search,body.home .sicon{visibility:hidden}
 @container (max-width:560px){.ovr{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="prehled">
-<div class="hello"><h1 id="greet">Ahoj!</h1><p id="sub"></p><span class="sync" id="sync"><i></i><span>Pokrok se ukládá v tomto zařízení</span></span></div>
+<div class="hello"><h1 id="greet">Ahoj!</h1><p id="sub"></p><div class="cbar" id="cbar"></div><span class="sync" id="sync"><i></i><span>Pokrok se ukládá v tomto zařízení</span></span></div>
 <div class="ov">
 <div class="ovl">
   <button class="xpstrip" data-xp aria-label="Body, úrovně a odznaky"></button>
@@ -416,7 +416,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
     <button class="b" data-mode="abcd" aria-pressed="false"><i>2</i><span><b>Procvičit</b><small>ABCD a víc možností</small></span></button>
     <button class="p" data-mode="open" aria-pressed="false"><i>3</i><span><b>Psát</b><small>otevřené odpovědi jako v testu</small></span></button>
   </div>
-  <div class="bar"><p class="tip" id="mtip"></p><select class="pill" id="qsel" aria-label="Téma"></select></div>
+  <div class="bar"><p class="tip" id="mtip"></p><button class="pill ghost sm" data-ok>Okruhy</button><select class="pill" id="qsel" aria-label="Téma"></select></div>
 
 <style>
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -513,6 +513,7 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
 </style>
 <section id="hry" hidden>
   <h1 class="ttl">Hry a opakování</h1>
+  <div class="hgbar"><span class="tip">Hry losují jen ze zaškrtnutých okruhů.</span><button class="pill ghost sm" data-ok>Okruhy</button></div>
   <div id="gmenu" class="games">
     <button class="game b" data-dl="exam" data-ex="zap" hidden><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 16h16M16 24h6M26 24h6M16 32h6M26 32h6"/></svg><b>Zápočet nanečisto</b><small>4 příklady za 30 minut v Dílně, výsledky až na konci</small></button>
     <button class="game y" data-dl="mix" data-ex="gen" hidden><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0 1 28-10M40 24a16 16 0 0 1-28 10"/><path d="M36 6v8h-8M12 42v-8h8"/></svg><b>Daňová dílna</b><small>10 typů příkladů, každý krok zvlášť, nápověda ke každé chybě</small></button>
@@ -877,6 +878,47 @@ select.pill{appearance:none;-webkit-appearance:none;padding-right:36px;backgroun
     </div>
   </dialog>
 </section>
+
+<style>
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.cbar .cbn{font-weight:600;font-size:14px;margin-right:4px}
+.pill.sm{min-height:36px;padding:4px 14px;font-size:13.5px}
+.ptmv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ptmv[hidden]{display:none}
+.ptmv input{min-height:36px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 12px;font:inherit;font-size:14px}
+.ptq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--p);color:#151515;border-radius:20px;padding:14px 18px;margin-bottom:14px}
+.ptq small{display:block;font-size:12px;font-weight:700;opacity:.65;text-transform:uppercase}.ptq b{font-size:16px}
+.ptq .ptb{display:flex;flex-wrap:wrap;gap:6px}.ptq .pill.ghost{border-color:#151515;color:#151515}.ptq .ptmv{flex-basis:100%}
+.ptq .ptmv input{background:#fffdf8;color:#151515;border-color:#15151540}
+.cw{position:relative;display:grid}
+.cmore{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffffb0;color:#151515;font-size:20px;font-weight:700;line-height:1;cursor:pointer;z-index:2}
+.cmore:hover{background:#fff}
+.cmenu{position:absolute;top:50px;right:10px;z-index:5;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:6px;display:grid;gap:2px;min-width:230px;box-shadow:0 12px 30px #0003}
+.cmenu[hidden]{display:none}
+.cmenu>button{text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer}
+.cmenu>button:hover{background:var(--card)}.cmenu .ptmv{padding:4px 8px 8px}
+.archv{margin:18px 0 6px;border-radius:20px;background:var(--card);padding:6px 16px}
+.archv summary{cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;gap:8px}
+.archv summary b{background:var(--ink);color:var(--bg);border-radius:99px;font-size:12px;padding:2px 9px}
+.archv .cgrid{margin:6px 0 12px}
+.ca .course{opacity:.62;filter:saturate(.7)}
+.ca .cst{position:absolute;top:12px;right:12px;background:#151515;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.ca .cst em{font-style:normal;color:var(--y)}
+.ca>.pill{position:absolute;bottom:14px;right:14px}
+.okdlg{overflow:auto;border:0;border-radius:24px;padding:20px 22px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:88vh;box-shadow:0 20px 60px #0005}
+.okdlg::backdrop{background:#1514128f}
+.okdlg h3{font-size:24px;margin-bottom:4px}.okdlg h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 4px}
+.oknote{background:var(--y);color:#151515;border-radius:12px;padding:8px 12px;font-size:14px}
+.okq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.okrw{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;border-radius:12px;cursor:pointer;font-size:15px}
+.okrw:hover{background:var(--card)}
+.okrw input{width:22px;height:22px;accent-color:#151515;flex:none}
+.okrw span{flex:1}.okrw em{font-style:normal;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.okrw:has(input:not(:checked)) span{color:var(--mut);text-decoration:line-through}
+.okmsg{min-height:20px;margin:6px 0 0;font-weight:600;color:var(--bad)}
+.okact{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.pdone{margin:0;padding-left:18px}.pdone li{margin:3px 0}.pdone small{color:var(--mut)}
+.hgbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px}
+</style>
 
 <section id="plan" hidden>
   <h1 class="ttl" id="pttl">Plán</h1>
@@ -1368,7 +1410,7 @@ const COURSES=[
    GR:[['Egypt',['ed','ea','es','em','eu']],['Mezopotámie',['md','ma','ms']],['Další',['u','s']]],
    TN:{e:'Egypt',m:'Mezopotámie',x:'Konec / cizí vláda'},FG:{e:'Egypt',m:'Mezopotámie'}})},
  {id:'czu-op',grp:'czu',kind:'sem',subj:'OP',subjName:'Občanské právo',title:'Občanské právo',short:'Občanské právo',
-  desc:'14 okruhů podle sylabu ZS 2026/27, od základů po soudní řízení. Písemka 30 ABCD (min. 18 bodů), ústní: vysvětlíš 2 pojmy.',test:'2026-12-08',start:'2026-12-04',key:'czu-op-v1',doc:'op',col:'b',
+  desc:'Okruhy podle sylabu ZS 2026/27 – nájem, rodinné právo a soudní řízení jsou odškrtnuté (nebudou ve zkoušce). Písemka 30 ABCD (min. 18 bodů), ústní: vysvětlíš 2 pojmy.',test:'2026-12-15',start:'2026-12-04',key:'czu-op-v1',doc:'op',col:'b',
   D:Object.assign(C_OP,{DIA:[],TLK:[],
    BLOCKS:OP_BLOCKS,
    SH:{e1:'zásady, prameny',e2:'osoby, svéprávnost',e3:'právní jednání',e4:'čas, promlčení',e5:'osobnost',m1:'věci, vlastnictví',m2:'spoluvlast., SJM',m3:'náhrada újmy',m4:'závazky',m5:'smlouvy',m6:'nájem',x1:'rodinné právo',x2:'dědické právo',x3:'soudní řízení'},
@@ -1442,7 +1484,7 @@ const hello=()=>{const h=now.getHours(),n=name();return (h<10?'Dobré ráno':h<1
 /* ===== sync (claude db, per-user private, doc per course) ===== */
 let ref=null,dbx=null,uid=null,unsub=null,pushT=null,writing=false,again=false,lastJ='',tmS=null;
 function syncUI(st){if(typeof auth==='function'&&auth()&&!dbx){cloudUI(cloudSt);return}const el=$('sync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Synchronizováno mezi zařízeními':st==='wait'?'Synchronizuji…':st==='slow'?'Server zatím neodpovídá – ukládám v zařízení':'Pokrok se ukládá jen v tomto zařízení'}
-const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null});
+const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null});
 function mergeObj(L,R){
   L=Object.assign(blank(),L||{});if(!R||typeof R!=='object')return L;
   const le=L.ep||0,re=R.ep||0;
@@ -1456,7 +1498,7 @@ function mergeObj(L,R){
   const mc={...(R.mc||{})};Object.entries(L.mc||{}).forEach(([k,v])=>{if(!mc[k]||v[1]>mc[k][1])mc[k]=v});L.mc=mc;
   const rx=Array.isArray(R.ex)?R.ex:[];if(rx.length>(L.ex||[]).length||(rx.length===(L.ex||[]).length&&newer))L.ex=rx;
   if((newer||!L.last)&&R.last)L.last=R.last;if(R.testSet&&(newer||!L.testSet)){L.test=R.test;L.start=R.start;L.testSet=1}
-  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;L.u=Math.max(L.u||0,R.u||0);return L;
+  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;if((R.offT||0)>(L.offT||0)){L.off=R.off;L.offT=R.offT}if(newer&&R.arch!==undefined)L.arch=R.arch;if(newer&&R.askd)L.askd=R.askd;L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;L.u=Math.max(L.u||0,R.u||0);return L;
 }
 function merge(R){S=mergeObj(S,R)}
 let synced=false;
@@ -1944,7 +1986,7 @@ const COLV={y:'var(--y)',b:'var(--b)',p:'var(--p)',o:'var(--o)'};
 const ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
 const gcal=(c,d)=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Test: '+c.title+' ('+c.subj+')')}&dates=${ymd(d)}/${ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))}&details=${encodeURIComponent('Připravuj se v Učebně – plán učení je přizpůsobený tomuhle datu.')}`;
 function testsBlock(){
-  const cs=COURSES.filter(c=>myG().includes(c.grp));if(!cs.length)return '';
+  const cs=COURSES.filter(c=>myG().includes(c.grp)&&!archOf(c));if(!cs.length)return '';
   const items=cs.map(c=>{const ds=testOf(c,courseS(c));const d=pD(ds);return{c,ds,d,dl:Math.round((d-t0)/864e5)}}).sort((a,b)=>a.ds<b.ds?-1:a.ds>b.ds?1:0);
   const base=new Date(t0.getFullYear(),t0.getMonth()+hcOff,1),y=base.getFullYear(),mo=base.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
   let cal=['Po','Út','St','Čt','Pá','So','Ne'].map(d=>`<span class="dn">${d}</span>`).join('');for(let i=0;i<first;i++)cal+='<i></i>';
@@ -1956,18 +1998,18 @@ function testsBlock(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hcal]');if(b){hcOff+=+b.dataset.hcal;home()}});
 
 /* ===== home: kurzy ===== */
-function courseStats(c){const o=loadS(c.key);const n=c.D.Q.length;const ok=c.D.Q.filter(q=>o.r[q[0]]===2).length;const t=pD(testOf(c,o));const dl=Math.round((t-t0)/864e5);
+function courseStats(c){const o=loadS(c.key);const QQ=selD(c).Q;const n=QQ.length;const ok=QQ.filter(q=>o.r[q[0]]===2).length;const t=pD(testOf(c,o));const dl=Math.round((t-t0)/864e5);
   return{um:n?Math.round(ok/n*100):0,mc:mcPctOf(o),min:Math.floor(Object.values(o.t).reduce((a,b)=>a+b,0)/60),dl,t}}
 const DECO={y:'<svg class="deco" style="right:-20px;top:-24px" width="150" height="120" viewBox="0 0 130 110"><path d="M10 110V84h22V62h22V40h22v22h22v22h22v26z" fill="#e8c240"/></svg>',b:'<svg class="deco" style="right:-18px;bottom:-26px" width="140" height="140" viewBox="0 0 140 140"><path d="M70 6l12 34 32-16-12 34 34 12-34 12 12 34-32-16-12 34-12-34-32 16 12-34-34-12 34-12-12-34 32 16z" fill="#8fa7d9"/></svg>',p:'',o:''};
 const codeBox=(big)=>`<form class="codebox${big?' big':''}" data-code><div>${big?'<b>Zadej kód své školy</b><p>Kód ti dá ten, kdo ti appku poslal. Podle něj uvidíš kurzy pro svou třídu nebo obor.</p>':'<b>Máš další kód?</b>'}</div><div class="tdf"><input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kód školy" aria-label="Kód školy"><button class="pill">Odemknout</button></div><p class="tdmsg" aria-live="polite"></p></form>`;
 const cCard=c=>{const st=courseStats(c),cp=cProg(c);return `<button class="course ${c.col} past" data-course="${esc(c.id)}">${DECO[c.col]||''}${cp.isNew?`<em class="cnew">${cp.fresh?'Nový kurz':'Nová látka'}</em>`:''}<small>${st.dl>0?`Test ${VE[st.t.getDay()]} ${tDate(st.t)} · za ${st.dl} ${daysWord(st.dl)}`:st.dl===0?'Test je dnes!':'Test proběhl'}</small><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><div class="cprog"><span>${cp.kind} · ${cp.done}/${cp.n} ${cp.w} hotovo</span><i><b style="width:${cp.n?Math.round(cp.done/cp.n*100):0}%"></b></i>${cp.next?`<span class="cnx">Další: ${esc(cp.next)}</span>`:''}</div><div class="nums"><div class="u"><b>${st.um} %</b><small>umím</small></div><div><b>${st.mc===null?'–':st.mc+' %'}</b><small>ABCD</small></div><div><b>${st.min} min</b><small>učení</small></div></div><span class="go">Otevřít kurz →</span></button>`};
-function cProg(c){const o=courseS(c),bl=(c.D&&c.D.BLOCKS)||[],bd=o.bd||{},sem=KIND(c)==='sem';
+function cProg(c){const o=courseS(c),bl=selD(c).BLOCKS||[],bd=o.bd||{},sem=KIND(c)==='sem';
   const done=bl.filter(b=>bd[b[1]]).length,nx=bl.find(b=>!bd[b[1]]);
   const fresh=!o.u&&!o.seen,isNew=!!c.upd&&Math.round((t0-pD(c.upd))/864e5)<=14&&(o.seen||'')<c.upd;
   return{kind:sem?'Celý semestr':'Kapitola',w:sem?(bl.length<5&&bl.length>1?'okruhy':'okruhů'):(bl.length<5&&bl.length>1?'bloky':'bloků'),n:bl.length,done,next:nx?nx[0]:'',isNew,fresh}}
 /* kapitoly s blížícím se testem první, proběhlé na konec */
 function cSort(a,b){const ta=testOf(a,courseS(a)),tb=testOf(b,courseS(b));const pa=ta<todayS,pb=tb<todayS;if(pa!==pb)return pa?1:-1;return pa?(ta<tb?1:-1):(ta<tb?-1:ta>tb?1:0)}
-function contHome(){const c=COURSES.find(x=>x.id===ls('uceni-course'));if(!c||!myG().includes(c.grp))return '';const o=courseS(c);if(!o.u&&!o.last)return '';
+function contHome(){const c=COURSES.find(x=>x.id===ls('uceni-course'));if(!c||!myG().includes(c.grp))return '';const o=courseS(c);if(o.arch||(!o.u&&!o.last))return '';
   const cp=cProg(c),l=o.last;const nb=((c.D&&c.D.BLOCKS)||[]).find(b=>b[0]===cp.next);const st=l&&l.m&&nb&&String(l.f).startsWith(nb[1])?' · '+({read:'čtení',abcd:'ABCD',open:'psaní odpovědí'}[l.m]||''):'';
   return `<button class="hcont" data-resume="${esc(c.id)}"><small>Pokračuj, kde jsi skončil · ${esc(c.subjName)}</small><b>${esc(c.title)}</b><span>${cp.next?`${cp.kind==='Celý semestr'?'Okruh':'Blok'} ${cp.done+1} z ${cp.n}: ${esc(cp.next)}${st}`:'Všechno probráno – teď opakuj slabá místa a zkus zkušební test.'}</span><i>Pokračovat →</i></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-resume]');if(!b)return;openCourse(b.dataset.resume);$('cont').onclick()});
@@ -2031,9 +2073,9 @@ function home(){
   $('hgreet').textContent=hello();const mg=myG();
   xpUI();
   if(!mg.length){$('subjects').innerHTML=codeBox(true);return}
-  $('subjects').innerHTML=''+contHome()+testsBlock()+GROUPS.filter(g=>mg.includes(g.id)).map(g=>{const cs=COURSES.filter(c=>c.grp===g.id);const subs=[...new Set(cs.map(c=>c.subj))];
-    return `<div class="grp"><div class="grph"><h2>${esc(g.name)}</h2><button class="rep" data-hideg="${g.id}" title="Odebrat školu z mého účtu">Odebrat</button></div>${subs.length?subs.map(sj=>{const cc=cs.filter(c=>c.subj===sj);return `<div class="subj"><div class="subh"><span class="sabbr">${esc(sj)}</span><h3>${esc(cc[0].subjName)}</h3></div><div class="cgrid">${cc.slice().sort(cSort).map(cCard).join('')}</div></div>`}).join(''):'<p class="tip empty">Zatím tu nejsou žádné kurzy. Pošli materiály přes „Chybí ti kurz?“ a připravím je.</p>'}</div>`}).join('')+
-  `<button class="course add" data-kform><b>+ Chybí ti kurz nebo předmět?</b><p>Vyplň krátký formulář – předmět, téma, datum testu a materiály. Kurz ti připravím.</p></button>`+codeBox(false);
+  $('subjects').innerHTML=''+postTest()+contHome()+testsBlock()+GROUPS.filter(g=>mg.includes(g.id)).map(g=>{const cs=COURSES.filter(c=>c.grp===g.id&&!archOf(c));const subs=[...new Set(cs.map(c=>c.subj))];
+    return `<div class="grp"><div class="grph"><h2>${esc(g.name)}</h2><button class="rep" data-hideg="${g.id}" title="Odebrat školu z mého účtu">Odebrat</button></div>${subs.length?subs.map(sj=>{const cc=cs.filter(c=>c.subj===sj);return `<div class="subj"><div class="subh"><span class="sabbr">${esc(sj)}</span><h3>${esc(cc[0].subjName)}</h3></div><div class="cgrid">${cc.slice().sort(cSort).map(cWrap).join('')}</div></div>`}).join(''):COURSES.some(c=>c.grp===g.id)?'<p class="tip empty">Všechny kurzy téhle školy máš hotové nebo schované – najdeš je dole.</p>':'<p class="tip empty">Zatím tu nejsou žádné kurzy. Pošli materiály přes „Chybí ti kurz?“ a připravím je.</p>'}</div>`}).join('')+
+  archBlock()+`<button class="course add" data-kform><b>+ Chybí ti kurz nebo předmět?</b><p>Vyplň krátký formulář – předmět, téma, datum testu a materiály. Kurz ti připravím.</p></button>`+codeBox(false);
 }
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-code]');if(!f)return;e.preventDefault();const v=f.elements.c.value;const g=unlock(v);
   if(g){home();if(!$('pm').hidden)pOpen();}else f.querySelector('.tdmsg').textContent=v.trim()?'Tenhle kód neznám. Zkontroluj ho, velikost písmen nevadí.':'Napiš kód.'});
@@ -2046,7 +2088,7 @@ function showHome(){
 }
 function openCourse(id){
   const c=COURSES.find(x=>x.id===id)||COURSES[0];C=c;ls('uceni-course',c.id);
-  ({T,Q,F,TL,CMP,MC,FT,DIA,TLK,SH,GR,TN,FG,BLOCKS}=c.D);CICO=c.D.ICO||ICO;
+  ({T,Q,F,TL,CMP,MC,FT,DIA,TLK,SH,GR,TN,FG,BLOCKS}=selD(c));CICO=c.D.ICO||ICO;
   KEY=c.key;S=loadS(KEY);saveProfile();
   if(!S.start){S.start=S.u?c.start:(todayS<c.start?c.start:todayS);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   if(S.pv!==2){try{migPlan()}catch(e){}S.pv=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -3179,6 +3221,84 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-vzor]');if
   const b=e.target.closest('[data-dl]');if(!b)return;const dg=b.closest('dialog');if(dg)dg.close();DL.open(b.dataset.dl)});
 {const _gm=gameMenu;gameMenu=function(){_gm();const g=!!(C&&C.D.GEN);document.querySelectorAll('#gmenu .game').forEach(b=>{if(b.dataset.dr)b.hidden=!g;else if(g&&!b.dataset.dl)b.hidden=true})}}
 function genStart(){DL.open('mix')}function zapStart(){DL.open('exam')}var zpT=0;
+
+/* ===== v10: výběr okruhů, hotové a schované kurzy, posun termínu, střední × vysoká ===== */
+const LVL=c=>c&&c.grp==='gyza'?'ss':'vs';
+const OFFDEF={'czu-op':{m6:1,x1:1,x3:1}};
+const OFFNOTE={'czu-op':'Podle vyučujícího nebude ve zkoušce: nájem, rodinné právo a občanské soudní řízení. Kdyby se to změnilo, jen je zase zaškrtni.'};
+const SEMT={'czu-op':['e1','e2','e3','e4','e5']};
+const offOf=(c,o)=>{o=o||courseS(c);const f=o.off||OFFDEF[c.id]||{};const r={};Object.keys(f).forEach(k=>{if(f[k]&&c.D.T[k])r[k]=1});return r};
+function selD(c){const D=c.D,off=offOf(c,loadS(c.key));if(!Object.keys(off).length)return D;const on=t=>!off[t];
+  return Object.assign({},D,{T:Object.fromEntries(Object.entries(D.T).filter(([k])=>on(k))),Q:D.Q.filter(q=>on(q[1])),MC:(D.MC||[]).filter(m=>on(m[0])),
+    F:(D.F||[]).filter(f=>!f[3]||on(f[3])),CMP:(D.CMP||[]).filter(r=>!r[3]||on(r[3])),BLOCKS:(D.BLOCKS||[]).filter(b=>String(b[1]).split(',').some(on))})}
+const okW=()=>LVL(C)==='ss'?['Kapitoly','kapitol','Kapitoly k testu']:['Okruhy','okruhů','Okruhy ke zkoušce'];
+function okLabel(){if(!C)return '';const n=Object.keys(C.D.T).length,on=Object.keys(T).length;return okW()[0]+(on<n?` ${on}/${n}`:'')}
+const tPct=k=>{const qs=C.D.Q.filter(q=>q[1]===k);return qs.length?Math.round(qs.filter(q=>S.r[q[0]]===2).length/qs.length*100):0};
+function okOpen(){if(!C)return;let d=$('okDlg');if(!d){d=document.createElement('dialog');d.id='okDlg';d.className='okdlg';document.body.appendChild(d);
+    d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+  const off=offOf(C,S),ks=Object.keys(C.D.T),grp={};ks.forEach(k=>{const g=k[0];(grp[g]=grp[g]||[]).push(k)});const W=okW();
+  d.innerHTML=`<h3>${W[2]}</h3><p class="tip">Zaškrtni, co chceš trénovat. Odškrtnuté zmizí z učení, her, testů nanečisto i z plánu. Pokrok v nich zůstane.</p>${OFFNOTE[C.id]?`<p class="oknote">${esc(OFFNOTE[C.id])}</p>`:''}
+  <div class="okq"><button class="pill ghost" data-okq="all">Vše</button><button class="pill ghost" data-okq="weak">Jen co neumím</button>${SEMT[C.id]?'<button class="pill ghost" data-okq="sem">Jen ze seminářů</button>':''}</div>
+  <div class="okl">${Object.entries(grp).map(([g,a])=>`<div class="okg">${TN&&TN[g]?`<h4>${esc(TN[g])}</h4>`:''}${a.map(k=>{const p=tPct(k);return `<label class="okrw"><input type="checkbox" value="${k}"${off[k]?'':' checked'}><span>${esc(C.D.T[k])}</span><em>${p} %</em></label>`}).join('')}</div>`).join('')}</div>
+  <p class="okmsg" id="okmsg" aria-live="polite"></p><div class="okact"><button class="pill ghost" data-okx>Zrušit</button><button class="pill" data-okgo>Uložit</button></div>`;
+  d.showModal()}
+function okApply(){const d=$('okDlg'),boxes=[...d.querySelectorAll('.okrw input')],on=boxes.filter(b=>b.checked);
+  if(!on.length){$('okmsg').textContent='Nech zaškrtnutý aspoň jeden.';return}
+  const off={};boxes.forEach(b=>{if(!b.checked)off[b.value]=1});S.off=off;S.offT=Date.now();save(true);d.close();
+  const tab=TABS.find(t=>!$(t).hidden)||'prehled';openCourse(C.id);showTab(tab);toast(ico('check','ti'),'Uloženo',`${okW()[0]}: trénuješ ${on.length} z ${boxes.length}. Plán se přepočítal.`)}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-ok]')){okOpen();return}
+  const q=e.target.closest('[data-okq]');if(q){const d=$('okDlg'),bx=[...d.querySelectorAll('.okrw input')];
+    if(q.dataset.okq==='all')bx.forEach(b=>b.checked=true);
+    else if(q.dataset.okq==='sem'){const s=SEMT[C.id]||[];bx.forEach(b=>b.checked=s.includes(b.value))}
+    else{const w=bx.filter(b=>tPct(b.value)<60);if(!w.length){$('okmsg').textContent='Všechno umíš aspoň na 60 % – nech zaškrtnuté vše.';return}bx.forEach(b=>b.checked=tPct(b.value)<60)}
+    $('okmsg').textContent='';return}
+  if(e.target.closest('[data-okgo]')){okApply();return}
+  if(e.target.closest('[data-okx]')){$('okDlg').close()}});
+
+/* ---------- hotové a schované kurzy ---------- */
+const archOf=c=>courseS(c).arch||null;
+function setCS(c,fn){if(C&&c.key===KEY){fn(S);save(true)}else{const o=loadS(c.key);fn(o);o.u=Date.now();try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}if(typeof cloudPush==='function')cloudPush(800)}}
+function archSet(id,s){const c=COURSES.find(x=>x.id===id);if(!c)return;setCS(c,o=>{if(s)o.arch={s,d:todayS};else o.arch=null;o.askd=testOf(c,o)});
+  if(s==='done')toast(ico('check','ti'),'Hotovo! 🎉',`${c.subjName} – ${c.title} je mezi hotovými. Najdeš ho dole na hlavní stránce.`);
+  else if(s==='hide')toast(ico('check','ti'),'Schováno',`${c.title} najdeš dole v „Hotové a schované“.`);
+  else toast(ico('check','ti'),'Kurz je zpátky',`${c.title} je zase mezi aktivními.`);
+  if(C&&C.id===id)archUI();if(document.body.classList.contains('home'))home()}
+function moveTest(id,ds){const c=COURSES.find(x=>x.id===id);if(!c||!/^\d{4}-\d{2}-\d{2}$/.test(ds))return;
+  setCS(c,o=>{o.test=ds;o.testSet=1;o.askd=null;o.arch=null});
+  if(C&&C.id===id){replan();stats();plan();cal();contCard();tdUI();archUI()}
+  toast(ico('check','ti'),'Termín posunutý',`${c.title}: ${VE[pD(ds).getDay()]} ${tDate(pD(ds))}. Plán se přepočítal.`);if(document.body.classList.contains('home'))home()}
+/* po termínu: vysoká se zeptá, střední se přesune sama */
+function postTest(){const out=[];COURSES.filter(c=>myG().includes(c.grp)).forEach(c=>{const o=courseS(c),t=testOf(c,o);if(o.arch||t>=todayS||o.askd===t)return;
+    if(LVL(c)==='ss'){setCS(c,x=>{x.arch={s:'done',d:todayS,auto:1};x.askd=t});return}out.push(c)});
+  return out.map(c=>{const t=testOf(c,courseS(c));return `<div class="ptq"><div><small>${esc(c.subjName)}</small><b>${esc(c.title)}: termín byl ${VE[pD(t).getDay()]} ${tDate(pD(t))} – jak to dopadlo?</b></div>
+    <div class="ptb"><button class="pill" data-arch="done" data-cid="${c.id}">Složeno 🎉</button><button class="pill ghost" data-mvopen="${c.id}">Posunout termín</button><button class="pill ghost" data-still="${c.id}">Ještě se učím</button></div>
+    <form class="ptmv" data-mv="${c.id}" hidden><input type="date" min="${todayS}" required aria-label="Nový termín"><button class="pill">Uložit termín</button></form></div>`}).join('')}
+function archBlock(){const cs=COURSES.filter(c=>myG().includes(c.grp)&&archOf(c));if(!cs.length)return '';
+  return `<details class="archv"><summary>Hotové a schované <b>${cs.length}</b></summary><div class="cgrid">${cs.map(c=>{const a=archOf(c),nw=a.s!=='hide'&&LVL(c)==='ss'&&c.upd&&c.upd>a.d;
+    return `<div class="cw ca">${cCard(c)}<span class="cst">${a.s==='done'?'✓ Hotovo':'Schované'}${nw?' · <em>Nové učivo</em>':''}</span><button class="pill sm" data-arch="" data-cid="${c.id}">Obnovit</button></div>`}).join('')}</div></details>`}
+const cWrap=c=>`<div class="cw">${cCard(c)}<button class="cmore" data-cmore="${c.id}" aria-label="Možnosti kurzu ${esc(c.title)}" aria-expanded="false">⋯</button><div class="cmenu" hidden><button data-arch="done" data-cid="${c.id}">✓ Hotovo – mám složeno</button><button data-arch="hide" data-cid="${c.id}">Schovat z přehledu</button>${LVL(c)==='vs'?`<button data-mvopen="${c.id}">Posunout termín</button><form class="ptmv" data-mv="${c.id}" hidden><input type="date" min="${todayS}" value="${testOf(c,courseS(c))}" required aria-label="Nový termín"><button class="pill sm">Uložit</button></form>`:''}</div></div>`;
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-cmore]');if(m){e.stopPropagation();const mn=m.nextElementSibling,op=mn.hidden;document.querySelectorAll('.cmenu').forEach(x=>x.hidden=true);mn.hidden=!op;m.setAttribute('aria-expanded',String(op));return}
+  if(!e.target.closest('.cmenu'))document.querySelectorAll('.cmenu').forEach(x=>x.hidden=true);
+  const a=e.target.closest('[data-arch]');if(a&&a.dataset.cid){archSet(a.dataset.cid,a.dataset.arch||null);return}
+  const s=e.target.closest('[data-still]');if(s){const c=COURSES.find(x=>x.id===s.dataset.still);setCS(c,o=>{o.askd=testOf(c,o)});home();return}
+  const mv=e.target.closest('[data-mvopen]');if(mv){const f=document.querySelector(`[data-mv="${mv.dataset.mvopen}"]`);if(f){f.hidden=false;const i=f.querySelector('input');i.focus();if(i.showPicker)try{i.showPicker()}catch(_){}}}});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-mv]');if(!f)return;e.preventDefault();moveTest(f.dataset.mv,f.querySelector('input').value)});
+
+/* ---------- uvnitř kurzu: lišta s okruhy, termínem a hotovo ---------- */
+function archUI(){if(!C)return;document.querySelectorAll('[data-ok]').forEach(b=>b.textContent=okLabel());
+  const a=S.arch,el=$('cbar');if(!el)return;const vs=LVL(C)==='vs',t=testOf(C,S);
+  el.innerHTML=(a?`<span class="cbn">${a.s==='done'?'✓ Kurz máš mezi hotovými.':'Kurz je schovaný.'}</span><button class="pill sm" data-arch="" data-cid="${C.id}">Obnovit</button>`:'')+
+    `<button class="pill ghost sm" data-ok>${esc(okLabel())}</button>`+
+    (vs?`<button class="pill ghost sm" data-mvopen="${C.id}">Posunout termín</button><form class="ptmv" data-mv="${C.id}" hidden><input type="date" min="${todayS}" value="${t}" required aria-label="Nový termín"><button class="pill sm">Uložit</button></form>`:'')+
+    (a?'':`<button class="pill ghost sm" data-arch="done" data-cid="${C.id}">✓ Hotovo</button>`)}
+{const _oc=openCourse;openCourse=function(id){const c=COURSES.find(x=>x.id===id);
+  if(c&&c.id==='czu-op'){const o=loadS(c.key);if(!o.z15){o.z15=1;if(o.testSet&&o.test<'2026-12-15'){o.test='2026-12-15'}try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}}}
+  _oc(id);document.body.classList.toggle('lv-ss',LVL(C)==='ss');document.body.classList.toggle('lv-vs',LVL(C)==='vs');archUI()}}
+{const _po=pOpen;pOpen=function(){_po();const cs=COURSES.filter(c=>myG().includes(c.grp)&&(archOf(c)||{}).s==='done');if(!cs.length)return;
+  const sec=document.createElement('div');sec.className='pmsec';sec.innerHTML=`<h3>Složené zkoušky a testy</h3><ul class="pdone">${cs.map(c=>`<li><b>${esc(c.subjName)}</b> – ${esc(c.title)} <small>${tDate(pD(archOf(c).d))}</small></li>`).join('')}</ul>`;
+  const b=$('pmbody'),secs=b.querySelectorAll('.pmsec');b.insertBefore(sec,secs[2]||null)}}
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
