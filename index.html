@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226143218">
+<meta name="ucebna-build" content="20261226150317">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -1653,6 +1653,11 @@ const GEN = {
     const P = rnd(4000, 9000, 1000), g = until(() => rnd(-5, 5, .5), v => v), Y = rd(P * (1 + g / 100)), G = rd(Y - P), up = G > 0;
     const w = `Y − Y* = ${n(Y)} − ${n(P)} = ${z(G)}`;
     return {
+      calc: [
+        { l: 'Absolutní mezera produktu (Y − Y*)', v: G, u: 'mld. Kč', d: 0, h: 'Skutečný HDP minus potenciální produkt.', e: [[-G, 'Opačné znaménko – počítá se skutečný HDP minus potenciál.']] },
+        { l: 'Mezera v % potenciálního HDP', v: g, u: '%', d: 2, f: 1, h: 'Absolutní mezeru vyděl potenciálem Y* a vynásob 100.', e: [[rd(G / Y * 100, 2), 'Dělíš skutečným HDP – dělí se potenciálem Y*.'], [rd(G / P, 4), 'Zapomněl(a) jsi vynásobit 100.'], [-g, 'Opačné znaménko.']] },
+        { l: 'Ekonomika je', o: ['nad potenciálem – přehřívá se', 'pod potenciálem – kapacity leží ladem'], v: up ? 0 : 1, f: 1 }
+      ],
       text: [`Reálný HDP ekonomiky je ${n(Y)} mld. Kč, potenciální produkt se odhaduje na ${n(P)} mld. Kč.`],
       steps: [`Absolutní mezera: ${w} mld. Kč`, `Relativní mezera: ${z(G)} / ${n(P)} · 100 = ${z(g)} %`, up ? 'Kladná mezera: ekonomika nad potenciálem, přehřívá se.' : 'Záporná mezera: ekonomika pod potenciálem, část kapacit leží ladem.'],
       pool: [
@@ -1671,6 +1676,11 @@ const GEN = {
     const { A, a, b } = until(() => ({ A: one([.5, .8, 1.2, 1.5, 2, 2.5]), a: rnd(8, 25), b: rnd(8, 30) }), v => v.a !== v.b && rd(v.A * v.a * v.b) !== 100);
     const s = a * b, Y = rd(A * s), Y2 = rd(Y * 1.1);
     return {
+      calc: [
+        { l: 'K^0,5 · L^0,5 (√K · √L)', v: s, d: 2, h: 'Odmocni K a L zvlášť a výsledky vynásob.', e: [[a + b, 'To je součet odmocnin – mají se násobit.'], [a * a * b * b, 'Nejdřív odmocni, teprve pak násob.']] },
+        { l: 'Produkt Y = A · K^0,5 · L^0,5', v: Y, d: 2, f: 1, h: 'Součin odmocnin vynásob A.', e: [[s, 'Chybí vynásobit souhrnnou produktivitou A.']] },
+        { l: 'Y, když A vzroste o 10 %', v: Y2, d: 2, f: 1, h: 'Celý produkt vynásob 1,1.', e: [[rd(Y + 10), 'O 10 %, ne o 10 jednotek.']] }
+      ],
       text: [`Produkční funkce má tvar Y = A · K^α · L^(1−α). Platí A = ${n(A)}, K = ${n(a * a)}, L = ${n(b * b)} a α = 0,5.`],
       steps: [`√K · √L = ${a} · ${b} = ${n(s)}`, `Y = ${n(A)} · ${n(s)} = ${n(Y)}`, `A o 10 % vyšší: Y = ${n(Y)} · 1,1 = ${n(Y2)}`],
       pool: [
@@ -1692,6 +1702,12 @@ const GEN = {
     }, v => v.x > .1);
     const { c, t, m, u, o, x } = v, G = rnd(20, 100, 10), ku = 1 / u, ko = 1 / o, yu = ku * G, yo = ko * G;
     return {
+      calc: [
+        { l: 'Multiplikátor uzavřené ekonomiky', v: ku, d: 2, h: 'k = 1 / (1 − c · (1 − t))', e: [[1 / (1 - c), 'Zapomněl(a) jsi na daň – ve jmenovateli je 1 − c · (1 − t).'], [1 / (1 - c * t), 'V závorce je (1 − t), ne t.']] },
+        { l: 'Multiplikátor otevřené ekonomiky', v: ko, d: 2, h: 'k = 1 / (1 − c · (1 − t) + m)', e: [[1 / x, 'Dovoz se ve jmenovateli přičítá (+ m), ne odečítá.'], [1 / (1 - c + m), 'Chybí daň: 1 − c · (1 − t) + m.']] },
+        { l: 'ΔY v uzavřené ekonomice', v: yu, u: 'mld. Kč', d: 2, f: 1, h: 'ΔY = k · ΔG (s nezaokrouhleným k)', e: [[G / (1 - c), 'To je multiplikátor bez daně.'], [G * u, 'Multiplikátorem se násobí, ne jeho jmenovatelem.']] },
+        { l: 'ΔY v otevřené ekonomice', v: yo, u: 'mld. Kč', d: 2, f: 1, h: 'ΔY = k · ΔG (s nezaokrouhleným k)', e: [[G / x, 'Dovoz se ve jmenovateli přičítá.'], [yu, 'To je výsledek pro uzavřenou ekonomiku.']] }
+      ],
       text: [`Keynesovský model: mezní sklon ke spotřebě c = ${n(c)}, sazba proporcionální daně t = ${n(t)}, v otevřené ekonomice navíc mezní sklon k dovozu m = ${n(m)}. Vláda v obou ekonomikách zvýší výdaje o ΔG = ${G} mld. Kč.`, 'Ceny a ostatní autonomní výdaje se nemění, kapacity jsou volné. Změny HDP počítej z nezaokrouhlených multiplikátorů, výsledky zaokrouhli na dvě desetinná místa.'],
       steps: [`k uzavřené = 1 / (1 − ${n(c)} · ${n(1 - t)}) = 1 / ${n(u)} = ${f(ku)}`, `k otevřené = 1 / (${n(u)} + ${n(m)}) = 1 / ${n(o)} = ${f(ko)}`, `ΔY uzavřené = ${G} / ${n(u)} = ${f(yu)} mld. Kč`, `ΔY otevřené = ${G} / ${n(o)} = ${f(yo)} mld. Kč`],
       pool: [
@@ -1728,6 +1744,12 @@ const GEN = {
     ];
     if (X2 > X1 && !up) pool.push(S('Export vzrostl, a proto se příspěvek zahraničního obchodu k agregátní poptávce zlepšil.', false, 'Dovoz vzrostl víc než vývoz, čistý export klesl.'));
     return {
+      calc: [
+        { l: 'Čistý export v 1. roce', v: a, u: 'mld. Kč', d: 0, h: 'NX = export − import', e: [[-a, 'Obráceně – čistý export je export minus import.']] },
+        { l: 'Čistý export ve 2. roce', v: b, u: 'mld. Kč', d: 0, h: 'NX = export − import', e: [[-b, 'Obráceně – export minus import.']] },
+        { l: 'Změna čistého exportu', v: d, u: 'mld. Kč', d: 0, f: 1, h: 'Změna = NX₂ − NX₁', e: [[-d, 'Změna je druhý rok minus první.'], [X2 - X1, 'To je změna exportu, ne čistého exportu.']] },
+        { l: 'Příspěvek zahraničního obchodu k poptávce se', o: ['zlepšil', 'zhoršil'], v: up ? 0 : 1, f: 1 }
+      ],
       text: [`V prvním roce byl export ${n(X1)} mld. Kč a import ${n(M1)} mld. Kč. Ve druhém roce byl export ${n(X2)} mld. Kč a import ${n(M2)} mld. Kč.`, 'Hodnoty jsou ve srovnatelných cenách, ostatní složky agregátní poptávky se nemění.'],
       steps: [`NX₁ = ${n(X1)} − ${n(M1)} = ${z(a)}`, `NX₂ = ${n(X2)} − ${n(M2)} = ${z(b)}`, `Změna = ${z(b)} − (${z(a)}) = ${z(d)} → ${up ? 'zlepšení' : 'zhoršení'}`], pool
     };
@@ -1735,6 +1757,11 @@ const GEN = {
   5() {
     const E = rnd(400, 2000, 100), p = until(() => rnd(15, 80, 5), v => v !== 50), I = rd(E * p / 100), D = E - I, q = 100 - p;
     return {
+      calc: [
+        { l: 'Domácí přidaná hodnota v exportu', v: D, u: 'mld. Kč', d: 0, f: 1, h: 'Hrubý export − dovážené vstupy', e: [[I, 'To jsou dovážené vstupy, ne domácí přidaná hodnota.'], [E + I, 'Dovážené vstupy se odečítají.']] },
+        { l: 'Podíl domácí přidané hodnoty na exportu', v: q, u: '%', d: 1, f: 1, h: 'Domácí přidaná hodnota / export · 100', e: [[p, 'To je dovozní (zahraniční) obsah, ne domácí podíl.'], [rd(q / 100, 4), 'Vynásob 100.']] },
+        { l: 'Dovozní obsah exportu', v: p, u: '%', d: 1, h: 'Dovážené vstupy / export · 100', e: [[q, 'To je domácí podíl.']] }
+      ],
       text: [`Odvětví vyvezlo zboží v hrubé hodnotě ${n(E)} mld. Kč. Dovážené vstupy použité při jeho výrobě stály ${n(I)} mld. Kč a představují veškerý zahraniční obsah exportu.`],
       steps: [`Domácí přidaná hodnota = ${n(E)} − ${n(I)} = ${n(D)} mld. Kč`, `Podíl domácí přidané hodnoty = ${n(D)} / ${n(E)} = ${q} %`, `Dovozní obsah = 100 − ${q} = ${p} %`],
       pool: [
@@ -1755,6 +1782,11 @@ const GEN = {
     const w = `${n(k)} · ${n(V)} / 1000 = ${f(H)} mld. Kč`;
     return {
       flip: !buy && 'Obrácená varianta: banka eura prodává, takže znaménka i směry jsou opačně než v taháku.',
+      calc: [
+        { l: 'Objem intervence v korunách', v: H, u: 'mld. Kč', d: 2, f: 1, h: 'kurz × miliony EUR / 1000 = miliardy Kč', e: [[k * V, 'To je v milionech Kč – převeď na miliardy (/ 1000).'], [V / k, 'Kurzem se násobí, ne dělí.']] },
+        { l: 'Devizové rezervy centrální banky', o: ['vzrostou', 'klesnou'], v: buy ? 0 : 1, f: 1 },
+        { l: 'Měnová báze', o: ['vzroste', 'klesne'], v: buy ? 0 : 1, f: 1 }
+      ],
       text: [`Centrální banka drží pevný kurz ${n(k)} Kč/EUR. Koruna je pod tlakem na ${buy ? 'posílení' : 'oslabení'}, banka proto obchodním bankám ${buy ? 'odkoupí' : 'prodá'} ${n(V)} mil. EUR. ${buy ? 'Zaplatí nově vytvořenými korunami, které jim připíše na rezervní účty.' : 'Odpovídající koruny jim strhne z rezervních účtů.'}`, 'Intervenci nesterilizuje. Neuvažuj další transakce ani přecenění.'],
       steps: [`Hodnota: ${w}`, `Devizové rezervy: ${buy ? '+' : '−'}${n(V)} mil. EUR`, `Měnová báze: ${buy ? '+' : '−'}${f(H)} mld. Kč`, buy ? 'Nákup eur = víc poptávky po eurech a víc korun na trhu → brzdí posilování.' : 'Prodej eur = víc eur na trhu a víc poptávky po korunách → brzdí oslabování.'],
       pool: [
@@ -1775,6 +1807,11 @@ const GEN = {
     const r = rn + dev, i = r + pi, w = `r = ${n(i)} − ${n(pi)} = ${n(r)} %`, st = dev > 0 ? 'restriktivní' : dev < 0 ? 'expanzivní' : 'neutrální';
     const pos = dev > 0 ? 'nad neutrální úrovní' : dev < 0 ? 'pod neutrální úrovní' : 'přesně na neutrální úrovni';
     return {
+      calc: [
+        { l: 'Reálná úroková sazba r', v: r, u: '%', d: 2, f: 1, h: 'r ≈ i − πᵉ', e: [[i + pi, 'Inflace se od nominální sazby odečítá.'], [pi - i, 'Obráceně: i − πᵉ.']] },
+        { l: 'Odchylka od neutrální sazby (r − rₙ)', v: dev, u: 'p. b.', d: 2, h: 'r − rₙ', e: [[-dev, 'Obráceně: r − rₙ.']] },
+        { l: 'Nastavení měnové politiky je', o: ['restriktivní', 'neutrální', 'expanzivní'], v: dev > 0 ? 0 : dev < 0 ? 2 : 1, f: 1 }
+      ],
       text: [`Roční nominální úroková sazba je ${n(i)} %, očekávaná inflace na stejné období ${n(pi)} % a neutrální reálná sazba ${n(rn)} %. Použij přibližný Fisherův vztah r ≈ i − πᵉ.`, 'Nastavení sazby posuzuj jen podle porovnání r s neutrální sazbou.'],
       steps: [w, `Odchylka: r − rₙ = ${n(r)} − ${n(rn)} = ${z(dev)} p. b.`, `Nastavení je ${st}.`],
       pool: [
@@ -1798,6 +1835,12 @@ const GEN = {
     const w = `ΔY = ${f(kt)} · (${z(T)}) = ${z(dY)} mld. Kč`;
     return {
       flip: !cut && 'Obrácená varianta: daně se zvyšují, takže ΔT je plus, ΔY minus a opatření je restriktivní.',
+      calc: [
+        { l: 'Daňový multiplikátor kₜ', v: kt, d: 2, h: 'kₜ = −c / (1 − c + m)', e: [[-kt, 'Daňový multiplikátor je záporný – vyšší daně produkt snižují.'], [-c / (1 - c), 'Chybí m ve jmenovateli: 1 − c + m.'], [-c / (1 - c - m), 'Dovoz se ve jmenovateli přičítá.']] },
+        { l: 'Změna daní ΔT', v: T, u: 'mld. Kč', d: 0, h: 'Snížení daní = záporné ΔT', e: [[-T, 'Pozor na znaménko: snížení daní je minus, zvýšení plus.']] },
+        { l: 'Změna HDP ΔY', v: dY, u: 'mld. Kč', d: 2, f: 1, h: 'ΔY = kₜ · ΔT', e: [[-dY, 'Znaménko: minus krát minus je plus.'], [rd(T / (1 - c + m), 2), 'Chybí c v čitateli multiplikátoru.']] },
+        { l: 'Opatření je', o: ['expanzivní – HDP roste', 'restriktivní – HDP klesá'], v: cut ? 0 : 1, f: 1 }
+      ],
       text: [`Otevřená ekonomika: mezní sklon ke spotřebě c = ${n(c)}, mezní sklon k dovozu m = ${n(m)}. Vláda ${cut ? 'sníží' : 'zvýší'} autonomní daně o ${a} mld. Kč, proporcionální daň neexistuje.`, 'Ceny, úroková sazba, kurz a ostatní autonomní výdaje se nemění. Daňový multiplikátor je kₜ = −c / (1 − c + m).'],
       steps: [`kₜ = −${n(c)} / (1 − ${n(c)} + ${n(m)}) = −${n(c)} / ${n(j)} = ${f(kt)}`, `ΔT = ${z(T)} mld. Kč`, w, cut ? 'Produkt roste → expanzivní opatření.' : 'Produkt klesá → restriktivní opatření.'],
       pool: [
@@ -1818,6 +1861,10 @@ const GEN = {
     const Vp = rnd(1400, 2200, 20), J = rnd(40, 160, 10), Bp = one([J, J + rnd(20, 100, 10), rnd(10, J - 10, 10), -rnd(20, 120, 10)]), R = Vp + Bp, B = Bp - J;
     const wp = `${n(R)} − ${n(Vp)} = ${z(Bp)}`, wb = `${z(Bp)} − ${n(J)} = ${z(B)}`;
     return {
+      calc: [
+        { l: 'Primární saldo', v: Bp, u: 'mld. Kč', d: 0, f: 1, h: 'příjmy − výdaje bez úroků', e: [[-Bp, 'Obráceně: příjmy minus výdaje.'], [B, 'To už je celkové saldo – primární je bez úroků.']] },
+        { l: 'Celkové saldo', v: B, u: 'mld. Kč', d: 0, f: 1, h: 'primární saldo − úrokové výdaje', e: [[Bp + J, 'Úroky se odečítají.'], [-B, 'Opačné znaménko.']] }
+      ],
       text: [`Veřejné rozpočty mají za rok příjmy R = ${n(R)} mld. Kč, výdaje bez úroků Vₚ = ${n(Vp)} mld. Kč a úrokové výdaje J = ${n(J)} mld. Kč.`],
       steps: [`Primární saldo: ${wp} mld. Kč`, `Celkové saldo: ${wb} mld. Kč`],
       pool: [
@@ -1862,6 +1909,13 @@ const GEN = {
       S('Podíl dluhu se nezměnil, protože dluh i nominální HDP vzrostly stejným tempem.', true, `Obojí +${g} %.`),
       S('Podíl dluhu se nezměnil, takže se nezměnila ani korunová výše dluhu.', false, `Dluh vzrostl o ${n(F)} mld. Kč.`));
     return {
+      calc: [
+        { l: 'Dluh na konci 2. roku D₁', v: D1, u: 'mld. Kč', d: 2, h: 'D₁ = D₀ + deficit', e: [[D0 - F, 'Deficit dluh zvyšuje.']] },
+        { l: 'Nominální HDP ve 2. roce Y₁', v: Y1, u: 'mld. Kč', d: 2, h: 'Y₁ = Y₀ · (1 + g / 100)', e: [[Y0 + g, 'Růst je v procentech: Y₀ · (1 + g / 100).']] },
+        { l: 'Dluh k HDP v 1. roce', v: d0, u: '%', d: 2, h: 'D₀ / Y₀ · 100', e: [[rd(D0 / Y0, 4), 'Vynásob 100.']] },
+        { l: 'Dluh k HDP ve 2. roce', v: d1, u: '%', d: 2, h: 'D₁ / Y₁ · 100', e: [[rd(D1 / Y0 * 100, 2), 'Děl HDP druhého roku Y₁.']] },
+        { l: 'Změna podílu dluhu na HDP', v: d, u: 'p. b.', d: 2, f: 1, h: 'Rozdíl podílů v procentních bodech: podíl₂ − podíl₁', e: [[rd(d / d0 * 100, 2), 'To je změna v procentech – chce se v procentních bodech (rozdíl podílů).'], [-d, 'Obráceně: druhý rok minus první.']] }
+      ],
       text: [`Veřejný dluh je na konci prvního roku D₀ = ${n(D0)} mld. Kč a nominální HDP Y₀ = ${n(Y0)} mld. Kč. Ve druhém roce vznikne celkový deficit ${n(F)} mld. Kč a nominální HDP vzroste o ${g} %.`, 'Celý deficit se financuje novým dluhem, jiné změny dluhu nejsou.'],
       steps: [`D₁ = ${n(D0)} + ${n(F)} = ${n(D1)} mld. Kč`, `Y₁ = ${n(Y0)} · ${n(1 + g / 100)} = ${n(Y1)} mld. Kč`, `Podíl: ${n(D0)} / ${n(Y0)} = ${d0} %, potom ${n(D1)} / ${n(Y1)} = ${d1} %`, `Změna: ${z(d)} p. b.`], pool
     };
@@ -1872,7 +1926,7 @@ const GEN = {
 function uloha(id) {
   const q = GEN[id]();
   const o = until(() => mix(q.pool).slice(0, 5), a => a.some(x => x.ok) && a.some(x => !x.ok));
-  return { id, text: q.text, steps: q.steps, flip: q.flip || '', o };
+  return { id, text: q.text, steps: q.steps, flip: q.flip || '', o, calc: q.calc || [] };
 }
 
 return {TYPY,GEN,uloha}})();
@@ -4067,7 +4121,7 @@ const MVT=(()=>{const D=MEVG;let view='home',cur=null,ans=new Set(),checked=fals
   function homeCard(){const el=$('mevHome');if(!el)return;const on=!!(C&&C.D.MEV);el.hidden=!on;if(!on)return;const z=S.mev&&S.mev.z;
     $('mevHomeT').textContent=doneN()?`Hotovo ${doneN()} z 10 typů úloh`:'Spočítej první úlohu';$('mevHomeS').textContent='Trenažér zápočtu'+(z?` · nanečisto nejlépe ${z.best}/10`:' · 10 typů, neomezeně nových čísel')}
   return {open,homeCard,task,mock,home}})();
-function mevMerge(a,b){a=a||{};b=b||{};const t={};new Set([...Object.keys(a.t||{}),...Object.keys(b.t||{})]).forEach(k=>{const x=(a.t||{})[k]||{n:0,ok:0,st:0},y=(b.t||{})[k]||{n:0,ok:0,st:0};t[k]=x.n>=y.n?Object.assign({},x,{ok:Math.max(x.ok,y.ok)}):Object.assign({},y,{ok:Math.max(x.ok,y.ok)})});
+function mevMerge(a,b){a=a||{};b=b||{};const t={};new Set([...Object.keys(a.t||{}),...Object.keys(b.t||{})]).forEach(k=>{const x=(a.t||{})[k]||{n:0,ok:0,st:0},y=(b.t||{})[k]||{n:0,ok:0,st:0};t[k]=Object.assign({},x.n>=y.n?x:y,{ok:Math.max(x.ok,y.ok),c:Math.max(x.c||0,y.c||0),cn:Math.max(x.cn||0,y.cn||0)})});
   const za=a.z,zb=b.z;let z=za||zb||undefined;if(za&&zb){z=(za.at||0)>=(zb.at||0)?Object.assign({},za):Object.assign({},zb);z.best=Math.max(za.best||0,zb.best||0);z.n=Math.max(za.n||0,zb.n||0)}
   const o={t};if(z)o.z=z;return o}
 TABS.push('mevt');
@@ -4677,7 +4731,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:23,t:'MEV: v Trenažéru teď můžeš příklady i sám počítat – krok za krokem, s nápovědou u typických chyb. Najdeš je i v dnešní lekci.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
@@ -4823,7 +4877,7 @@ function dnRender(){const M=$('dmain');if(!M||!C)return;let h=$('dn22');if(!h){h
       <div class="dnact"><button class="pill" data-lmore2>Ještě jeden okruh</button><button class="pill ghost" data-tab="hry">Trénink</button></div></div>`}
   else if(L&&L.i>0){const st=L.steps[L.i]||{};card=`<div class="dncard"><small>Dnešní lekce · rozdělaná</small><h2>${SN[st.k]||'Pokračovat'}${st.t?': '+esc(T[st.t]):''}</h2><p>Krok ${L.i+1} z ${L.steps.length}. Pokračuj tam, kde jsi skončil(a).</p><div class="dnact"><button class="pill big" data-lresume>Pokračovat →</button></div></div>`}
   else{const li=[];if(!S.z0&&ZERO[C.id]&&ZERO[C.id]._)li.push('<li><b>Úvod do předmětu</b><span>2 min</span></li>');if(p.rev.length)li.push(`<li><b>Opakování</b><span>${p.rev.length} ${p.rev.length<5?'otázky':'otázek'}</span></li>`);
-    p.topics.forEach(t=>li.push(`<li><b>${tState(t)==='new'?'Nový okruh':'Pokračuj'}: ${esc(T[t])}</b><span>${zOf(t)&&tState(t)==='new'?'od nuly · ':''}výpisky · 5× ABCD${tQs(t).length?' · 1 otázka':''}</span></li>`));
+    p.topics.forEach(t=>li.push(`<li><b>${tState(t)==='new'?'Nový okruh':'Pokračuj'}: ${esc(T[t])}</b><span>${zOf(t)&&tState(t)==='new'?'od nuly · ':''}výpisky · 5× ABCD${C.D.MEV&&MVKEY.includes(t)?' · 1 příklad':tQs(t).length?' · 1 otázka':''}</span></li>`));
     card=li.length?`<div class="dncard"><small>Dnešní lekce · asi ${Math.max(5,p.min)} min</small><h2>${p.topics.length?esc(T[p.topics[0]])+(p.topics.length>1?` + ${p.topics.length-1}`:''):'Opakování'}</h2><ol class="dnli">${li.join('')}</ol>
       <div class="dnact"><button class="pill big" data-lstart>Začít lekci →</button></div></div>`:`<div class="dncard done"><small>Dnešní lekce</small><h2>Všechno umíš 🎉</h2><p>Na dnes nemáš co opakovat. Zkus písemku nanečisto nebo vyzvi spolužáka.</p><div class="dnact"><button class="pill" data-tab="hry">Trénink</button></div></div>`}
   h.innerHTML=`${head?`<p class="dntest">${head}`:''}${head&&(dl!=null||noT(C,S))?` <button class="alink" data-dnterm>${noT(C,S)?'Nastavit termín':'Změnit'}</button>`:''}${head?'</p>':''}${card}
@@ -4864,6 +4918,79 @@ new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1
 {const _t=toast;toast=function(){const box=$('toasts');if(box){const ts=[...box.children].filter(t=>!t.classList.contains('out'));while(ts.length>=2)ts.shift().remove()}return _t.apply(this,arguments)}}
 /* první zobrazení */
 setTimeout(()=>{if(C&&!$('prehled').hidden)dnRender()},50);
+
+/* ===== v23: MEV – počítání krok za krokem (vlastní výsledky, typické chyby, postupně bez nápovědy) ===== */
+const MCX={u:null,lv:null,done:false,lesson:false};
+const mcT=id=>{S.mev=S.mev||{};S.mev.t=S.mev.t||{};return S.mev.t[id]||(S.mev.t[id]={n:0,ok:0,st:0})};
+const MCLV={hint:'S nápovědou',nohint:'Bez nápovědy',final:'Jen výsledek'};
+const mcAuto=id=>{const c=mcT(id).c||0;return c<1?'hint':c<3?'nohint':'final'};
+const mcNum=s=>{s=String(s||'').replace(/[\s\u00a0]/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[^0-9.+\-eE]/g,'');if(!s||s==='-'||s==='+')return null;const v=parseFloat(s);return isFinite(v)?v:null};
+const mcFmt=(x,d)=>(x<0?'−':'')+Math.abs(x).toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:d});
+const mcNear=(x,v,d)=>Math.abs(x-v)<=.5*10**-d+1e-9||Math.abs(x-v)<=Math.abs(v)*.0005;
+function mcPick(){const ts=MEVG.TYPY.map(t=>t.id),min=Math.min(...ts.map(id=>mcT(id).c||0)),w=ts.filter(id=>(mcT(id).c||0)===min);return w[Math.floor(Math.random()*w.length)]}
+function mcSteps(){const all=MCX.u.calc||[];return MCX.lv==='final'?all.filter(s=>s.f):all}
+function mcHTML(){const u=MCX.u,t=MEVG.TYPY[u.id-1],st=mcSteps(),k=mcT(u.id);
+  return `<div class="mctop">${MCX.lesson?'':'<button class="rep" data-mc="home">‹ Typy úloh</button>'}<span class="mvname">Typ ${u.id} · ${esc(t.name)}</span><span class="mcc">${k.c?`spočítáno ${k.c}×`:'zatím nespočítáno'}</span></div>
+   <div class="mclv" role="group" aria-label="Kolik nápovědy">${Object.entries(MCLV).map(([v,l])=>`<button class="${MCX.lv===v?'on':''}" data-mclv="${v}">${l}</button>`).join('')}</div>
+   <article class="mvcard mccard">${u.text.map(p=>`<p>${esc(p)}</p>`).join('')}
+   <h4>${MCX.lv==='final'?'Spočítej výsledek':'Spočítej krok za krokem'}</h4>
+   <ol class="mcsteps">${st.map((s,i)=>`<li class="mcs" data-mcs="${i}"><div class="mcl"><b>${esc(s.l)}</b>${MCX.lv==='hint'&&s.h?`<small>${esc(s.h)}</small>`:''}</div>
+     ${s.o?`<div class="mcopt">${s.o.map((o,j)=>`<button data-mco="${j}"${MCX.done?' disabled':''}>${esc(o)}</button>`).join('')}</div>`:`<label class="mcin"><input inputmode="decimal" autocomplete="off" data-mci="${i}" aria-label="${esc(s.l)}"${MCX.done?' readonly':''}>${s.u?`<span>${esc(s.u)}</span>`:''}</label>`}
+     <p class="mcfb" hidden></p></li>`).join('')}</ol>
+   ${MCX.lv!=='hint'?`<details class="mvhint"><summary>Nápověda</summary><p>${esc(t.hint)}</p></details>`:''}
+   <div class="mvact mcact"><button class="pill" data-mc="check">Zkontrolovat</button></div><div id="mcres"></div></article>`}
+function mcRender(host,id,o){o=o||{};MCX.u=MEVG.uloha(id||mcPick());MCX.lesson=!!o.lesson;MCX.lv=o.lv||mcAuto(MCX.u.id);MCX.done=false;MCX.host=host;MCX.onDone=o.onDone||null;host.innerHTML=mcHTML();
+  const f=host.querySelector('[data-mci]');if(f&&!o.lesson)f.focus({preventScroll:true})}
+function mcRe(){const h=MCX.host;if(!h)return;const vals=[...h.querySelectorAll('[data-mci]')].map(i=>i.value),sel=[...h.querySelectorAll('.mcopt')].map(g=>{const b=g.querySelector('.on');return b?b.dataset.mco:null});
+  h.innerHTML=mcHTML();[...h.querySelectorAll('[data-mci]')].forEach((i,k)=>{if(vals[k]!=null)i.value=vals[k]});[...h.querySelectorAll('.mcopt')].forEach((g,k)=>{if(sel[k]!=null){const b=g.querySelector(`[data-mco="${sel[k]}"]`);if(b)b.classList.add('on')}})}
+function mcCheck(){const h=MCX.host;if(!h||MCX.done||!h.querySelector('.mccard'))return;const st=mcSteps();let good=0,empty=0;
+  st.forEach((s,i)=>{const li=h.querySelector(`[data-mcs="${i}"]`),fb=li.querySelector('.mcfb');let ok=false,msg='';
+    if(s.o){const b=li.querySelector('.mcopt .on');if(!b){empty++;msg='Vyber jednu možnost.'}else{ok=+b.dataset.mco===s.v;if(!ok)msg=`Správně je „${s.o[s.v]}“.`}}
+    else{const x=mcNum(li.querySelector('[data-mci]').value);
+      if(x==null){empty++;msg='Napiš číslo.'}
+      else if(mcNear(x,s.v,s.d))ok=true;
+      else{const e=(s.e||[]).find(e=>isFinite(e[0])&&mcNear(x,e[0],s.d));
+        if(e)msg=e[1];else if(Math.abs(x-s.v)<=Math.max(Math.abs(s.v)*.015,10**-s.d))msg=`Skoro – zkontroluj zaokrouhlování. Počítej s nezaokrouhlenými mezivýsledky a zaokrouhli až výsledek${s.d?` na ${s.d} desetinná místa`:''}.`;
+        else msg='Nesedí.'+(s.h&&MCX.lv!=='hint'?' Vzorec: '+s.h:'')}
+      if(!ok&&x!=null)msg+=` Správně: ${mcFmt(s.v,s.d)}${s.u?' '+s.u:''}.`}
+    if(ok)good++;li.classList.toggle('ok',ok);li.classList.toggle('bad',!ok);fb.textContent=ok?'✓':msg;fb.hidden=false});
+  if(empty===st.length){h.querySelector('#mcres').innerHTML='<p class="tip">Nejdřív něco vyplň.</p>';return}
+  MCX.done=true;const all=good===st.length,id=MCX.u.id,k=mcT(id);k.cn=(k.cn||0)+1;if(all)k.c=(k.c||0)+1;
+  const qid='v'+id;if(all)S.r[qid]=rConf(qid,2);else if(S.r[qid]!==2)S.r[qid]=1;try{srMark(qid,all?2:0)}catch(e){}
+  save();if(all)award(pf(MCX.lv==='hint'?2:3,'mevc'+id),h.querySelector('.mcact'));
+  h.querySelectorAll('[data-mci]').forEach(i=>i.readOnly=true);h.querySelectorAll('[data-mco]').forEach(b=>b.disabled=true);
+  const nx=all&&MCX.lv!=='final'&&(k.c||0)>=(MCX.lv==='hint'?1:3)?`<p class="tip">Příště zkus ${MCX.lv==='hint'?'bez nápovědy':'jen výsledek'} – zvládneš to.</p>`:'';
+  h.querySelector('.mcact').innerHTML='';
+  h.querySelector('#mcres').innerHTML=`<div class="mvverdict ${all?'ok':'no'}"><b>${all?'Spočítáno správně ✓':`${good} z ${st.length} správně`}</b>${all?'':'<span>Projdi si postup a zkus jiná čísla.</span>'}</div>${nx}
+    <div class="mvsteps"><h4>Postup</h4><ol>${MCX.u.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+    <div class="mvact">${MCX.lesson?`<button class="pill" data-lnext>Dál →</button><button class="pill ghost" data-mc="again">Jiná čísla</button>`:`<button class="pill" data-mc="again">Další příklad – stejný typ</button><button class="pill ghost" data-mc="mix">Jiný typ</button><button class="pill ghost" data-mc="stmt">Tvrzení k téhle úloze →</button>`}</div>`;
+  if(MCX.onDone)try{MCX.onDone(all)}catch(e){}}
+document.addEventListener('click',e=>{const h=MCX.host;if(!h||!h.contains(e.target))return;
+  const o=e.target.closest('[data-mco]');if(o&&!MCX.done){o.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===o));return}
+  const l=e.target.closest('[data-mclv]');if(l){MCX.lv=l.dataset.mclv;if(MCX.done){mcRender(h,MCX.u.id,{lesson:MCX.lesson,lv:MCX.lv,onDone:MCX.onDone})}else mcRe();return}
+  const b=e.target.closest('[data-mc]');if(!b)return;const a=b.dataset.mc;
+  if(a==='check')mcCheck();else if(a==='again')mcRender(h,MCX.u.id,{lesson:MCX.lesson,onDone:MCX.onDone});else if(a==='mix')mcRender(h,null,{});
+  else if(a==='home'){MCX.host=null;MVT.home()}
+  else if(a==='stmt'){const u=MCX.u,keep=MEVG.uloha;MEVG.uloha=()=>{MEVG.uloha=keep;return u};MCX.host=null;MVT.task(u.id)}
+  if(a==='again'||a==='mix')scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('keydown',e=>{const h=MCX.host;if(!h||!h.offsetParent||e.key!=='Enter'||!h.querySelector('.mccard'))return;if(e.target.closest('button,summary,textarea'))return;
+  const ins=[...h.querySelectorAll('[data-mci]')],i=ins.indexOf(e.target);
+  if(!MCX.done&&i>=0&&i<ins.length-1){ins[i+1].focus();e.preventDefault();return}
+  if(!MCX.done){mcCheck();e.preventDefault()}else if(!MCX.lesson){mcRender(h,MCX.u.id,{});e.preventDefault()}},true);
+/* trenažér: tlačítko „Počítat příklady“ na úvodu a „Spočítat sám“ u úlohy */
+new MutationObserver(()=>{const h=$('mevin');if(!h)return;
+  const bt=h.querySelector('.mvhead .mvbtns');if(bt&&!bt.querySelector('[data-mcgo]'))bt.insertAdjacentHTML('afterbegin','<button class="pill" data-mcgo="">Počítat příklady</button>');
+  const top=h.querySelector('.mvtop');if(top&&h.querySelector('#mvres')&&!top.querySelector('[data-mcgo]')){const m=/Typ (\d+)/.exec(top.textContent);if(m)top.insertAdjacentHTML('beforeend',`<button class="rep" data-mcgo="${m[1]}">Spočítat sám</button>`)}
+  h.querySelectorAll('.mvtype[data-mvt]').forEach(c=>{if(c.querySelector('.mcbadge'))return;const k=mcT(+c.dataset.mvt).c||0;c.insertAdjacentHTML('beforeend',`<span class="mcbadge">${k?`spočítáno ${k}×`:'nespočítáno'}</span>`)})})
+  .observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-mcgo]');if(!g)return;const h=$('mevin');if(!h)return;MVT.home();mcRender(h,+g.dataset.mcgo||null,{});scrollTo({top:0})});
+/* lekce: u okruhů MEV místo otevřené otázky jeden příklad k výpočtu */
+SN.calc='Spočítej příklad';
+{const _ls=lesSteps;lesSteps=function(p){const s=_ls(p);if(C&&C.D.MEV)s.forEach(x=>{if(x.k==='open'){const i=MVKEY.indexOf(x.t);if(i>=0){x.k='calc';x.id=i+1}}});return s}}
+{const _lr=lesRender;lesRender=function(){const L=lesToday(),h=$('dn22'),st=L&&L.steps[L.i];if(!st||st.k!=='calc'||!h)return _lr.apply(this,arguments);const n=L.steps.length;
+  h.innerHTML=`<div class="les"><div class="lstop"><button class="lsx" data-lclose aria-label="Přerušit lekci">×</button><div class="lsbar"><i style="width:${Math.round(L.i/Math.max(1,n-1)*100)}%"></i></div><span>${L.i+1}/${n}</span></div>
+    <div class="lshd"><small>${L.one?'Okruh':'Dnešní lekce'} · ${esc(T[st.t]||'')}</small><h2>${SN.calc}</h2></div><div id="lscalc" class="lscalc"></div></div>`;
+  mcRender($('lscalc'),st.id,{lesson:true})}}
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -5235,6 +5362,26 @@ body.les-on .dn2{grid-template-columns:minmax(0,1fr)!important;margin-top:0}
 .okb{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px 58px}
 @media(max-width:640px){.okh{grid-template-columns:28px minmax(0,1fr) auto 12px;gap:10px;padding:12px}.okp{display:none}.okb{padding:0 12px 14px}.dncard{padding:20px}.dncard h2{font-size:23px}.dnli li{flex-wrap:wrap}.dnli span{margin-left:36px;text-align:left;width:100%}.lshd h2{font-size:23px}}
 .s1{margin-top:14px}
+</style>
+
+<style>
+/* v23: MEV – počítání */
+.mctop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}.mctop .mvname{font-weight:700}.mcc{margin-left:auto;font-size:13px;color:var(--mut)}
+.mclv{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px;margin-bottom:12px;flex-wrap:wrap}
+.mclv button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:7px 14px;border-radius:99px;cursor:pointer}.mclv button.on{background:var(--ink);color:var(--bg)}
+.mcsteps{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:10px;counter-reset:m}
+.mcs{counter-increment:m;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.mcl{display:grid;gap:2px}.mcl b{font-weight:600}.mcl b::before{content:counter(m) ". ";color:var(--mut)}.mcl small{color:var(--mut);font-size:13.5px}
+.mcin{display:flex;align-items:center;gap:8px}.mcin input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:17px;font-variant-numeric:tabular-nums;background:var(--card,var(--bg));color:var(--ink);text-align:right}
+.mcin input:focus{outline:0;border-color:var(--ink)}.mcin span{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.mcopt{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.mcopt button{border:1.5px solid var(--line);background:var(--card,var(--bg));color:var(--ink);font:inherit;font-size:14.5px;padding:8px 14px;border-radius:99px;cursor:pointer}
+.mcopt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mcfb{grid-column:1/-1;margin:0;font-size:14px;line-height:1.45}
+.mcs.ok{border-color:#2e7d32}.mcs.ok .mcfb{color:#2e7d32;font-weight:700}.mcs.ok input{border-color:#2e7d32}
+.mcs.bad{border-color:#c62828}.mcs.bad .mcfb{color:#c62828}.mcs.bad input{border-color:#c62828}
+.mcbadge{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.lscalc .mvcard{margin:0}
+@media(max-width:640px){.mcs{grid-template-columns:minmax(0,1fr)}.mclv{display:flex}.mclv button{flex:1;padding:7px 8px}}
 </style>
 
 </body>
