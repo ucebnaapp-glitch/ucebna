@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226150317">
+<meta name="ucebna-build" content="20261226151326">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -4731,7 +4731,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:23,t:'MEV: v Trenažéru teď můžeš příklady i sám počítat – krok za krokem, s nápovědou u typických chyb. Najdeš je i v dnešní lekci.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
@@ -4991,6 +4991,23 @@ SN.calc='Spočítej příklad';
   h.innerHTML=`<div class="les"><div class="lstop"><button class="lsx" data-lclose aria-label="Přerušit lekci">×</button><div class="lsbar"><i style="width:${Math.round(L.i/Math.max(1,n-1)*100)}%"></i></div><span>${L.i+1}/${n}</span></div>
     <div class="lshd"><small>${L.one?'Okruh':'Dnešní lekce'} · ${esc(T[st.t]||'')}</small><h2>${SN.calc}</h2></div><div id="lscalc" class="lscalc"></div></div>`;
   mcRender($('lscalc'),st.id,{lesson:true})}}
+
+/* ===== v24: MEV – počítání na jedno ťuknutí (Dnes, Okruhy, Trénink) ===== */
+function mcOpen(id){showTab('mevt');try{MVT.home()}catch(e){}const h=$('mevin');if(!h)return;mcRender(h,id||null,{});scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mcopen]');if(!b)return;e.preventDefault();mcOpen(+b.dataset.mcopen||null)});
+/* Dnes: hned pod lekcí */
+{const _d=dnRender;dnRender=function(){const r=_d.apply(this,arguments);const h=$('dn22');if(!h||!C||!C.D.MEV||document.body.classList.contains('les-on')||h.querySelector('.dnmc'))return r;
+  const n=MEVG.TYPY.filter(t=>(mcT(t.id).c||0)>0).length;
+  const card=document.createElement('button');card.className='dnmc';card.dataset.mcopen='';card.innerHTML=`<span class="dnmci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/></svg></span><span><b>Počítat příklady</b><small>${n?`Spočítáno ${n} z 10 typů úloh`:'10 typů úloh ze zápočtu · nová čísla, nápověda u chyb'}</small></span><span class="go">Počítat →</span>`;
+  const p=h.querySelector('.dnprog');if(p)p.before(card);else h.appendChild(card);return r}}
+/* Okruhy: u každého okruhu MEV přímo „Spočítat příklad“ */
+{const _o=okrRender;okrRender=function(){const r=_o.apply(this,arguments);if(!C||!C.D.MEV)return r;document.querySelectorAll('#okruhy .okr22.open').forEach(row=>{const k=row.dataset.okrow,i=MVKEY.indexOf(k),b=row.querySelector('.okb');
+  if(i>=0&&b&&!b.querySelector('[data-mcopen]'))b.insertAdjacentHTML('afterbegin',`<button class="pill" data-mcopen="${i+1}">Spočítat příklad</button>`)});return r}}
+/* Trénink: počítání jako první dlaždice */
+{const _t=trRender;trRender=function(){const r=_t.apply(this,arguments);const x=$('trx');if(!x||!C||!C.D.MEV)return r;const m=x.querySelector('[data-tab="mevt"]');
+  if(m){m.querySelector('b').textContent='Zápočet: tvrzení';m.querySelector('small').textContent='Formát jako v Moodlu – 5 tvrzení, zaškrtni všechna, která platí'}
+  if(!x.querySelector('[data-mcopen]'))x.insertAdjacentHTML('afterbegin','<button class="game b" data-mcopen=""><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M16 14h16M17 22h.01M24 22h.01M31 22h.01M17 29h.01M24 29h.01M31 29h.01M16 36h16"/></svg><b>Počítat příklady</b><small>Všech 10 typů ze zápočtu, krok za krokem, nápověda u typických chyb</small></button>');
+  const g=$('gmenu');if(g&&x.parentNode===g)g.prepend(x);return r}}
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -5382,6 +5399,15 @@ body.les-on .dn2{grid-template-columns:minmax(0,1fr)!important;margin-top:0}
 .mcbadge{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
 .lscalc .mvcard{margin:0}
 @media(max-width:640px){.mcs{grid-template-columns:minmax(0,1fr)}.mclv{display:flex}.mclv button{flex:1;padding:7px 8px}}
+</style>
+
+<style>
+/* v24: počítání MEV na jedno ťuknutí */
+.dnmc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--ink);background:var(--card,var(--bg));color:var(--ink);border-radius:18px;padding:16px 18px;cursor:pointer;font:inherit}
+.dnmc:hover{background:var(--paper)}
+.dnmci{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center}.dnmci svg{width:24px;height:24px;fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dnmc b{display:block;font-size:17px}.dnmc small{display:block;color:var(--mut);font-size:14px;margin-top:2px}.dnmc .go{font-weight:600}
+@media(max-width:640px){.dnmc .go{display:none}}
 </style>
 
 </body>
