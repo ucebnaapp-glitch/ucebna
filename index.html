@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226133203">
+<meta name="ucebna-build" content="20261226135717">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – uč se chytře, sbírej body, dej ten test">
@@ -4597,6 +4597,48 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-zgo]');if(
 {const u=new URLSearchParams(location.search),k=u.get('kurz'),h=u.get('hledat');if(k&&h){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
   setTimeout(()=>{const c=COURSES.find(x=>x.id===k);if(!c||!myG().includes(c.grp))return;openCourse(c.id);sin='uceni';$('q').value=h;qtext=h;filt='all';setMode('read');showTab('uceni',true)},1500)}}
 
+/* ===== v20: samolepky jako reakce – vážné učení, nevážné reakce ===== */
+const RX={bag:{p:[],n:[]},prev:'',last:0,ok:0,bad:0,t0:Date.now(),mv:0};
+const RXM={br:'Brainrot',jem:'Jen velké úspěchy',off:'Vypnuté'};
+const rxMode=()=>RXM[ls('ucebna-rx')]?ls('ucebna-rx'):'br';
+function rxPick(k){const D=window.STKD&&window.STKD[k];if(!D)return'';let b=RX.bag[k];
+  if(!b.length){b=RX.bag[k]=Object.keys(D).sort(()=>Math.random()-.5);if(b[b.length-1]===RX.prev)b.reverse()}
+  const id=b.pop();RX.prev=id;return D[id]}
+/* k: 'p' pozitivní / 'n' negativní, big: velký moment (zobrazí se vždy, i v režimu „jen velké“) */
+function react(k,big,force){const m=rxMode();if(!force&&(m==='off'||(m==='jem'&&!big)))return;const t=Date.now();
+  if(!force&&t-RX.t0<3000)return;if(!big&&t-RX.last<6000)return;
+  const u=rxPick(k);if(!u)return;RX.last=t;document.querySelectorAll('.rxs').forEach(x=>x.remove());
+  const i=new Image();i.className='rxs'+(big?' big':'');i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.src=u;
+  i.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');document.body.appendChild(i);
+  setTimeout(()=>i.classList.add('out'),big?2300:1600);setTimeout(()=>i.remove(),big?2800:2100)}
+const rxBusy=()=>typeof exam!=='undefined'&&exam;
+/* drobné reakce: správně → každá 3. v řadě (občas i mezi), špatně → až druhá chyba po sobě */
+function rxOk(){RX.bad=0;RX.ok++;if(rxBusy())return;if(RX.ok%3===0||Math.random()<.15)react('p',false)}
+function rxBad(){RX.ok=0;RX.bad++;if(rxBusy())return;if(RX.bad>=2){RX.bad=0;react('n',false)}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+  if(n.classList.contains('expl')&&n.parentNode&&n.parentNode.classList.contains('zfb')){const b=n.querySelector('b');(b&&/^Správně/.test(b.textContent))?rxOk():rxBad();continue}
+  if(n.classList.contains('mvverdict')){if(Date.now()-RX.mv>3000){RX.mv=Date.now();n.classList.contains('ok')?rxOk():rxBad()}continue}
+  const dv=n.querySelector&&n.querySelector('.duelvs');if(dv){const t=(n.querySelector('.big')||{}).textContent||'';if(/Vyhrál/.test(t))react('p',true);else if(/Tentokrát/.test(t))react('n',true)}}})
+  .observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{
+  const r=e.target.closest('#fb [data-r]');if(r){const v=+r.dataset.r;if(v===2)rxOk();else if(v===0)rxBad();return}
+  const g=e.target.closest('[data-grade]');if(g&&g.dataset.grade){const v=g.dataset.grade;if(/^(A|B)\//.test(v)||v==='ok')setTimeout(()=>react('p',true),300);else if(/^D\//.test(v)||v==='ne')setTimeout(()=>react('n',true),300)}
+  const x=e.target.closest('[data-rxm]');if(x){const o=['br','jem','off'],m=o[(o.indexOf(rxMode())+1)%3];ls('ucebna-rx',m);
+    toast(ico('star','ti'),'Reakce: '+RXM[m],m==='br'?'Samolepky za správné odpovědi i za chyby.':m==='jem'?'Samolepky jen za série, hotové bloky a výhry.':'Žádné samolepky, jen učení.');if(m!=='off')setTimeout(()=>react('p',true,true),500)}},true);
+/* velké momenty: hotový blok, nová úroveň nebo série, ústní nanečisto, souboj, známka */
+{const _b=blockDone;blockDone=function(id){const p=PLAN.find(x=>x[6]===id),was=!p||p[7];const r=_b.apply(this,arguments);if(!was)react('p',true);return r}}
+{const _a=award;award=function(n){let b=null;try{if(C&&n>0)b=xpState()}catch(e){}const r=_a.apply(this,arguments);
+  try{if(b){const a=xpState();if(a.L>b.L||(a.streak>b.streak&&a.streak>=2))setTimeout(()=>react('p',true),350)}}catch(e){}return r}}
+{const _e=examDone;examDone=function(){const r=_e.apply(this,arguments);const v=S.ex&&S.ex[S.ex.length-1];if(v>=80)react('p',true);else if(v<40)react('n',true);return r}}
+/* přepínač v menu účtu */
+{const _am=amOpen;amOpen=function(){_am.apply(this,arguments);const am=$('am'),lo=am&&am.querySelector('[data-logout]');
+  if(lo&&!am.querySelector('[data-rxm]'))lo.insertAdjacentHTML('beforebegin',`<button data-rxm><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M15 4v4h4M8.5 13.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/></svg>Reakce: ${RXM[rxMode()]}</button>`)}}
+/* samolepky se načtou zvlášť (stk.js), ať úvodní stránka naběhne hned */
+window.stkReady=function(){const D=window.STKD;if(!D)return;STK.cta=D.p.p2500||'';try{stkPaint()}catch(e){}
+  const r=document.querySelector('.lph-r');if(r&&!r.querySelector('.lpst'))[['p2521','tl'],['p2513','tr'],['n2494','br'],['p2505','bl']].forEach(([k,c])=>{const u=D.p[k]||D.n[k];if(!u)return;
+    const i=new Image();i.className='lpst '+c;i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.src=u;r.appendChild(i)})};
+{const s=document.createElement('script');s.src='stk.js?v=1';s.async=true;document.head.appendChild(s)}
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -4858,6 +4900,33 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
 .zmap .alink{color:var(--ink);font-size:14.5px;text-align:left;text-decoration:none}.zmap .alink:hover{text-decoration:underline}
 .zact{display:flex;flex-wrap:wrap;gap:8px}.zact .pill{width:auto;margin:0}
 .zdlg{max-width:680px}
+</style>
+
+<style>
+/* v20: samolepky jako reakce */
+.rxs{position:fixed;right:22px;bottom:22px;width:124px;height:124px;object-fit:contain;z-index:9000;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.22));transform:rotate(var(--rot,0deg));animation:rxin .5s cubic-bezier(.2,1.55,.4,1) both}
+.rxs.big{width:176px;height:176px}
+.rxs.out{animation:rxout .45s ease-in both}
+@keyframes rxin{0%{opacity:0;transform:translateY(40px) scale(.35) rotate(calc(var(--rot,0deg) - 24deg))}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot,0deg))}}
+@keyframes rxout{0%{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot,0deg))}100%{opacity:0;transform:translateY(24px) scale(.8) rotate(calc(var(--rot,0deg) + 10deg))}}
+@media(max-width:999px){.rxs{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:100px;height:100px}.rxs.big{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){.rxs,.rxs.out{animation:none}.rxs.out{opacity:0;transition:opacity .3s}.lpst{animation:none!important}}
+/* úvodní stránka: koláž samolepek kolem přihlášení */
+.lph-r{position:relative}
+.lpst{position:absolute;width:118px;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2));animation:lpst .6s cubic-bezier(.2,1.5,.4,1) both}
+.lpst.tl{left:-54px;top:-46px;--r:-12deg;animation-delay:.05s}
+.lpst.tr{right:-44px;top:-52px;--r:9deg;width:104px;animation-delay:.15s}
+.lpst.br{right:-50px;bottom:-40px;--r:-7deg;animation-delay:.25s}
+.lpst.bl{left:-58px;bottom:-34px;--r:10deg;width:108px;animation-delay:.35s}
+.lpst{transform:rotate(var(--r))}
+@keyframes lpst{0%{opacity:0;transform:scale(.4) rotate(calc(var(--r) - 25deg))}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+@media(max-width:1180px){.lpst.tl{left:-22px}.lpst.bl{left:-26px}.lpst.tr{right:-14px}.lpst.br{right:-18px}}
+@media(max-width:820px){.lpst{width:78px}.lpst.tr{width:70px}.lpst.tl{left:-6px;top:-34px}.lpst.tr{right:-4px;top:-38px}.lpst.br{right:-6px;bottom:-30px}.lpst.bl{display:none}}
+/* logo jako samolepka */
+.lpmark,.alogo{transform:rotate(-6deg);box-shadow:0 0 0 2.5px #fff,0 4px 10px rgba(0,0,0,.22)}
+.logo,.mlogo{display:flex;align-items:center;gap:10px}
+.logo::before,.mlogo::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5'/%3E%3C/svg%3E") center/17px no-repeat;transform:rotate(-6deg);box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(0,0,0,.22)}
+.mlogo::before{width:24px;height:24px;border-radius:7px;background-size:15px}
 </style>
 
 </body>
