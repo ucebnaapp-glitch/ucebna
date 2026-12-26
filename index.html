@@ -2,15 +2,15 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226135717">
+<meta name="ucebna-build" content="20261226141028">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
-<meta property="og:type" content="website"><meta property="og:title" content="Učebna – uč se chytře, sbírej body, dej ten test">
+<meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
 <meta property="og:description" content="Plán až do dne testu, ABCD i otevřené otázky, série a žebříček tvojí školy. Zdarma v prohlížeči.">
 <meta property="og:image" content="https://ucebnaapp-glitch.github.io/ucebna/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ucebnaapp-glitch.github.io/ucebna/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23151515'/%3E%3Cpath d='M6 6.5a1.5 1.5 0 0 1 1.5-1.5H18v11H7.5A1.5 1.5 0 0 0 6 17.5zM6 17.5v-11M9 8.5h5M9 11.5h3.5' fill='none' stroke='%23f4d463' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#151515">
-<title>Učebna – uč se chytře</title>
+<title>Učebna – od nuly ke zkoušce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1230,8 +1230,8 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
  <section class="lphero">
   <div class="lph-l">
    <span class="lpbadge"><i></i>Pro tvoji třídu · zdarma</span>
-   <h1>Uč se chytře.<br>Dej ten test.</h1>
-   <p class="lplead">Plán učení až do dne testu, výpisky, ABCD i otevřené otázky jako u zkoušky. Body, série a ligy se spolužáky tě udrží v tempu.</p>
+   <h1>Od nuly<br>ke zkoušce.</h1>
+   <p class="lplead">Výklad od úplných základů, plán až do dne testu, ABCD i otevřené otázky jako u zkoušky. Za úspěchy samolepky, se spolužáky souboje.</p>
    <div class="lpcta"><button class="pill" data-lpgo="register">Vytvořit účet</button><button class="pill ghost" data-lpgo="login">Už mám účet</button></div>
    <span class="stk stk-hero" data-stk="hero" hidden></span>
   </div>
@@ -2009,7 +2009,7 @@ function subSync(){
 }
 /* profil (jméno, návod, poslední kurz) + načtení všech kurzů ze serveru */
 const profDoc=()=>dbx.doc('data/users/'+uid+'/profile');
-const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0)});
+const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0),stk:ls('ucebna-stk')||''});
 let profJ='',profT=null;
 function saveProfile(){if(typeof cloudPush==='function')cloudPush();if(!dbx||!uid)return;clearTimeout(profT);profT=setTimeout(async()=>{const o=profObj(),j=JSON.stringify(o);if(j===profJ)return;try{await profDoc().set(o);profJ=j}catch(e){}},1200)}
 function hsync(st){const el=$('hsync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Tvůj pokrok je uložený na serveru a synchronizovaný':st==='wait'?'Načítám tvůj pokrok…':'Pokrok se ukládá jen v tomto prohlížeči – zálohuj si ho (Záloha pokroku v menu)'}
@@ -4598,19 +4598,27 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-zgo]');if(
   setTimeout(()=>{const c=COURSES.find(x=>x.id===k);if(!c||!myG().includes(c.grp))return;openCourse(c.id);sin='uceni';$('q').value=h;qtext=h;filt='all';setMode('read');showTab('uceni',true)},1500)}}
 
 /* ===== v20: samolepky jako reakce – vážné učení, nevážné reakce ===== */
-const RX={bag:{p:[],n:[]},prev:'',last:0,ok:0,bad:0,t0:Date.now(),mv:0};
+const RX={bag:{},prev:'',last:0,ok:0,bad:0,t0:Date.now(),mv:0};
 const RXM={br:'Brainrot',jem:'Jen velké úspěchy',off:'Vypnuté'};
 const rxMode=()=>RXM[ls('ucebna-rx')]?ls('ucebna-rx'):'br';
-function rxPick(k){const D=window.STKD&&window.STKD[k];if(!D)return'';let b=RX.bag[k];
-  if(!b.length){b=RX.bag[k]=Object.keys(D).sort(()=>Math.random()-.5);if(b[b.length-1]===RX.prev)b.reverse()}
-  const id=b.pop();RX.prev=id;return D[id]}
+/* vzácné samolepky padají jen za velké momenty */
+const RARE=['p2513','p2526','p2500','n2525'];
+function rxPick(k,big){const D=window.STKD&&window.STKD[k];if(!D)return'';const bk=k+(big?'b':'s');let b=RX.bag[bk];
+  if(!b||!b.length){let ks=Object.keys(D);ks=big?ks.concat(ks.filter(x=>RARE.includes(x))):ks.filter(x=>!RARE.includes(x));
+    b=RX.bag[bk]=ks.sort(()=>Math.random()-.5);if(b[b.length-1]===RX.prev)b.reverse()}
+  const id=b.pop();RX.prev=id;return id}
+/* sbírka: samolepka se do sbírky přidá, když ti poprvé vyskočí */
+const stkHave=()=>{try{return new Set(JSON.parse(ls('ucebna-stk')||'[]'))}catch(e){return new Set()}};
+const stkTotal=()=>window.STKD?Object.keys(STKD.p).length+Object.keys(STKD.n).length:21;
+function stkGet(id){const h=stkHave();if(h.has(id))return false;h.add(id);ls('ucebna-stk',JSON.stringify([...h]));try{saveProfile()}catch(e){}return true}
 /* k: 'p' pozitivní / 'n' negativní, big: velký moment (zobrazí se vždy, i v režimu „jen velké“) */
 function react(k,big,force){const m=rxMode();if(!force&&(m==='off'||(m==='jem'&&!big)))return;const t=Date.now();
   if(!force&&t-RX.t0<3000)return;if(!big&&t-RX.last<6000)return;
-  const u=rxPick(k);if(!u)return;RX.last=t;document.querySelectorAll('.rxs').forEach(x=>x.remove());
+  const id=rxPick(k,big);if(!id)return;const u=window.STKD[k][id];RX.last=t;document.querySelectorAll('.rxs').forEach(x=>x.remove());
   const i=new Image();i.className='rxs'+(big?' big':'');i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.src=u;
   i.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');document.body.appendChild(i);
-  setTimeout(()=>i.classList.add('out'),big?2300:1600);setTimeout(()=>i.remove(),big?2800:2100)}
+  setTimeout(()=>i.classList.add('out'),big?2300:1600);setTimeout(()=>i.remove(),big?2800:2100);
+  if(!force&&stkGet(id))setTimeout(()=>toast(ico('star','ti'),RARE.includes(id)?'Vzácná samolepka do sbírky!':'Nová samolepka do sbírky!',`Máš ${stkHave().size} z ${stkTotal()}. Celou sbírku najdeš v menu účtu.`),800)}
 const rxBusy=()=>typeof exam!=='undefined'&&exam;
 /* drobné reakce: správně → každá 3. v řadě (občas i mezi), špatně → až druhá chyba po sobě */
 function rxOk(){RX.bad=0;RX.ok++;if(rxBusy())return;if(RX.ok%3===0||Math.random()<.15)react('p',false)}
@@ -4632,12 +4640,92 @@ document.addEventListener('click',e=>{
 {const _e=examDone;examDone=function(){const r=_e.apply(this,arguments);const v=S.ex&&S.ex[S.ex.length-1];if(v>=80)react('p',true);else if(v<40)react('n',true);return r}}
 /* přepínač v menu účtu */
 {const _am=amOpen;amOpen=function(){_am.apply(this,arguments);const am=$('am'),lo=am&&am.querySelector('[data-logout]');
-  if(lo&&!am.querySelector('[data-rxm]'))lo.insertAdjacentHTML('beforebegin',`<button data-rxm><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M15 4v4h4M8.5 13.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/></svg>Reakce: ${RXM[rxMode()]}</button>`)}}
+  if(lo&&!am.querySelector('[data-rxm]'))lo.insertAdjacentHTML('beforebegin',`<button data-rxm><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M15 4v4h4M8.5 13.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/></svg>Reakce: ${RXM[rxMode()]}</button><button data-stkalb><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>Sbírka samolepek<span class="amcnt">${stkHave().size}/${stkTotal()}</span></button>`)}}
 /* samolepky se načtou zvlášť (stk.js), ať úvodní stránka naběhne hned */
 window.stkReady=function(){const D=window.STKD;if(!D)return;STK.cta=D.p.p2500||'';try{stkPaint()}catch(e){}
   const r=document.querySelector('.lph-r');if(r&&!r.querySelector('.lpst'))[['p2521','tl'],['p2513','tr'],['n2494','br'],['p2505','bl']].forEach(([k,c])=>{const u=D.p[k]||D.n[k];if(!u)return;
     const i=new Image();i.className='lpst '+c;i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.src=u;r.appendChild(i)})};
 {const s=document.createElement('script');s.src='stk.js?v=1';s.async=true;document.head.appendChild(s)}
+
+/* ===== v21: nová verze se dostane ke všem, sbírka samolepek, sdílecí kartička ===== */
+/* ---------- aktualizace ----------
+   GitHub Pages drží stránku v mezipaměti až 10 minut a iPad/iPhone často jen „probudí“ starou kartu.
+   Proto: kontrola při otevření, při návratu do appky, při obnovení ze záložky i každé 3 minuty.
+   Když je nová verze a nic není rozdělané (kvíz, psaná odpověď, otevřené okno), appka se obnoví sama –
+   hned po otevření, po návratu do appky nebo po 5 minutách bez klikání. Jinak ukáže lištu s tlačítkem. */
+const UPD={newer:'',chk:0,act:0,hid:0,back:0};
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{UPD.act=Date.now()},{passive:true,capture:true}));
+function updSafe(){try{
+  if(typeof exam!=='undefined'&&exam)return false;
+  if(Z&&Z.host&&Z.host.isConnected&&Z.host.offsetParent&&Z.i>0&&Z.i<Z.items.length)return false;
+  if([...document.querySelectorAll('textarea,input[type=text],input[type=email],input[type=password],input:not([type])')].some(t=>t.offsetParent&&!t.readOnly&&t.value.trim().length>0))return false;
+  if(document.querySelector('dialog[open]'))return false;
+  if(typeof MZ!=='undefined'&&MZ&&!MZ.done)return false;
+  return true}catch(e){return false}}
+function updGo(){try{if(C)save(true)}catch(e){}ls('ucebna-upd',String(Date.now()));location.replace(location.pathname+'?r='+Date.now()+location.hash)}
+verBar=function(){if(!UPD.newer||$('verbar'))return;const d=document.createElement('div');d.id='verbar';d.className='verbar';d.setAttribute('role','status');
+  d.innerHTML='<span>Je tu nová verze Učebny.</span><button class="pill sm" id="verok">Obnovit</button><button class="verx" id="verx" aria-label="Zavřít">×</button>';document.body.appendChild(d);
+  $('verok').onclick=updGo;$('verx').onclick=()=>d.remove()};
+verCheck=async function(force){if(!BUILD||document.hidden)return;const t=Date.now();if(!force&&t-UPD.chk<45e3)return;UPD.chk=t;
+  try{const r=await fetch(location.pathname+'?vc='+t,{cache:'no-store',headers:{Range:'bytes=0-2000'}});const x=(await r.text()).slice(0,4000);
+    const m=x.match(/name="ucebna-build" content="(\d+)"/);if(!m||!(m[1]>BUILD))return;UPD.newer=m[1];
+    const again=Date.now()-(+(ls('ucebna-upd')||0))<90e3;/* pojistka proti smyčce, kdyby CDN chvíli vracelo starou stránku */
+    if(!again&&updSafe()&&(!UPD.act||UPD.back||Date.now()-UPD.act>5*60e3))return updGo();verBar()}catch(e){}};
+setTimeout(()=>verCheck(true),2500);setInterval(()=>verCheck(),3*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Date.now();return}
+  if(Date.now()-UPD.hid<15e3)return;UPD.back=1;if(UPD.newer&&updSafe())return updGo();verCheck(true).finally(()=>{UPD.back=0})});
+addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
+addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
+/* po aktualizaci krátce řekni, co je nového (jednou) */
+const NEWS={id:21,t:'Za úspěchy teď padají samolepky. Sbírej je – sbírku najdeš v menu účtu.'};
+setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
+  if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
+/* ---------- sbírka samolepek ---------- */
+{const _a=applySnap;applySnap=function(R){try{const r=R&&R.prof&&R.prof.stk;if(r){const h=stkHave();JSON.parse(r).forEach(x=>h.add(x));ls('ucebna-stk',JSON.stringify([...h]))}}catch(e){}return _a.apply(this,arguments)}}
+function stkAlbum(){const D=window.STKD;if(!D){toast(ico('star','ti'),'Samolepky se ještě načítají','Zkus to za chvilku.');return}
+  const h=stkHave(),n=[...h].filter(x=>D.p[x]||D.n[x]).length;let d=$('stkDlg');
+  if(!d){d=document.createElement('dialog');d.id='stkDlg';d.className='okdlg stkdlg';document.body.appendChild(d)}
+  const grid=(o)=>`<div class="stkgrid">${Object.keys(o).map(id=>`<figure class="${h.has(id)?'':'no'}${RARE.includes(id)?' rare':''}" title="${h.has(id)?'':'Ještě nemáš'}"><img src="${o[id]}" alt="">${RARE.includes(id)?'<i>✦</i>':''}</figure>`).join('')}</div>`;
+  d.innerHTML=`<h3>Sbírka samolepek</h3><p class="stkn"><b>${n}</b> z ${stkTotal()}</p>
+    <p class="tip">Samolepka se ti přidá, když poprvé vyskočí – za správné odpovědi i za chyby. Vzácné (✦) padají jen za velké úspěchy: hotový blok, výhru v souboji, novou úroveň nebo sérii.${rxMode()==='off'?' <b>Reakce máš vypnuté</b>, takže nové samolepky teď nepadají (zapneš je v menu účtu).':''}</p>
+    <h4>Za úspěchy</h4>${grid(D.p)}<h4>Za chyby</h4>${grid(D.n)}
+    <div class="okact">${n?'<button class="pill ghost" data-share="album">Sdílet sbírku</button>':''}<button class="pill" data-stkclose>Zavřít</button></div>`;
+  d.showModal()}
+/* ---------- sdílecí kartička (obrázek do story) ---------- */
+function stkForCard(){const D=window.STKD;if(!D)return'';const h=stkHave(),own=Object.keys(D.p).filter(x=>h.has(x)),pool=own.length?own:Object.keys(D.p);
+  const r=pool.filter(x=>RARE.includes(x)),from=r.length&&Math.random()<.6?r:pool;return D.p[from[Math.floor(Math.random()*from.length)]]}
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+async function shareCard(o){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  try{await document.fonts.ready}catch(e){}const F='Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+  x.fillStyle='#ffffff';x.fillRect(0,0,1080,1920);x.fillStyle='#f2f2f2';x.beginPath();x.roundRect(60,1140,960,600,48);x.fill();
+  /* logo jako samolepka */
+  x.save();x.translate(150,210);x.rotate(-6*Math.PI/180);x.fillStyle='#fff';x.beginPath();x.roundRect(-52,-52,104,104,30);x.fill();x.fillStyle='#111';x.beginPath();x.roundRect(-44,-44,88,88,24);x.fill();
+  x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';x.scale(2.9,2.9);x.translate(-11.5,-11.5);x.lineWidth=2.2;x.stroke(new Path2D('M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5'));x.restore();
+  x.fillStyle='#111';x.font=`700 68px ${F}`;x.textBaseline='middle';x.fillText('učebna',230,212);
+  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#111';let fs=300;x.font=`800 ${fs}px ${F}`;while(x.measureText(o.big).width>940&&fs>120){fs-=10;x.font=`800 ${fs}px ${F}`}
+  x.fillText(o.big,540,760);x.font=`600 58px ${F}`;x.fillStyle='#111';
+  const words=String(o.line).split(' ');let ln='',y=880;words.forEach(w=>{const t=ln?ln+' '+w:w;if(x.measureText(t).width>900){x.fillText(ln,540,y);y+=72;ln=w}else ln=t});if(ln)x.fillText(ln,540,y);
+  x.font=`500 40px ${F}`;x.fillStyle='#777';x.fillText('Od nuly ke zkoušce.',540,1060);
+  const u=o.stk||stkForCard();if(u){const im=new Image();im.src=u;try{await im.decode()}catch(e){}const s=Math.min(520/im.width,520/im.height);
+    x.save();x.translate(540,1440);x.rotate((Math.random()*10-5)*Math.PI/180);x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=30;x.shadowOffsetY=14;x.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);x.restore()}
+  x.font=`500 36px ${F}`;x.fillStyle='#999';x.fillText('ucebnaapp-glitch.github.io/ucebna',540,1840);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'ucebna.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ucebna.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+  toast(ico('star','ti'),'Obrázek je stažený','Nahraj ho do story nebo pošli spolužákům.')}
+const cName=()=>C?(C.subjName||C.title||''):'';
+/* tlačítko Sdílet: výsledek kvízu (od 70 %), výhra v souboji */
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.classList.contains('quiz'))continue;
+  const b=n.querySelector(':scope > .big'),qa=n.querySelector(':scope > .qa');if(!b||!qa||qa.querySelector('[data-share]'))continue;const t=b.textContent.trim();
+  if(n.querySelector('.duelvs')){if(/Vyhrál/.test(t)){const s=[...n.querySelectorAll('.duelvs span')].map(e=>e.textContent.split('/')[0]);qa.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-share="duel" data-v="${esc(s.join(' : '))}">Sdílet výhru</button>`)}continue}
+  const p=/^(\d+) %$/.exec(t);if(p&&Z&&Z.host&&Z.host.contains(n)&&!Z.opt.duel&&!Z.opt.pis&&Z.done>=5){if(+p[1]===100)react('p',true);if(+p[1]>=70)qa.insertAdjacentHTML('beforeend',`<button class="pill ghost" data-share="quiz" data-v="${p[1]}">Sdílet výsledek</button>`)}}})
+  .observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-stkalb]')){stkAlbum();return}
+  if(e.target.closest('[data-stkclose]')){const d=$('stkDlg');if(d)d.close();return}
+  const s=e.target.closest('[data-share]');if(!s)return;const k=s.dataset.share,v=s.dataset.v||'';
+  const o=k==='quiz'?{big:v+' %',line:'v ABCD · '+cName()}:k==='duel'?{big:v,line:'Výhra v souboji · '+cName()}:{big:`${stkHave().size}/${stkTotal()}`,line:'samolepek ve sbírce'};
+  s.disabled=true;shareCard(o).catch(()=>toast(ico('star','ti'),'Obrázek se nepodařilo vytvořit','Zkus to prosím znovu.')).finally(()=>{s.disabled=false})});
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -4927,6 +5015,20 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
 .logo,.mlogo{display:flex;align-items:center;gap:10px}
 .logo::before,.mlogo::before{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5'/%3E%3C/svg%3E") center/17px no-repeat;transform:rotate(-6deg);box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(0,0,0,.22)}
 .mlogo::before{width:24px;height:24px;border-radius:7px;background-size:15px}
+</style>
+
+<style>
+/* v21: sbírka samolepek */
+.amcnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut);background:var(--line);border-radius:99px;padding:2px 8px}
+.stkdlg{width:min(640px,calc(100vw - 24px))}
+.stkn{font-size:15px;color:var(--mut);margin:0 0 6px}.stkn b{font-size:26px;color:var(--ink)}
+.stkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:6px 0 4px}
+.stkgrid figure{position:relative;margin:0;aspect-ratio:1;border-radius:16px;background:var(--paper,#f2f2f2);display:grid;place-items:center;padding:8px}
+.stkgrid img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.stkgrid figure:nth-child(odd) img{transform:rotate(-4deg)}.stkgrid figure:nth-child(even) img{transform:rotate(3deg)}
+.stkgrid figure.no img{filter:brightness(0);opacity:.09}
+.stkgrid figure i{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;color:var(--mut)}
+.stkgrid figure.rare:not(.no){box-shadow:inset 0 0 0 2px var(--ink)}
 </style>
 
 </body>
