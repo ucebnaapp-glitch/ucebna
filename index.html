@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226170306">
+<meta name="ucebna-build" content="20261226173218">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -2063,7 +2063,7 @@ function subSync(){
 }
 /* profil (jméno, návod, poslední kurz) + načtení všech kurzů ze serveru */
 const profDoc=()=>dbx.doc('data/users/'+uid+'/profile');
-const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0),stk:ls('ucebna-stk')||'',s1:+(ls('ucebna-s1')||0),osl:ls('ucebna-osl')||'',anim:ls('ucebna-anim')||''});
+const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0),stk:ls('ucebna-stk')||'',s1:+(ls('ucebna-s1')||0),osl:ls('ucebna-osl')||'',anim:ls('ucebna-anim')||'',spent:+(ls('ucebna-spent')||0),bonus:+(ls('ucebna-bonus')||0),qc:ls('ucebna-qc')||'',stk0:ls('ucebna-stk0')?1:0});
 let profJ='',profT=null;
 function saveProfile(){if(typeof cloudPush==='function')cloudPush();if(!dbx||!uid)return;clearTimeout(profT);profT=setTimeout(async()=>{const o=profObj(),j=JSON.stringify(o);if(j===profJ)return;try{await profDoc().set(o);profJ=j}catch(e){}},1200)}
 function hsync(st){const el=$('hsync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Tvůj pokrok je uložený na serveru a synchronizovaný':st==='wait'?'Načítám tvůj pokrok…':'Pokrok se ukládá jen v tomto prohlížeči – zálohuj si ho (Profil → Ruční záloha)'}
@@ -4672,7 +4672,7 @@ function react(k,big,force){const m=rxMode();if(!force&&(m==='off'||(m==='jem'&&
   const i=new Image();i.className='rxs'+(big?' big':'');i.alt='';i.decoding='async';i.setAttribute('aria-hidden','true');i.src=u;
   i.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');document.body.appendChild(i);
   setTimeout(()=>i.classList.add('out'),big?2300:1600);setTimeout(()=>i.remove(),big?2800:2100);
-  if(!force&&stkGet(id)&&(RARE.includes(id)||stkHave().size===1))setTimeout(()=>toast(ico('star','ti'),RARE.includes(id)?'Vzácná samolepka do sbírky!':'Nová samolepka do sbírky!',`Máš ${stkHave().size} z ${stkTotal()}. Celou sbírku najdeš v menu účtu.`),800)}
+  }
 const rxBusy=()=>typeof exam!=='undefined'&&exam;
 /* drobné reakce: správně → každá 3. v řadě (občas i mezi), špatně → až druhá chyba po sobě */
 function rxOk(){RX.bad=0;RX.ok++;if(rxBusy())return;if(RX.ok%3===0||Math.random()<.15)react('p',false)}
@@ -4731,7 +4731,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
@@ -5355,8 +5355,21 @@ function gScan(root){const r=rodOf();if(!r||!root||!root.nodeType)return;if(root
 {let q=new Set(),pend=false;new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(n=>q.add(n))});
   if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;const L=[...q];q.clear();if(!rodOf())return;L.forEach(n=>{if(n.isConnected)gScan(n)})})}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 /* pozdrav podle denní doby */
-function dayPart(d){const h=(d||new Date()).getHours();return h<5?'night':h<10?'morning':h<17?'day':h<22?'evening':'night'}
-function hello2(){const n=vok(),p=dayPart();return p==='night'?`Ještě vzhůru${n?', '+n:''}?`:({morning:'Dobré ráno',day:'Dobrý den',evening:'Dobrý večer'})[p]+(n?', '+n:'')+'!'}
+/* slunce nad Českem (Praha 50,08 s. š., 14,43 v. d.) – východ, západ a soumrak se počítají pro každý den */
+function sunTimes(date){const rad=Math.PI/180,J1970=2440588,J2000=2451545,e=rad*23.4397,lw=rad*-14.43,phi=rad*50.08;
+  const d=+date/864e5-0.5+J1970-J2000,n=Math.round(d-0.0009-lw/(2*Math.PI)),ds=0.0009+lw/(2*Math.PI)+n;
+  const M=rad*(357.5291+0.98560028*ds),L=M+rad*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M))+rad*102.9372+Math.PI;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L)),tr=a=>J2000+a+0.0053*Math.sin(M)-0.0069*Math.sin(2*L),noon=tr(ds),fj=j=>new Date((j+0.5-J1970)*864e5);
+  const at=h=>{const w=Math.acos((Math.sin(h*rad)-Math.sin(phi)*Math.sin(dec))/(Math.cos(phi)*Math.cos(dec))),set=tr(0.0009+(w+lw)/(2*Math.PI)+n);return[fj(noon-(set-noon)),fj(set)]};
+  const [rise,set]=at(-0.833),[dawn,dusk]=at(-6);return{rise,set,dawn,dusk,noon:fj(noon),max:90-50.08+dec/rad}}
+function dayPart(d){d=d||new Date();const t=sunTimes(d),x=+d;if(x<+t.dawn||x>=+t.dusk)return 'night';if(x<+t.rise+2*36e5&&x<+t.noon)return 'morning';if(x>+t.set-1.5*36e5)return 'evening';return 'day'}
+/* kde je slunce: vodorovně podle části dne, výška podle skutečné výšky nad obzorem (v zimě nízko, v létě vysoko) */
+function sunPos(d){d=d||new Date();const t=sunTimes(d),x=+d;if(x<=+t.rise||x>=+t.set)return null;const f=(x-t.rise)/(t.set-t.rise),el=Math.sin(Math.PI*f)*t.max;
+  return{x:Math.round(16+f*128),y:Math.round(76-Math.max(0,el)/64*60),low:el<8}}
+const hm=d=>`${d.getHours()}:${pad(d.getMinutes())}`;
+function hello2(){const n=vok(),d=new Date(),h=d.getHours(),p=dayPart(d),c=n?', '+n:'';
+  if(h>=22||h<4)return `Ještě vzhůru${c}?`;
+  return (h<10||(p==='morning'&&h<11)?'Dobré ráno':h>=18||(h>=16&&(p==='night'||p==='evening'))?'Dobrý večer':'Dobrý den')+c+'!'}
 /* synchronizace s profilem */
 {const _ap=applyProf;applyProf=function(d){_ap.apply(this,arguments);if(!d)return;
   if(d.osl){try{const o=JSON.parse(d.osl),l=oslGet();if(o&&o.n&&(!l||(o.t||0)>(l.t||0)))ls('ucebna-osl',d.osl)}catch(e){}}
@@ -5443,11 +5456,10 @@ STEPS.splice(0,STEPS.length,
 function seasonOf(d){const m=d.getMonth()+1,dd=d.getDate();return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
 function specialOf(d){const m=d.getMonth()+1,dd=d.getDate();return m===12&&dd>=24&&dd<=26?'xmas':(m===12&&dd===31)||(m===1&&dd===1)?'ny':''}
 const SCN_N={morning:'ráno',day:'den',evening:'večer',night:'noc'},SCN_S={winter:'Zimní',spring:'Jarní',summer:'Letní',autumn:'Podzimní'};
-function scnSVG(p,s,x){const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function scnSVG(p,s,x,sp){const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
   const sky=p==='night'?R(7,i=>`<circle class="st" cx="${[18,40,66,92,108,140,30][i]}" cy="${[14,30,12,24,10,40,46][i]}" r="${i%3?0.9:1.3}" style="animation-delay:${i*0.6}s"/>`)+'<path class="moon" d="M128 13a13 13 0 1 0 12 19 10 10 0 1 1-12-19z"/>'
-    :p==='morning'?'<g class="sun rise"><circle cx="108" cy="62" r="13"/></g>'
-    :p==='evening'?'<g class="sun set"><circle cx="118" cy="66" r="14"/></g>'
-    :'<g class="sun day"><g class="rays">'+R(8,i=>`<rect x="122.5" y="6" width="3" height="6" rx="1.5" transform="rotate(${i*45} 124 28)"/>`)+'</g><circle cx="124" cy="28" r="11"/></g>';
+    :!sp?'<circle class="glow" cx="'+(p==='morning'?30:130)+'" cy="80" r="26"/>'
+    :`<g class="sun${sp.low?' low':''}${p==='day'&&!sp.low?' day':''}">${p==='day'&&!sp.low?`<g class="rays" style="transform-origin:${sp.x}px ${sp.y}px">`+R(8,i=>`<rect x="${sp.x-1.5}" y="${sp.y-22}" width="3" height="6" rx="1.5" transform="rotate(${i*45} ${sp.x} ${sp.y})"/>`)+'</g>':''}<circle cx="${sp.x}" cy="${sp.y}" r="${sp.low?13:11}"/></g>`;
   const cloud=p==='night'?'':'<g class="cloud"><path d="M18 34a7 7 0 0 1 13-3 6 6 0 0 1 9 5H16a4 4 0 0 1 2-2z"/></g><g class="cloud c2"><path d="M70 22a6 6 0 0 1 11-2 5 5 0 0 1 7 4H67a3 3 0 0 1 3-2z"/></g>';
   const tree=x==='xmas'?'<rect class="trk2" x="42.5" y="74" width="3" height="10" rx="1"/><path class="spr" d="M44 44l-8 12h4.5l-6.5 10h5l-7.5 10h25l-7.5-10h5l-6.5-10h4.5z"/><path class="snowcap" d="M38 56h3M48 66h3M36 76h4"/>':s==='winter'?'<path class="trk" d="M44 84V60M44 70l-7-6M44 66l7-7M44 62l-4-6"/><path class="snowcap" d="M33 63l4-1M47 58l5-1"/>'
     :`<rect class="trk2" x="42.5" y="64" width="3" height="20" rx="1.5"/><circle class="crown" cx="44" cy="58" r="11"/><circle class="crown" cx="37" cy="63" r="7"/><circle class="crown" cx="51" cy="63" r="7"/>${s==='spring'?R(6,i=>`<circle class="bl" cx="${[38,46,52,41,49,35][i]}" cy="${[55,52,60,63,66,61][i]}" r="1.6"/>`):''}`;
@@ -5459,14 +5471,111 @@ function scnSVG(p,s,x){const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''
     :'<path class="bird" d="M0 0q3-3 6 0q3-3 6 0"/><path class="bird b2" d="M0 0q2.5-2.5 5 0q2.5-2.5 5 0"/>';
   const fw=x==='ny'&&(p==='night'||p==='evening')?R(2,i=>`<g transform="translate(${[96,124][i]} ${[26,40][i]})"><g class="fw f${i}" style="animation-delay:${i*1.4}s">${R(8,k=>`<line x1="0" y1="0" x2="${(Math.cos(k*Math.PI/4)*9).toFixed(1)}" y2="${(Math.sin(k*Math.PI/4)*9).toFixed(1)}"/>`)}</g></g>`):'';
   return `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">${sky}${fw}${cloud}<path class="h1" d="M0 78q40-16 84-6t76-4v32H0z"/><path class="h2" d="M0 86q52-14 100-2t60 0v16H0z"/>${tree}${star}${fall}</svg>`}
-function scnKey(d){d=d||new Date();return dayPart(d)+'|'+seasonOf(d)+'|'+specialOf(d)}
-function scnPaint(){const d=new Date(),k=scnKey(d),[p,s,x]=k.split('|'),on=ls('ucebna-anim')!=='off';
+function scnKey(d){d=d||new Date();const sp=sunPos(d);return dayPart(d)+'|'+seasonOf(d)+'|'+specialOf(d)+'|'+(sp?sp.x+','+sp.y:'')}
+function scnPaint(){const d=new Date(),k=scnKey(d),[p,s,x]=k.split('|'),sp=sunPos(d),st=sunTimes(d),on=ls('ucebna-anim')!=='off';
   document.querySelectorAll('#kurzy .hello,#prehled .hello').forEach(h=>{let el=h.querySelector(':scope > .scn');if(!on){if(el)el.remove();return}
     if(!el){el=document.createElement('div');el.setAttribute('aria-hidden','true');h.prepend(el)}
-    if(el.dataset.k===k)return;el.dataset.k=k;el.className=`scn p-${p} s-${s}${x?' x-'+x:''}`;el.title=x==='xmas'?'Vánoce':x==='ny'?'Silvestr a Nový rok':`${SCN_S[s]} ${SCN_N[p]}`;el.innerHTML=scnSVG(p,s,x)})}
+    if(el.dataset.k===k)return;el.dataset.k=k;el.className=`scn p-${p} s-${s}${x?' x-'+x:''}`;el.title=(x==='xmas'?'Vánoce':x==='ny'?'Silvestr a Nový rok':`${SCN_S[s]} ${SCN_N[p]}`)+` · východ slunce ${hm(st.rise)}, západ ${hm(st.set)}`;el.innerHTML=scnSVG(p,s,x,sp)})}
 {const _s=stats;stats=function(){const r=_s.apply(this,arguments);scnPaint();return r}}
-setInterval(()=>{helloPaint()},5*60000);
+setInterval(()=>{helloPaint()},3*60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')helloPaint()});
+
+/* ===== v29: kalendář testů v levém panelu, samolepky za úkoly a za body ===== */
+/* ---------- moje testy v levém panelu ---------- */
+let scOff=0;
+const MES3=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+function testItems(){return COURSES.filter(c=>myG().includes(c.grp)&&!archOf(c)&&!noT(c,courseS(c))).map(c=>{const ds=testOf(c,courseS(c)),d=pD(ds);return{c,ds,d,dl:Math.round((d-t0)/864e5)}}).filter(it=>it.dl>=0).sort((a,b)=>a.ds<b.ds?-1:a.ds>b.ds?1:0)}
+const dlTxt=dl=>dl===0?'dnes!':dl===1?'zítra':`za ${dl} ${daysWord(dl)}`;
+function scalHTML(){const items=testItems(),base=new Date(t0.getFullYear(),t0.getMonth()+scOff,1),y=base.getFullYear(),mo=base.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
+  let g=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<b>${x}</b>`).join('');for(let i=0;i<first;i++)g+='<i></i>';
+  for(let d=1;d<=n;d++){const ds=`${y}-${pad(mo+1)}-${pad(d)}`,tt=items.filter(it=>it.ds===ds);
+    g+=tt.length?`<button class="ts${ds===todayS?' td':''}" data-course="${esc(tt[0].c.id)}" title="${esc(tt.map(it=>'Test: '+it.c.title).join(', '))}">${d}</button>`:`<i class="${ds===todayS?'td':''}">${d}</i>`}
+  const list=items.slice(0,3).map(it=>`<div class="scit"><button class="scgo" data-course="${esc(it.c.id)}"><span class="scd"><b>${it.d.getDate()}</b><small>${MES3[it.d.getMonth()]}</small></span><span class="sct"><b>${esc(it.c.short||it.c.subj)}</b><small>${esc(it.c.title)} · ${dlTxt(it.dl)}</small></span></button><a class="scg" href="${gcal(it.c,it.d)}" target="_blank" rel="noopener" title="Přidat do Google Kalendáře" aria-label="Přidat ${esc(it.c.title)} do Google Kalendáře">+</a></div>`).join('');
+  return `<div class="sch"><h3>Moje testy</h3><span class="scnav"><button data-scal="-1" aria-label="Předchozí měsíc">‹</button><span>${MES[mo]}</span><button data-scal="1" aria-label="Další měsíc">›</button></span></div>
+   <div class="scgrid">${g}</div>${list?`<div class="sclist">${list}</div>`:'<p class="scnone">Žádný test v plánu. Termín si nastavíš v kurzu na Dnes.</p>'}${items.length>3?`<p class="scnone">a další ${items.length-3}</p>`:''}`}
+function scalPaint(){const side=document.querySelector('aside.side');if(!side)return;let el=$('scal');if(!auth()||!myG().length){if(el)el.remove();return}
+  if(!el){el=document.createElement('section');el.id='scal';el.className='scal';el.setAttribute('aria-label','Moje testy');const f=side.querySelector('.foot');f?side.insertBefore(el,f):side.appendChild(el)}
+  el.innerHTML=scalHTML()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scal]');if(!b)return;scOff+=+b.dataset.scal;scalPaint()});
+/* na hlavní obrazovce už jen krátký seznam (na mobilu, kde levý panel není) */
+testsBlock=function(){const items=testItems();if(!items.length)return '';
+  return `<div class="tests2"><h2>Moje testy</h2><div class="t2l">${items.slice(0,4).map(it=>`<div class="scit"><button class="scgo" data-course="${esc(it.c.id)}"><span class="scd"><b>${it.d.getDate()}</b><small>${MES3[it.d.getMonth()]}</small></span><span class="sct"><b>${esc(it.c.title)}</b><small>${esc(it.c.subj)} · ${dlTxt(it.dl)}</small></span></button><a class="scg" href="${gcal(it.c,it.d)}" target="_blank" rel="noopener" title="Přidat do Google Kalendáře" aria-label="Přidat do Google Kalendáře">+</a></div>`).join('')}</div></div>`};
+/* ---------- samolepky: peněženka, obchod, úkoly ---------- */
+const STK_PRICE=id=>RARE.includes(id)?150:40;
+const stkAll=()=>window.STKD?[...Object.keys(STKD.p),...Object.keys(STKD.n)]:[];
+const stkUrl=id=>window.STKD?(STKD.p[id]||STKD.n[id]||''):'';
+const stkSpent=()=>+(ls('ucebna-spent')||0),stkBonus=()=>+(ls('ucebna-bonus')||0);
+const wallet=()=>Math.max(0,Math.round(totalXP()+stkBonus()-stkSpent()));
+/* startovní balíček, ať reakce mají z čeho brát */
+function stkStarter(){if(!window.STKD){setTimeout(stkStarter,600);return}if(!auth()||ls('ucebna-stk0'))return;const h=stkHave();
+  if(h.size<5){['p2490','p2491','p2495','n2492','n2493'].forEach(x=>h.add(x));ls('ucebna-stk',JSON.stringify([...h]))}ls('ucebna-stk0','1');try{saveProfile()}catch(e){}}
+/* reakce berou jen ze samolepek, které máš */
+rxPick=function(k,big){const D=window.STKD&&window.STKD[k];if(!D)return'';const h=stkHave();let ks=Object.keys(D).filter(x=>h.has(x));if(!ks.length)ks=Object.keys(D).filter(x=>!RARE.includes(x));
+  const bk=k+(big?'b':'s')+ks.join('').length;let b=RX.bag[bk];
+  if(!b||!b.length){let L=big?ks.concat(ks.filter(x=>RARE.includes(x))):ks.filter(x=>!RARE.includes(x));if(!L.length)L=ks;b=RX.bag[bk]=L.slice().sort(()=>Math.random()-.5);if(b.length>1&&b[b.length-1]===RX.prev)b.reverse()}
+  const id=b.pop();RX.prev=id;return id};
+function stkShow(id){const u=stkUrl(id);if(!u)return;const host=document.querySelector('dialog[open]')||document.body;document.querySelectorAll('.rxs').forEach(x=>x.remove());
+  const i=new Image();i.className='rxs big';i.alt='';i.src=u;i.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');host.appendChild(i);setTimeout(()=>i.classList.add('out'),2600);setTimeout(()=>i.remove(),3100)}
+function stkGive(pool){const h=stkHave(),c=pool.filter(x=>!h.has(x));if(!c.length)return '';const id=c[Math.floor(Math.random()*c.length)];stkGet(id);return id}
+/* denní úkoly (3) a týdenní úkol */
+const QD=()=>{try{const o=JSON.parse(ls('ucebna-qd')||'{}');return o&&o.d===todayS?o:{d:todayS}}catch(e){return{d:todayS}}};
+function qInc(k){const o=QD();o[k]=(o[k]||0)+1;ls('ucebna-qd',JSON.stringify(o));qPaint()}
+const QC=()=>{try{return JSON.parse(ls('ucebna-qc')||'{}')||{}}catch(e){return{}}};
+const myCourses=()=>COURSES.filter(c=>myG().includes(c.grp)&&!archOf(c));
+const QPOOL={
+  les:{t:'Dokonči dnešní lekci',n:1,v:()=>COURSES.some(c=>{const o=courseS(c);return o.les&&o.les.d===todayS&&o.les.done})?1:0},
+  ok10:{t:'Odpověz správně na 10 otázek',n:10,v:()=>QD().ok||0},
+  ok25:{t:'Odpověz správně na 25 otázek',n:25,v:()=>QD().ok||0},
+  calc3:{t:'Spočítej správně 3 příklady',n:3,v:()=>QD().calc||0,ok:()=>myCourses().some(c=>c.D.MEV||c.D.CALC)},
+  goal:{t:'Splň denní cíl 20 bodů',n:20,v:()=>xpState().today},
+  pts40:{t:'Získej dnes 40 bodů',n:40,v:()=>xpState().today},
+  two:{t:'Uč se dnes ve dvou kurzech',n:2,v:()=>COURSES.filter(c=>((courseS(c).xp||{})[todayS]||0)>0).length,ok:()=>myCourses().length>=2}};
+function qToday(){const a=auth(),s=todayS+(a?a.nick:'');let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;
+  const pick=(arr,k)=>{const L=arr.filter(x=>!QPOOL[x].ok||QPOOL[x].ok());return L[(h>>>k)%L.length]};return['les',pick(['ok10','calc3','goal'],0),pick(['pts40','ok25','two'],5)]}
+function qWeek(){const pm=sumMap('xp'),mm=autoMap(),dow=(t0.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-dow+i);if(dayOk(pm,mm,fD(d)))n++}return{n,of:5,wk:isoWeek(now)}}
+function qState(){const qs=qToday().map(k=>{const q=QPOOL[k],v=Math.min(q.n,Math.floor(q.v()||0));return{k,t:q.t,n:q.n,v,ok:v>=q.n}}),c=QC(),w=qWeek();
+  return{qs,all:qs.every(q=>q.ok),dc:c.d===todayS,w,wok:w.n>=w.of,wc:c.w===w.wk}}
+function qHTML(){if(!auth()||!myG().length)return '';const s=qState(),done=s.qs.filter(q=>q.ok).length;
+  return `<div class="qh"><h3>Dnešní úkoly</h3><span>${s.dc?'samolepka vyzvednutá ✓':`${done} ze 3 · odměna: samolepka`}</span></div>
+   <ul class="ql">${s.qs.map(q=>`<li class="${q.ok?'ok':''}"><i aria-hidden="true">${q.ok?'✓':''}</i><span>${esc(q.t)}</span><b>${q.n>1?`${q.v}/${q.n}`:q.ok?'hotovo':''}</b><u style="--p:${Math.round(q.v/q.n*100)}%"></u></li>`).join('')}</ul>
+   ${s.all&&!s.dc?'<button class="pill qclaim" data-qclaim="d">Vyzvednout samolepku</button>':''}
+   <div class="qw${s.wok?' ok':''}"><span><b>Týdenní úkol:</b> uč se aspoň 5 dní v týdnu</span><b>${Math.min(s.w.n,5)}/5</b>${s.wok&&!s.wc?'<button class="pill sm qclaim" data-qclaim="w">Vyzvednout ✦</button>':s.wc?'<em>✦ vyzvednuto</em>':'<em>✦ vzácná</em>'}</div>
+   <button class="alink qshop" data-stkalb>Samolepky a obchod · máš ${fmtN(wallet())} b</button>`}
+function qPaint(){const html=qHTML();[['qhome','#kurzy .xpstrip'],['qside','#dside .xpstrip']].forEach(([id,sel])=>{let el=$(id);const anchor=document.querySelector(sel);
+    if(!html||!anchor){if(el)el.remove();return}if(!el){el=document.createElement('section');el.id=id;el.className='qcard';el.setAttribute('aria-label','Dnešní úkoly')}if(el.previousElementSibling!==anchor)anchor.after(el);el.innerHTML=html});
+  const s=auth()&&myG().length?qState():null;if(s&&s.all&&!s.dc&&ls('ucebna-qn')!==todayS){ls('ucebna-qn',todayS);toast(ico('star','ti'),'Dnešní úkoly splněné!','Vyzvedni si samolepku – tlačítko najdeš u úkolů.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qclaim]');if(!b)return;const s=qState(),k=b.dataset.qclaim,c=QC();
+  if(k==='d'){if(!s.all||s.dc)return;c.d=todayS;ls('ucebna-qc',JSON.stringify(c));const commons=stkAll().filter(x=>!RARE.includes(x));let id=stkGive(commons);
+    if(id){stkShow(id);toast(ico('star','ti'),'Nová samolepka!',`Za dnešní úkoly. Máš ${stkHave().size} z ${stkAll().length}.`)}else{ls('ucebna-bonus',String(stkBonus()+20));toast(ico('star','ti'),'Máš všechny běžné samolepky','Místo samolepky dostáváš 20 b do obchodu.')}}
+  if(k==='w'){if(!s.wok||s.wc)return;c.w=s.w.wk;ls('ucebna-qc',JSON.stringify(c));let id=stkGive(RARE)||stkGive(stkAll());
+    if(id){stkShow(id);toast(ico('star','ti'),RARE.includes(id)?'Vzácná samolepka! ✦':'Nová samolepka!','Za týdenní úkol. Jen tak dál.')}else{ls('ucebna-bonus',String(stkBonus()+60));toast(ico('star','ti'),'Sbírka je kompletní','Místo samolepky dostáváš 60 b do obchodu.')}}
+  try{saveProfile();cloudPush(800)}catch(er){}qPaint()});
+/* obchod a sbírka v jednom */
+stkAlbum=function(){const D=window.STKD;if(!D){toast(ico('star','ti'),'Samolepky se ještě načítají','Zkus to za chvilku.');return}
+  const h=stkHave(),w=wallet(),all=stkAll(),n=all.filter(x=>h.has(x)).length;let d=$('stkDlg');
+  if(!d){d=document.createElement('dialog');d.id='stkDlg';d.className='okdlg stkdlg';document.body.appendChild(d)}
+  const card=id=>{const own=h.has(id),r=RARE.includes(id),p=STK_PRICE(id);return `<figure class="${own?'own':'no'}${r?' rare':''}"><img src="${D.p[id]||D.n[id]}" alt="">${r?'<i>✦</i>':''}${own?'<figcaption>Máš ✓</figcaption>':`<button class="stkbuy" data-stkbuy="${id}"${w<p?' disabled':''}>${p} b</button>`}</figure>`};
+  d.innerHTML=`<h3>Samolepky</h3><p class="stkn"><b>${n}</b> z ${all.length} · na nákupy máš <b>${fmtN(w)} b</b></p>
+    <p class="tip">Samolepky dostaneš za splněné úkoly, nebo si je koupíš za body. Nákupem o body v úrovni ani v žebříčku nepřijdeš. Které samolepky máš, ty ti pak vyskakují při učení. Vzácné (✦) stojí víc a dostaneš je i za týdenní úkol.${rxMode()==='off'?' <b>Reakce máš teď vypnuté</b> (zapneš je v profilu).':''}</p>
+    <h4>Za úspěchy</h4><div class="stkgrid">${Object.keys(D.p).map(card).join('')}</div><h4>Za chyby</h4><div class="stkgrid">${Object.keys(D.n).map(card).join('')}</div>
+    <div class="okact">${n?'<button class="pill ghost" data-share="album">Sdílet sbírku</button>':''}<button class="pill" data-stkclose>Zavřít</button></div>`;
+  if(!d.open)d.showModal()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stkbuy]');if(!b||b.disabled)return;const id=b.dataset.stkbuy,p=STK_PRICE(id);
+  if(b.dataset.sure!=='1'){document.querySelectorAll('[data-stkbuy].sure').forEach(x=>{x.dataset.sure='';x.classList.remove('sure');x.textContent=STK_PRICE(x.dataset.stkbuy)+' b'});b.dataset.sure='1';b.classList.add('sure');b.textContent='Koupit?';return}
+  if(wallet()<p||stkHave().has(id))return;ls('ucebna-spent',String(stkSpent()+p));stkGet(id);try{saveProfile();cloudPush(800)}catch(er){}stkAlbum();stkShow(id);qPaint()});
+/* počítadla pro úkoly */
+{const _o=rxOk;rxOk=function(){qInc('ok');return _o.apply(this,arguments)}}
+{const _m=mcCheck;mcCheck=function(){const u=MCX.u,k=u&&MCX.S&&MCX.S.st?MCX.S.st(u.id):null,c0=k?(k.c||0):0,was=MCX.done;const r=_m.apply(this,arguments);if(!was&&MCX.done&&k&&(k.c||0)>c0)qInc('calc');return r}}
+{const _s=stCheck;stCheck=function(){const u=TR&&TR.su,k=u?mcT(u.id):null,c0=k?k.ok:0;const r=_s.apply(this,arguments);if(k&&k.ok>c0)qInc('calc');return r}}
+{const _a=award;award=function(){const r=_a.apply(this,arguments);qPaint();return r}}
+/* synchronizace nákupů a vyzvednutých odměn */
+{const _ap=applyProf;applyProf=function(d){_ap.apply(this,arguments);if(!d)return;
+  if(+d.spent>stkSpent())ls('ucebna-spent',String(+d.spent));if(+d.bonus>stkBonus())ls('ucebna-bonus',String(+d.bonus));
+  if(d.qc){try{const r=JSON.parse(d.qc),l=QC();if((r.d||'')>(l.d||''))l.d=r.d;if((r.w||'')>(l.w||''))l.w=r.w;ls('ucebna-qc',JSON.stringify(l))}catch(e){}}if(d.stk0)ls('ucebna-stk0','1')}}
+/* vykreslení */
+{const _h=home;home=function(){const r=_h.apply(this,arguments);scalPaint();qPaint();return r}}
+{const _s=stats;stats=function(){const r=_s.apply(this,arguments);scalPaint();qPaint();return r}}
+setTimeout(stkStarter,1500);
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -5980,8 +6089,8 @@ body.les-away .lsback{display:block}
 .scn.p-evening{background:linear-gradient(#7d62b8,#ff9f7a 78%)}
 .scn.p-night{background:linear-gradient(#121a36,#2c3a66)}
 .scn .sun circle{fill:#ffd25a}.scn .sun.set circle{fill:#ff8a4a}
-.scn .sun.rise{animation:scRise 9s ease-in-out infinite alternate}.scn .sun.set{animation:scSet 9s ease-in-out infinite alternate}
-.scn .rays{transform-box:view-box;transform-origin:124px 28px;animation:scSpin 30s linear infinite}.scn .rays rect{fill:#ffd25a;opacity:.75}
+.scn .sun.low circle{fill:#ff9a4d}.scn .glow{fill:#ffb070;opacity:.55;filter:blur(6px)}.scn.p-night .glow{display:none}
+.scn .rays{transform-box:view-box;animation:scSpin 30s linear infinite}.scn .rays rect{fill:#ffd25a;opacity:.75}
 .scn .moon{fill:#f3eecf}.scn .st{fill:#fff;animation:scTw 3s ease-in-out infinite}
 .scn .cloud path{fill:#fff;opacity:.92}.scn .cloud{animation:scDrift 18s ease-in-out infinite alternate}.scn .cloud.c2{animation-duration:25s;animation-direction:alternate-reverse}
 .scn.p-evening .cloud path{fill:#ffd9c7}
@@ -6014,6 +6123,58 @@ body.les-away .lsback{display:block}
 @keyframes scFw{0%{transform:scale(.2);opacity:0}15%{opacity:1}70%{transform:scale(1);opacity:.9}100%{transform:scale(1.15);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scn *{animation:none!important}.scn .fl,.scn .bird{display:none}.scn .fw{opacity:1}}
 @media(max-width:640px){.scn{width:112px;height:72px;border-radius:16px;margin-left:12px}}
+</style>
+
+<style>
+/* v29: moje testy v levém panelu */
+@media(min-width:1000px){aside.side{max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}}
+.scal{margin:20px 0 8px;padding:16px 2px 0;border-top:1px solid var(--line)}
+.sch{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px}
+.sch h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.scnav{display:inline-flex;align-items:center;gap:0;font-size:12px;color:var(--mut);font-weight:600}
+.scnav button{border:0;background:none;color:var(--ink);font:inherit;font-size:16px;width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1;padding:0}
+.scnav button:hover{background:var(--line)}.scnav span{min-width:54px;text-align:center}
+.scgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.scgrid b{font-size:9.5px;color:var(--mut);font-weight:600;padding-bottom:3px}
+.scgrid i,.scgrid button{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:var(--ink);font:inherit;font-size:11.5px;border:0;background:none;padding:0;margin:1px}
+.scgrid i.td{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}
+.scgrid button.ts{background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}.scgrid button.ts.td{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.sclist,.t2l{display:grid;gap:6px;margin-top:12px}
+.scit{display:flex;align-items:center;gap:2px}
+.scgo{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);border-radius:12px;padding:6px 8px;text-align:left;font:inherit;cursor:pointer}
+.scgo:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.scd{flex:none;width:30px;text-align:center;line-height:1.05}.scd b{display:block;font-size:15px}.scd small{font-size:9.5px;color:var(--mut);text-transform:uppercase;font-weight:700}
+.sct{min-width:0;display:grid}.sct b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sct small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scg{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:var(--mut);text-decoration:none;font-weight:700;font-size:16px}.scg:hover{background:var(--line);color:var(--ink)}
+.scnone{font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.4}
+@media(max-width:999px){.scal{display:none}}
+.tests2{margin:6px 0 22px}.tests2 h2{font-size:20px;margin:0 0 10px}.tests2 .t2l{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:0}
+.tests2 .scgo{padding:9px 10px;background:var(--paper)}.tests2 .sct b{font-size:14px}
+@media(min-width:1000px){.tests2{display:none}}
+/* dnešní úkoly */
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;margin:0 0 16px;display:grid;gap:10px}
+#dside .qcard{margin:14px 0 0}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}.qh h3{margin:0;font-size:17px}.qh span{font-size:12.5px;color:var(--mut)}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ql li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:5px 10px;font-size:14px}
+.ql li i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.ql li.ok i{background:var(--ink);box-shadow:none;color:var(--bg)}
+.ql li.ok span{color:var(--mut)}
+.ql li b{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:600}
+.ql li u{grid-column:2/4;height:4px;border-radius:9px;background:var(--line);text-decoration:none;position:relative;overflow:hidden}
+.ql li u::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--ink);border-radius:9px}
+.ql li.ok u{display:none}
+.qclaim{width:auto;justify-self:start;margin:0}
+.qw{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+.qw span{flex:1;min-width:150px}.qw>b{font-variant-numeric:tabular-nums}.qw em{font-style:normal;color:var(--mut);font-size:12.5px}.qw .pill{margin:0;width:auto}
+.qshop{justify-self:start;font-size:13.5px}
+/* obchod se samolepkami */
+.stkgrid figure.no img{filter:drop-shadow(0 4px 8px rgba(0,0,0,.12)) saturate(.75);opacity:.8}
+.stkgrid figure.no.rare img{opacity:.85}
+.stkgrid figcaption{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.stkbuy{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);background:#fff;color:#111;border:1.5px solid #111;border-radius:99px;font:inherit;font-size:12px;font-weight:800;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.stkbuy.sure{background:#111;color:#fff}.stkbuy:disabled{opacity:.45;cursor:not-allowed}
+.stkdlg .rxs{position:fixed}
 </style>
 
 </body>
