@@ -2,11 +2,11 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226162311">
+<meta name="ucebna-build" content="20261226164147">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
+<meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
-<meta property="og:description" content="Plán až do dne testu, ABCD i otevřené otázky, série a žebříček tvojí školy. Zdarma v prohlížeči.">
+<meta property="og:description" content="Od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky. Zdarma, bez reklam.">
 <meta property="og:image" content="https://ucebnaapp-glitch.github.io/ucebna/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ucebnaapp-glitch.github.io/ucebna/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23151515'/%3E%3Cpath d='M6 6.5a1.5 1.5 0 0 1 1.5-1.5H18v11H7.5A1.5 1.5 0 0 0 6 17.5zM6 17.5v-11M9 8.5h5M9 11.5h3.5' fill='none' stroke='%23f4d463' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#151515">
@@ -1219,20 +1219,20 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
 <div class="tour" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmt" hidden><div class="tcard xpcard"><button class="xpx" id="pmclose" aria-label="Zavřít">×</button><div class="tbody" id="pmbody"></div></div></div>
 <div id="auth" class="auth" role="dialog" aria-modal="true" aria-label="Přihlášení do Učebny" hidden>
  <div class="aside"><i class="ab1"></i><i class="ab2"></i><div class="abrand"><span class="alogo"><svg viewBox="0 0 24 24" fill="none" stroke="#ededed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5"/></svg></span>učebna</div>
-  <h1>Uč se chytře.<br>Sbírej body.<br>Dej ten test.</h1>
-  <ul class="afeat"><li><b>Plán</b> až do dne testu</li><li><b>ABCD i otevřené otázky</b> jako u zkoušky</li><li><b>Série, odznaky</b> a žebříček školy</li></ul></div>
+  <h1>Od nuly<br>ke zkoušce.</h1>
+  <ul class="afeat"><li><b>Lekce na každý den</b> podle termínu zkoušky</li><li><b>Otázky a příklady</b> jako u zkoušky</li><li><b>Souboje</b> se spolužáky</li></ul></div>
  <div class="lp" id="lp">
  <header class="lpnav">
   <a class="lplogo" href="#lp" aria-label="Učebna"><span class="lpmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5"/></svg></span>učebna</a>
-  <nav aria-label="Úvodní stránka"><a href="#lp-fce">Funkce</a><a href="#lp-jak">Jak to funguje</a><a href="#lp-faq">Otázky</a></nav>
+  <nav aria-label="Úvodní stránka"><a href="#lp-fce">Co umí</a><a href="#lp-jak">Jak začít</a><a href="#lp-faq">Otázky</a></nav>
   <button class="pill lpnb" data-lpgo="login">Přihlásit se</button>
  </header>
  <section class="lphero">
   <div class="lph-l">
-   <span class="lpbadge"><i></i>Pro tvoji třídu · zdarma</span>
+   <span class="lpbadge">Studentský projekt · zdarma, bez reklam</span>
    <h1>Od nuly<br>ke zkoušce.</h1>
-   <p class="lplead">Výklad od úplných základů, plán až do dne testu, ABCD i otevřené otázky jako u zkoušky. Za úspěchy samolepky, se spolužáky souboje.</p>
-   <div class="lpcta"><button class="pill" data-lpgo="register">Vytvořit účet</button><button class="pill ghost" data-lpgo="login">Už mám účet</button></div>
+   <p class="lplead">Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den ti připraví krátkou lekci a vyzkouší tě tak, jak se to opravdu zkouší.</p>
+   
    <span class="stk stk-hero" data-stk="hero" hidden></span>
   </div>
   <div class="lph-r" id="lpcard"></div>
@@ -1242,48 +1242,48 @@ a.pill{display:inline-flex;align-items:center;justify-content:center;text-decora
   <div class="lplogos" id="lplogos"></div>
  </section>
  <section class="lpsec" id="lp-fce">
-  <div class="lphead"><h2>Všechno na test na jednom místě</h2><p>Žádné hledání v sešitech. Učebna ti řekne, co dnes, a pohlídá, aby ses to opravdu naučil(a).</p></div>
+  <div class="lphead"><h2>Všechno ke zkoušce na jednom místě</h2><p>Žádné hledání v sešitech. Učebna ti každý den řekne, co se učit, a pak ověří, jestli to opravdu umíš.</p></div>
   <div class="lpfeat">
-   <article class="lpf w2"><div class="lpfv lpv-plan" aria-hidden="true"><span><b>Po</b><i></i><em>Zásady a prameny</em></span><span><b>Út</b><i></i><em>Právní jednání</em></span><span class="on"><b>St</b><i></i><em>Promlčení × prekluze</em></span><span><b>Čt</b><i></i><em>Opakování</em></span></div><h3>Plán až do dne testu</h3><p>Zadáš datum a appka rozvrhne učení po dnech. Co nestihneš, rozloží se do dalších dnů.</p></article>
-   <article class="lpf"><div class="lpfv lpv-steps" aria-hidden="true"><span class="on">1 Číst</span><span>2 Procvičit</span><span>3 Psát</span></div><h3>Učení ve třech krocích</h3><p>Přečti výpisky, procvič ABCD a pak piš odpovědi z hlavy.</p></article>
-   <article class="lpf"><div class="lpfv lpv-quiz" aria-hidden="true"><span>A <i></i></span><span class="on">B <i></i></span><span>C <i></i></span></div><h3>Trénink jako u zkoušky</h3><p>Písemka i ústní nanečisto, trenažéry příkladů s pokaždé novými čísly.</p></article>
-   <article class="lpf w2"><div class="lpfv lpv-lb" aria-hidden="true"><span><b>1</b><em>Petr</em><i>🔥 6</i><strong>320 b</strong></span><span class="on"><b>2</b><em>Ty</em><i>🔥 4</i><strong>290 b</strong></span><span><b>3</b><em>Jana</em><i>🔥 2</i><strong>180 b</strong></span></div><h3>Souboje a ligy se spolužáky</h3><p>Vyzvi spolužáka na 10 stejných otázek, stoupej v týdenní lize a nenech zhasnout sérii.</p></article>
+   <article class="lpf w2"><div class="lpfv lpv-plan" aria-hidden="true"><span><b>Po</b><i></i><em>Zásady a prameny</em></span><span><b>Út</b><i></i><em>Právní jednání</em></span><span class="on"><b>St</b><i></i><em>Promlčení × prekluze</em></span><span><b>Čt</b><i></i><em>Opakování</em></span></div><h3>Každý den jedna lekce</h3><p>Zadáš termín zkoušky a Učebna rozdělí látku do krátkých lekcí. Když den vynecháš, plán se sám přepočítá.</p></article>
+   <article class="lpf"><div class="lpfv lpv-steps" aria-hidden="true"><span class="on">Výklad</span><span>Otázky</span><span>Příklady</span></div><h3>Každý předmět po svém</h3><p>Lekce vypadá jako zkouška z daného předmětu: u práva otázky a ústní nanečisto, u ekonomie a fyziky příklady krok za krokem.</p></article>
+   <article class="lpf"><div class="lpfv lpv-quiz" aria-hidden="true"><span>A <i></i></span><span class="on">B <i></i></span><span>C <i></i></span></div><h3>Trénink a test nanečisto</h3><p>Vyber si probraná témata nebo slabá místa a otestuj se. Příklady mají pokaždé nová čísla.</p></article>
+   <article class="lpf w2"><div class="lpfv lpv-lb" aria-hidden="true"><span><b>1</b><em>Petr</em><i>🔥 6</i><strong>145 b</strong></span><span class="on"><b>2</b><em>Ty</em><i>🔥 4</i><strong>120 b</strong></span><span><b>3</b><em>Jana</em><i>🔥 2</i><strong>85 b</strong></span></div><h3>Souboje se spolužáky</h3><p>Vyzvi spolužáka na 10 stejných otázek a porovnej se s ostatními v týdenním žebříčku. Za úspěchy sbíráš samolepky.</p></article>
   </div>
  </section>
  <section class="lpsec">
-  <div class="lphead"><h2>Proč zrovna Učebna</h2><p>Postavená studentem pro spolužáky – podle toho, co se opravdu zkouší.</p></div>
+  <div class="lphead"><h2>Proč zrovna Učebna</h2><p>Dělá ji student pro spolužáky – podle toho, co se opravdu zkouší.</p></div>
   <div class="lpwhy">
-   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><h3>Zdarma</h3><p>Žádné předplatné ani reklamy.</p></article>
-   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>Podle tvých materiálů</h3><p>Kurzy vznikají z přednášek a cvičení tvé třídy.</p></article>
-   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg></span><h3>Opakuje, co zapomínáš</h3><p>Otázky, které ti vypadávají, se vrátí ve správnou chvíli.</p></article>
-   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h3>Mobil i počítač</h3><p>Pokrok se ukládá k účtu, pokračuješ kdekoli.</p></article>
+   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><h3>Zdarma</h3><p>Bez předplatného a bez reklam.</p></article>
+   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>Ušité na předmět</h3><p>Každý kurz vzniká z přednášek a cvičení konkrétního předmětu.</p></article>
+   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg></span><h3>Vrací, co ti nejde</h3><p>Otázky, ve kterých chybuješ, ti za pár dní připomene znovu.</p></article>
+   <article><span class="lpic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h3>Mobil i počítač</h3><p>Pokrok se ukládá k účtu, takže pokračuješ tam, kde jsi skončil(a).</p></article>
   </div>
  </section>
  <section class="lpsec" id="lp-jak">
-  <div class="lphead"><h2>Jak to funguje</h2><p>Za pět minut máš plán a první otázky za sebou.</p></div>
+  <div class="lphead"><h2>Jak začít</h2><p>Tři kroky a můžeš se učit.</p></div>
   <div class="lpsteps">
-   <article><b>1</b><h3>Vytvoř si účet</h3><p>Přezdívka, e-mail a PIN. Do žebříčku jde jen přezdívka.</p></article>
-   <article><b>2</b><h3>Zadej kód třídy</h3><p>Kód ti dá spolužák. Podle něj uvidíš kurzy svých předmětů.</p></article>
-   <article><b>3</b><h3>Nastav termín a začni</h3><p>Appka ti každý den řekne, co se učit. Ty jen klikneš na Pokračovat.</p></article>
+   <article><b>1</b><h3>Založ si účet</h3><p>Stačí přezdívka, e-mail a PIN. Ostatní uvidí jen přezdívku.</p></article>
+   <article><b>2</b><h3>Zadej kód školy</h3><p>Dostaneš ho od spolužáka nebo od toho, kdo ti Učebnu poslal. Odemkne kurzy tvé školy.</p></article>
+   <article><b>3</b><h3>Nastav termín a začni</h3><p>Učebna ti každý den připraví lekci. Stačí kliknout na Začít lekci.</p></article>
   </div>
  </section>
  <section class="lpfaq" id="lp-faq">
   <div class="lphead"><h2>Časté otázky</h2><p>Nenašel(a) jsi odpověď? Napiš na <a href="mailto:ucebna.app@gmail.com">ucebna.app@gmail.com</a>.</p></div>
   <div class="lpq">
-   <details><summary>Kolik to stojí?</summary><p>Nic. Učebna je studentský projekt a je zdarma.</p></details>
-   <details><summary>Kde vezmu kód třídy?</summary><p>Od spolužáka nebo od toho, kdo ti appku poslal. Kód odemkne kurzy tvé třídy, další můžeš přidat kdykoli později.</p></details>
-   <details><summary>Co o mně uvidí ostatní?</summary><p>Jen přezdívku, body a sérii v žebříčku spolužáků. E-mail ani PIN nikdo nevidí.</p></details>
-   <details><summary>Co když zapomenu PIN?</summary><p>Na přihlášení klikni na „Zapomněl(a) jsem PIN“ a nový si nastavíš přes kód z e-mailu.</p></details>
-   <details><summary>Chybí mi předmět. Dá se přidat?</summary><p>Ano. Po přihlášení pošli žádost o kurz a přilož materiály – kurz ti připravíme.</p></details>
+   <details><summary>Kolik to stojí?</summary><p>Nic. Učebna je studentský projekt – bez předplatného a bez reklam.</p></details>
+   <details><summary>Kde vezmu kód školy?</summary><p>Od spolužáka nebo od toho, kdo ti Učebnu poslal. Kód odemkne kurzy tvé školy. Kód další školy můžeš zadat kdykoli později na přehledu kurzů.</p></details><details><summary>Nemám kód. Můžu to zkusit?</summary><p>Bez kódu kurzy neuvidíš – jsou připravené pro konkrétní předměty. Napiš na <a href="mailto:ucebna.app@gmail.com">ucebna.app@gmail.com</a>, z jaké jsi školy, a ozveme se.</p></details>
+   <details><summary>Co o mně uvidí ostatní?</summary><p>V žebříčku jen tvoji přezdívku, body a kolik dní v řadě se učíš. E-mail ani PIN nikdo neuvidí.</p></details>
+   <details><summary>Co když zapomenu PIN?</summary><p>U přihlášení klikni na „Zapomněl(a) jsem PIN“. Pošleme ti e-mailem kód a nastavíš si nový.</p></details>
+   <details><summary>Chybí mi předmět. Dá se přidat?</summary><p>Po přihlášení pošli žádost o kurz a přilož materiály, třeba přednášky nebo výpisky. Když to půjde, kurz připravíme.</p></details>
   </div>
  </section>
  <section class="lpend">
-  <div><h2>Test se sám nenaučí.</h2><p>Ale s Učebnou to zvládneš po kouscích, každý den pár minut.</p><button class="pill" data-lpgo="register">Začít zdarma</button></div>
-  <div class="lpendv" aria-hidden="true"><i></i><i></i><span class="stk stk-cta" data-stk="cta" hidden></span></div>
+  <div><h2>Samo se to nenaučí.</h2><p>Ale po kouscích to dáš – stačí pár minut denně.</p><button class="pill" data-lpgo="register">Založit účet</button></div>
+  <div class="lpendv" aria-hidden="true"><span class="stk stk-cta" data-stk="cta" hidden></span></div>
  </section>
  <footer class="lpfoot">
-  <div class="lpf1"><span class="lplogo"><span class="lpmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5"/></svg></span>učebna</span><p>Studentský projekt pro přípravu na testy a zkoušky.</p><a class="pill lpmail" href="mailto:ucebna.app@gmail.com">Napiš nám</a></div>
-  <div><h4>Učebna</h4><a href="#lp-fce">Funkce</a><a href="#lp-jak">Jak to funguje</a><a href="#lp-faq">Otázky</a></div>
+  <div class="lpf1"><span class="lplogo"><span class="lpmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7M8 11h5"/></svg></span>učebna</span><p>Studentský projekt pro přípravu na zkoušky.</p><a class="pill lpmail" href="mailto:ucebna.app@gmail.com">Napiš nám</a></div>
+  <div><h4>Učebna</h4><a href="#lp-fce">Co umí</a><a href="#lp-jak">Jak začít</a><a href="#lp-faq">Otázky</a></div>
   <div><h4>Účet</h4><button data-lpgo="login">Přihlásit se</button><button data-lpgo="register">Vytvořit účet</button><button data-lpgo="forgot">Zapomenutý PIN</button></div>
   <div><h4>Právní</h4><button data-priv>Jak nakládáme s údaji</button></div>
  </footer>
@@ -2311,7 +2311,7 @@ function scoresAll(){const L=lvl(totalXP()).L,st=streakNow(),wk=isoWeek(now);
 let cloudT=null,cloudBusy=false,cloudLast='',cloudSt='off';
 function chip(id,st,txt){const el=$(id);if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=txt}
 function cloudUI(st){cloudSt=st;const a=auth();
-  const txt=st==='on'?`Přihlášen jako ${a?a.nick:''} – pokrok se ukládá do cloudu`:st==='wait'?'Ukládám do cloudu…':st==='err'?'Cloud teď neodpovídá – ukládám v zařízení a zkusím to znovu':'Pokrok je jen v tomto prohlížeči – přihlas se v Profilu, ať o něj nepřijdeš';
+  const txt=st==='on'?`Účet ${a?a.nick:''} · pokrok se ukládá k účtu`:st==='wait'?'Ukládám do cloudu…':st==='err'?'Cloud teď neodpovídá – ukládám v zařízení a zkusím to znovu':'Pokrok je zatím jen v tomto prohlížeči – přihlas se, ať o něj nepřijdeš';
   chip('hsync',st,txt);chip('sync',st,txt)}
 function cloudPush(ms){if(!auth()||!SCRIPT_URL)return;clearTimeout(cloudT);cloudT=setTimeout(cloudSave,ms==null?15000:ms)}
 async function cloudSave(){const a=auth();if(!a)return;if(cloudBusy){cloudPush(4000);return}
@@ -2351,16 +2351,16 @@ const pinIn=(id,lab,ac)=>`<label class="af">${lab}<input id="${id}" type="passwo
 function aRender(){const c=$('acard');const tabs=`<div class="atabs" role="tablist"><button role="tab" class="${aMode==='login'?'on':''}" data-am="login">Přihlásit se</button><button role="tab" class="${aMode==='register'?'on':''}" data-am="register">Nový účet</button></div>`;
   const note=aNote?`<p class="anote">${esc(aNote)}</p>`:'';
   if(aMode==='login')c.innerHTML=`${tabs}<h2>Vítej zpátky</h2>${note}<label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" value="${esc(nickOf())}" placeholder="tvoje přezdívka"></label>${pinIn('apin','PIN','current-password')}<button class="pill abtn" id="ago">Přihlásit se</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" data-am="forgot">Zapomněl(a) jsem PIN</button>`;
-  else if(aMode==='register')c.innerHTML=`${tabs}<h2>Vytvoř si účet</h2>${note}<p class="asub">Přezdívka, e-mail a PIN – a za minutu máš účet.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" placeholder="např. Kuba_OP"></label><p class="ahint" id="ast">Uvidí ji ostatní v žebříčku. 3–20 znaků, žádné celé jméno.</p><div class="asug" id="asug"></div><label class="af">E-mail<input id="aemail" type="email" autocomplete="email" spellcheck="false" maxlength="120" placeholder="tvuj@email.cz"></label><p class="ahint">Pošleme na něj kód pro potvrzení. Použije se jen k ověření účtu a obnově PINu – nikde se nezobrazí.</p><div class="a2">${pinIn('apin','PIN (4–6 číslic)','new-password')}${pinIn('apin2','PIN znovu','new-password')}</div><label class="achk"><input type="checkbox" id="acons"> <span>Souhlasím s uložením e-mailu pro správu účtu. Je mi 15 let nebo víc (jinak se zeptej rodičů).</span></label><button class="alink" data-priv style="align-self:flex-start;font-size:13.5px;margin-top:-6px">Jak nakládáme s údaji</button><button class="pill abtn" id="ago">Vytvořit účet</button><p class="amsg" id="amsg" role="alert"></p>`;
-  else if(aMode==='school')c.innerHTML=`<div class="aok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></div><h2>Zadej kód své školy</h2><p class="asub">Kód ti dá ten, kdo ti appku poslal. Podle něj uvidíš kurzy pro svou třídu nebo obor – uloží se do tvého profilu.</p><label class="af">Kód školy<input id="aschool" autocomplete="off" spellcheck="false" maxlength="30" placeholder="např. Abc123"></label><button class="pill abtn" id="ago">Pokračovat</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" id="askip">Zatím přeskočit</button>`;
-  else if(aMode==='forgot')c.innerHTML=`<button class="alink aback" data-am="login">← Zpět na přihlášení</button><h2>Zapomenutý PIN</h2><p class="asub">Napiš přezdívku nebo e-mail. Pošleme ti kód, se kterým si nastavíš nový PIN.</p><label class="af">Přezdívka nebo e-mail<input id="awho" autocomplete="username" spellcheck="false" maxlength="120" value="${esc(nickOf())}"></label><button class="pill abtn" id="ago">Poslat kód</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" data-am="recover">Mám kód od správce / záchranný kód</button>`;
+  else if(aMode==='register')c.innerHTML=`${tabs}<h2>Založ si účet</h2>${note}<p class="asub">Zabere to minutu. Místo hesla si zvolíš číselný PIN.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" placeholder="např. Kuba_OP"></label><p class="ahint" id="ast">Uvidí ji spolužáci v žebříčku. 3–20 znaků, ne celé jméno.</p><div class="asug" id="asug"></div><label class="af">E-mail<input id="aemail" type="email" autocomplete="email" spellcheck="false" maxlength="120" placeholder="tvuj@email.cz"></label><p class="ahint">Pošleme ti na něj potvrzovací kód. Nikomu se nezobrazí.</p><div class="a2">${pinIn('apin','PIN (4–6 číslic)','new-password')}${pinIn('apin2','Zopakuj PIN','new-password')}</div><label class="achk"><input type="checkbox" id="acons"> <span>Souhlasím, že Učebna uloží můj e-mail kvůli správě účtu. Je mi aspoň 15 let, nebo s tím souhlasí rodiče.</span></label><button class="alink" data-priv style="align-self:flex-start;font-size:13.5px;margin-top:-6px">Jak nakládáme s údaji</button><button class="pill abtn" id="ago">Vytvořit účet</button><p class="amsg" id="amsg" role="alert"></p>`;
+  else if(aMode==='school')c.innerHTML=`<div class="aok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></div><h2>Zadej kód své školy</h2><p class="asub">Dostaneš ho od spolužáka nebo od toho, kdo ti Učebnu poslal. Odemkne kurzy tvé školy.</p><label class="af">Kód školy<input id="aschool" autocomplete="off" spellcheck="false" maxlength="30" placeholder="např. Abc123"></label><button class="pill abtn" id="ago">Pokračovat</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" id="askip">Zatím přeskočit</button>`;
+  else if(aMode==='forgot')c.innerHTML=`<button class="alink aback" data-am="login">← Zpět na přihlášení</button><h2>Zapomenutý PIN</h2><p class="asub">Napiš přezdívku nebo e-mail. Pošleme ti kód, se kterým si nastavíš nový PIN.</p><label class="af">Přezdívka nebo e-mail<input id="awho" autocomplete="username" spellcheck="false" maxlength="120" value="${esc(nickOf())}"></label><button class="pill abtn" id="ago">Poslat kód</button><p class="amsg" id="amsg" role="alert"></p><button class="alink" data-am="recover">Mám záchranný kód</button>`;
   else if(aMode==='reset')c.innerHTML=`<button class="alink aback" data-am="forgot">← Zpět</button><h2>Nový PIN</h2><p class="asub">Kód jsme poslali na <b>${esc(aEmail)}</b>. Mrkni i do spamu.</p><label class="af">Kód z e-mailu<input id="acode6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" class="a6"></label><div class="a2">${pinIn('apin','Nový PIN','new-password')}${pinIn('apin2','Nový PIN znovu','new-password')}</div><button class="pill abtn" id="ago">Uložit a přihlásit</button><p class="amsg" id="amsg" role="alert"></p>`;
   else if(aMode==='verify')c.innerHTML=`<div class="aok">@</div><h2>Potvrď e-mail</h2><p class="asub">Poslali jsme 6místný kód na <b>${esc(aEmail)}</b>. Mrkni i do spamu.</p><label class="af">Kód z e-mailu<input id="acode6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" class="a6"></label><button class="pill abtn" id="ago">Potvrdit</button><p class="amsg" id="amsg" role="alert"></p><div class="rnav" style="justify-content:center;gap:16px"><button class="alink" id="aresend">Poslat kód znovu</button><button class="alink" id="achmail">Změnit e-mail</button></div><div id="achbox" hidden><label class="af">Nový e-mail<input id="anewmail" type="email" autocomplete="email" maxlength="120"></label><button class="pill ghost abtn2" id="achgo">Poslat kód na nový e-mail</button></div><button class="alink" data-logout style="color:#666">Odhlásit se</button>`;
-  else if(aMode==='recover')c.innerHTML=`<button class="alink aback" data-am="login">← Zpět na přihlášení</button><h2>Kód od správce</h2><p class="asub">Zadej přezdívku a kód, který ti dal správce (nebo tvůj záchranný kód). Pak si zvolíš nový PIN.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" value="${esc(nickOf())}"></label><label class="af">Záchranný kód<input id="acode" autocomplete="off" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:1px"></label><div class="a2">${pinIn('apin','Nový PIN','new-password')}${pinIn('apin2','Nový PIN znovu','new-password')}</div><button class="pill abtn" id="ago">Obnovit a přihlásit</button><p class="amsg" id="amsg" role="alert"></p><p class="ahint">Nemáš kód? Napiš na ucebna.app@gmail.com, přístup ti obnovím ručně.</p>`;
+  else if(aMode==='recover')c.innerHTML=`<button class="alink aback" data-am="login">← Zpět na přihlášení</button><h2>Záchranný kód</h2><p class="asub">Zadej přezdívku a záchranný kód – svůj, nebo ten, který ti poslal správce. Pak si zvolíš nový PIN.</p><label class="af">Přezdívka<input id="anick" autocomplete="username" spellcheck="false" maxlength="20" value="${esc(nickOf())}"></label><label class="af">Záchranný kód<input id="acode" autocomplete="off" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:1px"></label><div class="a2">${pinIn('apin','Nový PIN','new-password')}${pinIn('apin2','Nový PIN znovu','new-password')}</div><button class="pill abtn" id="ago">Obnovit a přihlásit</button><p class="amsg" id="amsg" role="alert"></p><p class="ahint">Nemáš kód? Napiš na ucebna.app@gmail.com a přístup ti obnovíme ručně.</p>`;
   else if(aMode==='code')c.innerHTML=`<div class="aok">✓</div><h2>Ulož si záchranný kód</h2><p class="asub">Když zapomeneš PIN, dostaneš se zpátky <b>jen s tímhle kódem</b>. Vyfoť si ho nebo ho ulož do poznámek.</p><div class="acodebox" id="acodev">${esc(aCode)}</div><button class="pill ghost abtn2" id="acopy">Zkopírovat kód</button><label class="achk"><input type="checkbox" id="aok"> Mám ho bezpečně uložený</label><button class="pill abtn" id="acont" disabled>Pokračovat do Učebny</button>`;
   const f=c.querySelector('input');if(f&&!f.value)setTimeout(()=>f.focus({preventScroll:true}),50);else if($('apin'))setTimeout(()=>$('apin').focus({preventScroll:true}),50)}
 async function aCheck(){const el=$('anick');if(!el||aMode!=='register')return;const v=el.value.trim(),my=++aSeq;$('asug').innerHTML='';
-  if(!v){$('ast').textContent='Uvidí ji ostatní v žebříčku. 3–20 znaků, žádné celé jméno.';$('ast').className='ahint';return}
+  if(!v){$('ast').textContent='Uvidí ji spolužáci v žebříčku. 3–20 znaků, ne celé jméno.';$('ast').className='ahint';return}
   if(!nickOk(v)){$('ast').textContent='3–20 znaků: písmena, čísla, mezera, _ . -';$('ast').className='ahint bad';return}
   $('ast').textContent='Ověřuju…';$('ast').className='ahint';
   try{const r=await api('nick',{nick:v});if(my!==aSeq)return;
@@ -2544,7 +2544,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hcal]');if
 function courseStats(c){const o=loadS(c.key);const QQ=selD(c).Q;const n=QQ.length;const ok=QQ.filter(q=>o.r[q[0]]===2).length;const t=pD(testOf(c,o));const dl=Math.round((t-t0)/864e5);
   return{um:n?Math.round(ok/n*100):0,mc:mcPctOf(o),min:Math.floor(Object.values(o.t).reduce((a,b)=>a+b,0)/60),dl,t}}
 const DECO={y:'<svg class="deco" style="right:-20px;top:-24px" width="150" height="120" viewBox="0 0 130 110"><path d="M10 110V84h22V62h22V40h22v22h22v22h22v26z" fill="#d6d6d6"/></svg>',b:'<svg class="deco" style="right:-18px;bottom:-26px" width="140" height="140" viewBox="0 0 140 140"><path d="M70 6l12 34 32-16-12 34 34 12-34 12 12 34-32-16-12 34-12-34-32 16 12-34-34-12 34-12-12-34 32 16z" fill="#d0d0d0"/></svg>',p:'',o:''};
-const codeBox=(big)=>`<form class="codebox${big?' big':''}" data-code><div>${big?'<b>Zadej kód své školy</b><p>Kód ti dá ten, kdo ti appku poslal. Podle něj uvidíš kurzy pro svou třídu nebo obor.</p>':'<b>Máš další kód?</b>'}</div><div class="tdf"><input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kód školy" aria-label="Kód školy"><button class="pill">Odemknout</button></div><p class="tdmsg" aria-live="polite"></p></form>`;
+const codeBox=(big)=>`<form class="codebox${big?' big':''}" data-code><div>${big?'<b>Zadej kód své školy</b><p>Dostaneš ho od spolužáka nebo od toho, kdo ti Učebnu poslal. Nemáš ho? Napiš na ucebna.app@gmail.com.</p>':'<b>Máš další kód?</b>'}</div><div class="tdf"><input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kód školy" aria-label="Kód školy"><button class="pill">Odemknout</button></div><p class="tdmsg" aria-live="polite"></p></form>`;
 const cCard=c=>{const st=courseStats(c),cp=cProg(c);return `<button class="course ${c.col} past" data-course="${esc(c.id)}">${DECO[c.col]||''}${cp.isNew?`<em class="cnew">${cp.fresh?'Nový kurz':'Nová látka'}</em>`:''}<small>${noT(c,courseS(c))?'Termín si nastavíš v kurzu':st.dl>0?`Test ${VE[st.t.getDay()]} ${tDate(st.t)} · za ${st.dl} ${daysWord(st.dl)}`:st.dl===0?'Test je dnes!':'Test proběhl'}</small><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><div class="cprog"><span>${cp.kind} · ${cp.done}/${cp.n} ${cp.w} hotovo</span><i><b style="width:${cp.n?Math.round(cp.done/cp.n*100):0}%"></b></i>${cp.next?`<span class="cnx">Další: ${esc(cp.next)}</span>`:''}</div><div class="nums"><div class="u"><b>${st.um} %</b><small>umím</small></div><div><b>${st.mc===null?'–':st.mc+' %'}</b><small>ABCD</small></div><div><b>${st.min} min</b><small>učení</small></div></div><span class="go">Otevřít kurz →</span></button>`};
 function cProg(c){const o=courseS(c),bl=selD(c).BLOCKS||[],bd=o.bd||{},sem=KIND(c)==='sem';
   const done=bl.filter(b=>bd[b[1]]).length,nx=bl.find(b=>!bd[b[1]]);
@@ -5321,6 +5321,11 @@ document.addEventListener('click',e=>{if(!TR)return;
 /* „Počítat příklady“ na Dnes → Trénink s předvolbou počítání */
 mcOpen=(_m=>function(id){if(id||!trCfg())return _m.apply(this,arguments);const c=trCfg(),o=trGet(c);o.fmt='calc';o.mode='train';if(!o.sel.length){o.sel=trLearned(c);o.pre='l'}trSet(o);showTab('hry');gameMenu();trRender();trPanel();scrollTo({top:0})})(mcOpen);
 
+/* ===== v27: úvodní stránka – kurzy podle školy, první obrazovka bez kódu ===== */
+{const lg=$('lplogos');if(lg){lg.classList.add('lpgr');lg.innerHTML=GROUPS.map(g=>{const seen=new Set(),ns=COURSES.filter(c=>c.grp===g.id).map(c=>c.subjName).filter(n=>!seen.has(n)&&seen.add(n));
+  return ns.length?`<div><b>${esc(g.name.replace(' – ',' · '))}</b><span>${ns.map(esc).join(' · ')}</span></div>`:''}).join('')}}
+{const _h=home;home=function(){const r=_h.apply(this,arguments);const p=document.querySelector('#kurzy .hello p');if(p)p.textContent=myG().length?'Vyber si kurz. Každý má vlastní plán i pokrok.':'Ještě jeden krok: zadej kód své školy a ukážou se ti tvoje kurzy.';return r}}
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -5773,6 +5778,19 @@ body.les-away .lsback{display:block}
 .trrev{display:grid;gap:8px}.trrv{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card,var(--bg))}.trrv summary{cursor:pointer}.trrv p{margin:8px 0 0}
 .trsteps,.trst{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14.5px}.trsteps li.ok,.trst li.ok{color:var(--ink)}.trsteps li.bad,.trst li.bad{color:#c62828}.trst small{color:var(--mut)}
 @media(max-width:640px){.trmock{flex-direction:column;align-items:flex-start;gap:8px}.trcard{padding:16px}.trseg{display:flex;width:100%}.trseg button{flex:1;padding:8px 6px;font-size:13px}.trtypes{grid-template-columns:1fr 1fr}}
+</style>
+
+<style>
+/* v27: úvodní stránka */
+.lpbadge{padding:5px 12px}.lpbadge i{display:none}
+.lphead h2::after{display:none}
+.lplogos.lpgr{display:grid;gap:12px;justify-content:center;margin-top:12px}
+.lplogos.lpgr div{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px}
+.lplogos.lpgr b{font-size:13px;font-weight:700;color:#555}
+.lplogos.lpgr span{font-weight:600;font-size:16px;color:#8a8a8a;letter-spacing:-.01em}
+.lplead{max-width:44ch}
+@media(max-width:640px){.lph-l{padding-bottom:30px}.lplogos.lpgr div{flex-direction:column;align-items:center;gap:2px}.lplogos.lpgr span{font-size:15px;text-align:center}}
+.lpq a{color:#111}
 </style>
 
 </body>
