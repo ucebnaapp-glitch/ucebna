@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226130615">
+<meta name="ucebna-build" content="20261226133203">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – uč se chytře, sbírej body, dej ten test">
@@ -2009,7 +2009,7 @@ function subSync(){
 }
 /* profil (jméno, návod, poslední kurz) + načtení všech kurzů ze serveru */
 const profDoc=()=>dbx.doc('data/users/'+uid+'/profile');
-const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0)});
+const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0)});
 let profJ='',profT=null;
 function saveProfile(){if(typeof cloudPush==='function')cloudPush();if(!dbx||!uid)return;clearTimeout(profT);profT=setTimeout(async()=>{const o=profObj(),j=JSON.stringify(o);if(j===profJ)return;try{await profDoc().set(o);profJ=j}catch(e){}},1200)}
 function hsync(st){const el=$('hsync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Tvůj pokrok je uložený na serveru a synchronizovaný':st==='wait'?'Načítám tvůj pokrok…':'Pokrok se ukládá jen v tomto prohlížeči – zálohuj si ho (Záloha pokroku v menu)'}
@@ -2415,7 +2415,7 @@ async function boardLoad(){const box=$('lbin');if(!box)return;const a=auth();
 document.addEventListener('click',e=>{const s=e.target.closest('[data-lbs]');if(s){lbScope=s.dataset.lbs;boardLoad()}const g=e.target.closest('[data-lbg]');if(g){lbGrp=g.dataset.lbg;boardLoad()}if(e.target.closest('[data-lbre]'))boardLoad()});
 /* ===== oznámení, zprávy od správce, ochrana údajů, smazání účtu ===== */
 let msgs={items:[],unread:0},msgToast=false;
-async function annLoad(){try{const r=await api('ann',{});const a=r.ann,bar=$('annbar');if(!a||ls('ucebna-ann-seen')===a.id){bar.hidden=true;return}
+async function annLoad(){try{const r=await api('ann',{});const a=r.ann,bar=$('annbar');if(!a||ls('ucebna-ann-seen')===a.id||(a.grp&&!myG().includes(a.grp))){bar.hidden=true;return}
   bar.querySelector('.annt').textContent=a.text;const l=bar.querySelector('.annl');l.hidden=!a.link;if(a.link)l.href=a.link;bar.dataset.id=a.id;bar.hidden=false}catch(e){}}
 async function msgLoad(){const a=auth();if(!a)return;try{msgs=await api('inbox',{nick:a.nick,token:a.token});msgUI();
   if(msgs.unread&&!msgToast){msgToast=true;toast(ico('check','ti'),'Správce ti odpověděl','Najdeš to v menu účtu → Zprávy.')}}catch(e){}}
@@ -4589,6 +4589,13 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-zgo]');if(
 {const _s=stats;stats=function(){_s();zStartUI()}}
 {const b=document.querySelector('#uceni .bar [data-tab="tahaky"]');if(b&&!document.querySelector('[data-zintro]')){const x=document.createElement('button');x.className='pill ghost sm';x.dataset.zintro='1';x.textContent='O předmětu';b.after(x)}}
 {const _oc=openCourse;openCourse=function(id){_oc(id);const x=document.querySelector('[data-zintro]');if(x)x.hidden=!(C&&ZERO[C.id]&&ZERO[C.id]._)}}
+
+/* ===== v19: napojení na novou správu – oznámení pro třídu, skutečné vynulování bodů, odkaz na otázku ===== */
+{const _a=applySnap;applySnap=function(R){try{const rst=+(R&&R.prof&&R.prof.rst||0);if(rst>+(ls('ucebna-rst')||0)){
+  COURSES.forEach(c=>{const cur=C&&c.id===C.id,o=cur?S:loadS(c.key);if(o.pts&&Object.keys(o.pts).length){o.pts={};o.u=Date.now();if(!cur){try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}}}});
+  if(C)save(true);ls('ucebna-rst',String(rst))}}catch(e){}_a(R);try{xpUI()}catch(e){}}}
+{const u=new URLSearchParams(location.search),k=u.get('kurz'),h=u.get('hledat');if(k&&h){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  setTimeout(()=>{const c=COURSES.find(x=>x.id===k);if(!c||!myG().includes(c.grp))return;openCourse(c.id);sin='uceni';$('q').value=h;qtext=h;filt='all';setMode('read');showTab('uceni',true)},1500)}}
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
