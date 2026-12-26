@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226122252">
+<meta name="ucebna-build" content="20261226130615">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Uč se chytře, sbírej body, dej ten test. Plán do dne testu, ABCD i otevřené otázky, série a žebříček školy.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – uč se chytře, sbírej body, dej ten test">
@@ -1971,7 +1971,7 @@ const hello=()=>{const h=now.getHours(),n=name();return (h<10?'Dobré ráno':h<1
 /* ===== sync (claude db, per-user private, doc per course) ===== */
 let ref=null,dbx=null,uid=null,unsub=null,pushT=null,writing=false,again=false,lastJ='',tmS=null;
 function syncUI(st){if(typeof auth==='function'&&auth()&&!dbx){cloudUI(cloudSt);return}const el=$('sync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Synchronizováno mezi zařízeními':st==='wait'?'Synchronizuji…':st==='slow'?'Server zatím neodpovídá – ukládám v zařízení':'Pokrok se ukládá jen v tomto zařízení'}
-const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined});
+const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,z0:o.z0||0,sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined});
 function mergeObj(L,R){
   L=Object.assign(blank(),L||{});if(!R||typeof R!=='object')return L;
   const le=L.ep||0,re=R.ep||0;
@@ -4173,6 +4173,423 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-arch="done
   d.showModal();d.onclick=ev=>{if(ev.target.closest('[data-gcancel]')){d.close();return}const g=ev.target.closest('[data-grade]');if(!g)return;d.close();
     ls('ucebna-gr-'+c.id,'1');archSet(c.id,'done');if(g.dataset.grade){gradeSend({course:c.id,g:g.dataset.grade,um});toast(ico('medal','ti'),'Díky!','Kurz je mezi hotovými.')}}},true);
 
+const ZERO={};
+/* Výklad „od nuly“ – gymnázium (Výtvarná výchova: Starověk, Fyzika: Rovnoměrný pohyb) */
+ZERO['vv-starovek']={
+_:{o:'Podíváš se na umění dvou nejstarších civilizací – Egypta a Mezopotámie. Nemusíš o nich nic vědět: nejdřív zjistíš, kde a proč vznikly, pak projdeš stavby, sochy, malby a řemesla a nakonec je porovnáš.',
+ jak:['Začni okruhem Úvod – vysvětlí, proč první státy vznikly právě u velkých řek.','U každé kapitoly si nejdřív přečti „Úplně od nuly“, pak výpisky a nakonec ABCD.','Na konci si udělej Srovnání – na to se v testu ptají nejčastěji.']},
+u:{co:'Před zhruba 5 000 lety se lidé začali usazovat u velkých řek. Řeka každý rok zaplavila pole a zanechala úrodné bahno, takže se dalo pěstovat víc jídla. Aby se zavlažování a sklizeň daly řídit, bylo potřeba někoho, kdo velí, úředníky a záznamy – tak vznikly první státy a písmo.',
+ proc:'Bez tohohle nepochopíš, proč Egypt i Mezopotámie stavěly, malovaly a vládly tak, jak vládly.',
+ slova:[['civilizace','vyspělá společnost s městy, státem, písmem a dělbou práce'],['starověk','nejstarší období dějin s písmem, zhruba od 4. tisíciletí př. n. l.'],['př. n. l.','před naším letopočtem – roky se počítají pozpátku, 3000 př. n. l. je dřív než 2000 př. n. l.'],['otroctví','člověk patří jinému člověku jako majetek; otroky se stávali hlavně zajatci z válek a dlužníci']],
+ past:'Roky před naším letopočtem se počítají obráceně – vyšší číslo znamená starší.',
+ zkus:['Proč první státy vznikly právě u řek?','Řeky každoročně zavlažovaly a hnojily pole. Díky tomu bylo dost jídla, ale zavlažování bylo potřeba společně řídit – vznikla vláda, úředníci a písmo na záznamy.']},
+ed:{co:'Egypt ležel podél řeky Nil. Kolem roku 3100 př. n. l. se spojil do jednoho státu, kterému vládl faraon – pro Egypťany král a zároveň bůh. Dějiny se dělí na Starou, Střední a Novou říši. Egypťané věřili v mnoho bohů a v život po smrti, proto tolik péče věnovali hrobkám a mumifikaci.',
+ proc:'Víra v posmrtný život vysvětluje skoro všechno egyptské umění – pyramidy, malby v hrobkách i sochy.',
+ slova:[['faraon','egyptský vládce, považovaný za boha'],['polyteismus','víra v mnoho bohů'],['mumifikace','vysušení a zabalení těla, aby vydrželo pro posmrtný život'],['hieroglyfy','egyptské obrázkové písmo'],['Rosettská deska','kámen se stejným textem ve třech písmech; podle něj se podařilo rozluštit hieroglyfy']],
+ past:'Stará, Střední a Nová říše nejsou tři různé státy – je to jeden Egypt v různých obdobích.',
+ zkus:['Proč je Rosettská deska tak důležitá?','Je na ní stejný text hieroglyfy, démotickým písmem a řecky. Řečtinu jsme uměli přečíst, a tak se díky ní podařilo rozluštit hieroglyfy.']},
+ea:{co:'Egypťané stavěli z kamene, a proto se jejich stavby dochovaly dodnes. Typický je architrávový systém: svislé sloupy a na nich vodorovný kamenný trám. Hrobky se vyvíjely od nízké „lavice“ (mastaby) přes stupňovitou pyramidu až k pravým pyramidám v Gíze.',
+ proc:'V testu budeš popisovat stavby a poznávat je – musíš vědět, z čeho jsou a jak se vyvíjely.',
+ slova:[['architráv','vodorovný trám položený na sloupech'],['sloup','patka (spodek), dřík (tělo) a hlavice (vršek) – u Egypťanů často ve tvaru lotosu nebo papyru'],['mastaba','nízká hrobka ve tvaru lavice'],['stupňovitá pyramida','několik mastab na sobě – první je Džoserova pyramida'],['pyramidy v Gíze','nejznámější pravé pyramidy (Chufuova/Cheopsova je největší)']],
+ krok:['Mastaba = jedna „lavice“.','Naskládáš několik mastab na sebe = stupňovitá pyramida.','Vyplníš schody a zarovnáš stěny = pravá pyramida.'],
+ past:'Architrávový systém neumí klenbu – proto jsou egyptské chrámy plné hustě postavených sloupů.',
+ zkus:['Jak vznikla pyramida?','Z mastaby: několik mastab na sobě dalo stupňovitou pyramidu (Džoser) a vyplněním stupňů vznikla pravá pyramida (Gíza).']},
+es:{co:'Egyptské sochy měly hlavně „sloužit“ – zastupovat faraona nebo zemřelého i po smrti. Proto jsou oficiální sochy strnulé, souměrné a dívají se přímo dopředu. Vedle nich vznikaly i živější sochy obyčejných lidí, třeba písařů nebo služebníků.',
+ proc:'Typické egyptské zobrazení postavy poznáš na první pohled – a v testu se na něj ptají.',
+ slova:[['oficiální (dvorské) sochařství','faraoni a bohové – strnulé, idealizované, frontální'],['realistické (lidové)','obyčejní lidé při práci – živější a uvolněnější'],['frontalita','postava je otočená přímo k divákovi, nehýbe se'],['zobrazení postavy v reliéfu','hlava z profilu, oko a ramena zepředu, nohy z profilu'],['hieratická perspektiva','důležitější postava je větší']],
+ past:'Egypťané nemalovali „nešikovně“ – každá část těla je ukázaná z té strany, kde je nejlépe poznat.',
+ zkus:['Jak Egypťané zobrazovali postavu v reliéfu a malbě?','Hlavu a nohy z profilu, oko a ramena zepředu; důležitější osoby větší než ostatní.']},
+em:{co:'Malby najdeme hlavně v hrobkách. Ukazují každodenní život – práci na poli, lov, hostiny – a cestu do posmrtného světa. Malovalo se minerálními barvami na suchou omítku a barvy měly svůj význam. Psalo se na papyrus.',
+ proc:'Malby jsou pro nás „fotky“ ze starověku – díky nim víme, jak Egypťané žili.',
+ slova:[['secco','malba na suchou omítku'],['minerální barvy','barvy z rozdrcených hornin a hlinek'],['symbolika barev','barva něco znamená – např. muži bývají tmavší, ženy světlejší'],['papyrus','psací materiál z rostliny papyru'],['hieroglyfy','obrázkové písmo, psané i na stěny a papyrus']],
+ past:'Barvy nejsou „jak to vypadalo“, ale co znamenají – proto mají muži a ženy jinou barvu kůže.',
+ zkus:['Proč jsou egyptské malby tak cenné?','Zachycují každodenní život a víru – jsou to obrazové záznamy o tom, jak Egypťané žili, pracovali a co si mysleli o smrti.']},
+eu:{co:'Užité umění jsou věci, které se používaly, ale byly krásně vyrobené: šperky, nábytek, nádoby, zbraně, kosmetické nádobky. Egypťané byli skvělí zlatníci a řemeslníci. Nejslavnější poklady pocházejí z hrobky faraona Tutanchamona.',
+ proc:'Na test potřebuješ vyjmenovat obory a vědět, čím vynikaly.',
+ slova:[['užité umění','krásně zpracované předměty pro denní potřebu'],['šperky','zlato, drahé kameny, barevné vykládání'],['Tutanchamonův hrob','téměř nevykradená hrobka plná pokladů, včetně zlaté masky']],
+ past:'Užité umění není „méně“ umění – v Egyptě patřilo k nejdokonalejšímu.',
+ zkus:['Vyjmenuj aspoň 4 obory egyptského užitého umění.','Šperky (zlatnictví), nábytek, keramika a nádoby, zbraně, kosmetické předměty.']},
+md:{co:'Mezopotámie znamená „země mezi řekami“ – mezi Eufratem a Tigridem, dnes hlavně Irák. Na rozdíl od Egypta tu nebyl jeden stabilní stát: nejdřív městské státy Sumerů, pak se střídaly říše – Akkadská, Babylonská a Asyrská. Panovníci se proslavili výboji i zákony (Chammurapi).',
+ proc:'Střídání říší a válek vysvětluje, proč mezopotámské umění oslavuje hlavně panovníka a jeho vítězství.',
+ slova:[['Sumerové','první obyvatelé s městskými státy (Ur, Uruk)'],['městský stát','město s okolím, které si samo vládne'],['Chammurapi','babylonský král, známý svým zákoníkem'],['Asýrie','válečnická říše na severu, slavné paláce']],
+ past:'Mezopotámie není jeden národ – je to území, kde se během staletí vystřídalo několik říší.',
+ zkus:['Proč je umění Mezopotámie jiné než egyptské?','Chyběl kámen, stavělo se z cihel; stát nebyl stabilní, střídaly se říše a války, takže umění oslavuje panovníka a jeho moc víc než posmrtný život.']},
+ma:{co:'V Mezopotámii nebyl dostatek kamene, a tak se stavělo z cihel – sušených na slunci a pálených. Cihly se časem rozpadají, proto se stavby dochovaly hůř. Typická stavba je zikkurat: stupňovitá věž se svatyní nahoře. Slavný byl Babylon s Ištařinou bránou z modrých glazovaných cihel.',
+ proc:'Porovnání kámen × cihla a pyramida × zikkurat je jedna z nejčastějších otázek.',
+ slova:[['nepálená cihla','cihla jen usušená na slunci'],['glazura','sklovitá barevná vrstva na cihle'],['zikkurat','stupňovitá chrámová věž, nahoře svatyně (např. v Uru)'],['Ištařina brána','vstup do Babylonu z modrých glazovaných cihel se zvířaty'],['lamassu','okřídlený býk s lidskou hlavou u vchodů asyrských paláců']],
+ past:'Zikkurat není hrobka jako pyramida – je to chrám, kde se uctívali bohové.',
+ zkus:['Proč se mezopotámské stavby dochovaly hůř než egyptské?','Byly z cihel, které se působením vody a času rozpadají; Egypťané stavěli z kamene.']},
+ms:{co:'Mezopotámští umělci tvořili menší sochy, reliéfy a skvělé řemeslné výrobky. Kamenné stély s nápisy a obrazy oslavovaly vítězství nebo hlásaly zákony. V královských hrobkách v Uru se našly poklady ze zlata, lastur a modrého kamene lapisu lazuli.',
+ proc:'V testu budeš konkrétní památky poznávat a popisovat.',
+ slova:[['stéla','vztyčená kamenná deska s nápisem nebo reliéfem'],['Standarta z Uru','skříňka s mozaikou – na jedné straně válka, na druhé mír'],['Chammurapiho zákoník','stéla s vytesanými zákony'],['lapis lazuli','sytě modrý drahý kámen']],
+ past:'Standarta z Uru není vlajka – je to zdobená skříňka s mozaikou.',
+ zkus:['Co je Standarta z Uru?','Dřevěná skříňka zdobená mozaikou z lastur a lapisu lazuli; jedna strana ukazuje válku, druhá mír.']},
+s:{co:'Na závěr dáš obě civilizace vedle sebe. Egypt: jeden stabilní stát, faraon jako bůh, víra v posmrtný život, stavby z kamene (pyramidy, chrámy). Mezopotámie: střídající se říše, panovník jako vládce z vůle bohů, stavby z cihel (zikkuraty, paláce).',
+ proc:'Srovnávací otázka bývá v testu skoro vždycky – a je za ni nejvíc bodů.',
+ slova:[['stát','Egypt jednotný × Mezopotámie městské státy a říše'],['víra','Egypt posmrtný život × Mezopotámie strach z bohů, důraz na tento svět'],['materiál','Egypt kámen × Mezopotámie cihly'],['typické stavby','pyramida, chrám × zikkurat, palác']],
+ past:'Pyramida a zikkurat vypadají podobně (stupně), ale mají jiný účel: hrobka × chrám.',
+ zkus:['Porovnej Egypt a Mezopotámii ve 4 bodech.','Stát (jednotný × střídání říší), víra (posmrtný život × tento svět), materiál (kámen × cihly), stavby (pyramidy × zikkuraty).']}
+};
+ZERO['gyza-fy-rp']={
+_:{o:'Fyzika popisuje, jak se věci pohybují. Začneš tím nejjednodušším pohybem – rovnoměrným, kdy se rychlost nemění. Naučíš se jeden vzorec, převádět jednotky, číst grafy a nakonec řešit úlohy, kdy se dva lidé potkají nebo dohoní.',
+ jak:['Projdi okruhy popořadě – každý staví na předchozím.','U výpočtů si vždycky napiš zápis, převody, vzorec, dosazení a odpověď.','Grafy si kresli na papír, i když je appka ukazuje.']},
+e1:{co:'Rovnoměrný pohyb je takový, kdy se rychlost nemění – za stejné časy urazíš stejné vzdálenosti. Třeba auto na dálnici s tempomatem: každou minutu ujede stejný kus. Když se navíc pohybuje po přímce, je to rovnoměrný přímočarý pohyb.',
+ proc:'Na tomhle stojí všechno ostatní – vzorec s = v·t platí jen pro rovnoměrný pohyb.',
+ slova:[['rychlost','jak daleko se dostaneš za jednotku času (např. km za hodinu)'],['dráha','kolik jsi celkem urazil(a)'],['rovnoměrný','rychlost se nemění'],['přímočarý','pohyb po přímce, bez zatáček']],
+ krok:['Podívej se na tabulku: časy jdou po stejných krocích (1 s, 2 s, 3 s…)?','Kolik přibylo dráhy v každém kroku? Pokud pořád zhruba stejně, je pohyb rovnoměrný.'],
+ past:'Naměřené hodnoty nikdy nevyjdou úplně stejně – „přibližně stejně“ stačí, chyby měření jsou normální.',
+ zkus:['Poznáš z tabulky rovnoměrný pohyb bez počítání rychlosti?','Ano: když za stejné časové úseky přibývá dráha o přibližně stejné hodnoty.']},
+e2:{co:'Každé měření je trochu nepřesné – nestiskneš stopky přesně, značka není přesně na místě, odečteš špatně. Proto rychlosti z měření vyjdou jen přibližně stejně. Když víme, že pohyb je rovnoměrný, můžeme předpovědět, kde těleso bude za chvíli – ale jen dokud se nic nezmění.',
+ proc:'Předpovídání je důvod, proč se fyzika vůbec dělá. A chyby měření tě nesmí zmást.',
+ slova:[['chyba měření','rozdíl mezi naměřenou a skutečnou hodnotou'],['průměrná rychlost','celková dráha děleno celkovým časem'],['předpověď','výpočet, kde těleso bude, za předpokladu, že se pohyb nezmění']],
+ krok:['Celková dráha: 278 cm, celkový čas: 27 s.','Průměrná rychlost: v = s / t = 278 / 27 ≈ 10,3 cm/s.','Za dalších 10 s ujede přibližně 10,3 · 10 ≈ 103 cm – pokud se nevybijí baterky.'],
+ past:'Předpověď neplatí, když se změní podmínky (zatáčka, baterie, kopec).',
+ zkus:['Kdy přestane platit předpověď rovnoměrného pohybu?','Když se změní podmínky a pohyb přestane být rovnoměrný – třeba se hračce vybijí baterky.']},
+m1:{co:'Vzorec s = v · t říká: dráha = rychlost krát čas. Když jedeš 50 km/h dvě hodiny, ujedeš 100 km. Z něj si umíš odvodit i rychlost (v = s / t) a čas (t = s / v) – stačí upravit rovnici, nemusíš si pamatovat trojúhelníčky.',
+ proc:'Tenhle jediný vzorec použiješ v každém příkladu na rovnoměrný pohyb.',
+ slova:[['s','dráha (m, km)'],['v','rychlost (m/s, km/h)'],['t','čas (s, h)'],['vyjádřit','upravit rovnici tak, aby hledaná veličina byla sama na jedné straně']],
+ krok:['s = v · t','Chci v: obě strany vydělím t → v = s / t.','Chci t: obě strany vydělím v → t = s / v.','Kontrola selským rozumem: velká vzdálenost za krátký čas = velká rychlost. Sedí.'],
+ past:'Vzorec s = v · t platí jen pro rovnoměrný pohyb.',
+ zkus:['Jak dlouho jdeš 6 km rychlostí 4 km/h?','t = s / v = 6 / 4 = 1,5 h, tedy hodinu a půl.']},
+m2:{co:'Než dosadíš do vzorce, musí jednotky sedět k sobě – nemůžeš násobit km/h sekundami. Nejčastější převody: cm/s na m/s (děl 100), km/h na m/s (děl 3,6), minuty na hodiny přesně zlomkem. Výsledek pak zaokrouhli rozumně – na tolik platných číslic, kolik mají zadané hodnoty.',
+ proc:'Většina chyb v příkladech nejsou špatné vzorce, ale špatné jednotky.',
+ slova:[['převod jednotek','přepočet na jednotky, které k sobě pasují'],['platné číslice','číslice, které nesou informaci (0,0280 má tři: 2, 8, 0)'],['standardní úprava','zápis → převody → vzorec → dosazení → výsledek → odpověď větou']],
+ krok:['Zápis: s = 14 km, t = 40 min.','Převod: 40 min = 40/60 h = 2/3 h (ne 0,7 h!).','Vzorec: v = s / t.','Dosazení: v = 14 : 2/3 = 21 km/h.','Odpověď: Musí jet aspoň 21 km/h.'],
+ past:'40 minut není 0,4 h ani 0,7 h – je to přesně 2/3 hodiny.',
+ zkus:['Kolik je 72 km/h v m/s?','72 : 3,6 = 20 m/s.']},
+x1:{co:'Graf dráhy ukazuje, kolik jsi urazil(a) v každém čase. U rovnoměrného pohybu je to rostoucí přímka – čím strmější, tím rychleji. Graf rychlosti je u rovnoměrného pohybu vodorovná čára, protože rychlost se nemění. Když stojíš, graf dráhy je vodorovný a rychlost nulová.',
+ proc:'Z grafu musíš umět vyčíst rychlost a naopak graf nakreslit ze zadání.',
+ slova:[['graf dráhy','na vodorovné ose čas, na svislé dráha'],['graf rychlosti','na vodorovné ose čas, na svislé rychlost'],['strmost','jak rychle čára stoupá – odpovídá rychlosti']],
+ krok:['Turista jde 3 h rychlostí 5 km/h: graf dráhy stoupá z 0 na 15 km.','Pak tábořiště: graf dráhy je vodorovný.','Graf rychlosti: 3 h vodorovně na 5 km/h, pak spadne na 0.'],
+ past:'Vodorovný graf dráhy neznamená „jede stejně“, ale „stojí“.',
+ zkus:['Jak vypadá graf rychlosti rovnoměrného pohybu?','Vodorovná přímka – rychlost se v čase nemění.']},
+x2:{co:'Dráha je, kolik jsi celkem nachodil(a) – ta nikdy neklesá. Poloha je, jak daleko jsi od startu – ta klesne, když se vracíš. Když se vracíš, má rychlost záporné znaménko: neznamená to „pomalu“, ale „opačným směrem“.',
+ proc:'Na rozdíl dráha × poloha se zkoušející ptají nejraději.',
+ slova:[['dráha','celková uražená vzdálenost, jen roste'],['poloha','vzdálenost od výchozího bodu, může klesat'],['záporná rychlost','pohyb opačným směrem'],['Δs','změna polohy: s₂ − s₁']],
+ krok:['Jdeš 1 h tam rychlostí 3 km/h: poloha 3 km, dráha 3 km.','Vracíš se 0,5 h rychlostí 6 km/h: poloha klesne na 0, dráha vzroste na 6 km.','Rychlost při návratu zapíšeš jako −6 km/h.'],
+ past:'Grafy dráhy a polohy jsou stejné jen tehdy, když se nikdy nevracíš.',
+ zkus:['Proč má rychlost někdy znaménko minus?','Protože se těleso pohybuje opačným směrem – vrací se k výchozímu bodu.']},
+x3:{co:'Dva lidé vyrazí proti sobě nebo za sebou. Kdy a kde se potkají? Nejjednodušší je nakreslit oba do jednoho grafu polohy – průsečík čar je místo a čas setkání. Výpočtem: když jdou proti sobě, přibližují se součtem rychlostí; když jeden dohání druhého, rozdílem rychlostí.',
+ proc:'Tohle je „boss“ kapitoly – v testu bývá aspoň jedna taková úloha.',
+ slova:[['rychlost přibližování','o kolik se za hodinu zmenší vzdálenost mezi nimi'],['proti sobě','v₁ + v₂'],['dohánění','v₁ − v₂ (rychlejší mínus pomalejší)'],['průsečík','bod, kde se čáry v grafu protnou = setkání']],
+ krok:['Vzdálenost 20 km, jdou proti sobě 4 km/h a 16 km/h.','Přibližují se 4 + 16 = 20 km/h.','Potkají se za t = 20 / 20 = 1 h.','Místo: první ujde 4 · 1 = 4 km od svého startu.'],
+ past:'Pozor, když jeden vyrazí později – za tu dobu už druhý něco ušel, to odečti od vzdálenosti.',
+ zkus:['Jak poznáš setkání v grafu polohy?','Je to průsečík obou čar – na vodorovné ose čteš čas, na svislé místo.']},
+x4:{co:'Z grafu rychlosti umíš zjistit dráhu: je to plocha pod čarou. U rovnoměrného pohybu je to obdélník – výška je rychlost, šířka čas, plocha v · t = dráha. Pohybová tabulka zase zapisuje polohu v různých časech; u rovnoměrného pohybu z ní dopočítáš chybějící hodnoty.',
+ proc:'Plocha pod grafem je trik, který se ti bude hodit i v dalších kapitolách fyziky.',
+ slova:[['plocha pod grafem rychlosti','uražená dráha'],['pohybová tabulka','tabulka času a polohy'],['počáteční poloha','kde těleso je v čase 0 – nemusí to být nula']],
+ krok:['0–2 h jede 2,5 km/h: obdélník 2,5 · 2 = 5 km.','2–4 h jede 5 km/h: 5 · 2 = 10 km.','4–5 h jede 10 km/h: 10 · 1 = 10 km.','Celkem: 5 + 10 + 10 = 25 km.'],
+ past:'Dva různé grafy polohy mohou mít stejný graf rychlosti – liší se jen tím, odkud těleso vyjelo.',
+ zkus:['Jak z grafu rychlosti zjistíš dráhu?','Spočítáš plochu pod čarou grafu – u rovnoměrného pohybu obdélník rychlost × čas.']}
+};
+
+/* Výklad „od nuly“ – Občanské právo */
+ZERO['czu-op']={
+_:{o:'Občanské právo upravuje běžný život mezi lidmi a firmami, kteří jsou si rovni: koupě, nájem, dědění, náhrada škody, smlouvy. Hlavní zákon je občanský zákoník (zákon č. 89/2012 Sb., zkráceně OZ). Nemusíš znát žádné právo předem – začneš tím, co to vůbec je a kdo v něm vystupuje.',
+ jak:['Jdi okruhy popořadě: obecná část (pojmy, osoby, jednání, čas) je základ pro majetek a smlouvy.','U každého okruhu nejdřív „Úplně od nuly“, pak výpisky, ABCD a nakonec napiš odpověď vlastními slovy.','Na ústní se nauč každý pojem vysvětlit jednou větou + příkladem ze života.']},
+e1:{co:'Právo se dělí na veřejné (stát rozhoduje „shora“ – pokuty, daně) a soukromé, kde jsou si lidé rovni a domlouvají se. Občanské právo je jádro soukromého práva. Najdeš ho hlavně v občanském zákoníku (to je „pramen“). Zákon má i základní myšlenky – zásady, např. smlouvy se mají dodržovat.',
+ proc:'Bez rozdílu soukromé × veřejné a dispozitivní × kogentní nepochopíš, proč se dá od zákona někdy odchýlit smlouvou a někdy ne.',
+ slova:[['soukromé právo','strany jsou si rovné, co není zakázáno, je dovoleno'],['pramen práva','kde pravidlo najdeš – hlavně zákon (OZ)'],['zásada','základní myšlenka, podle které se zákon vykládá'],['dispozitivní norma','dá se od ní smlouvou odchýlit (většina OZ)'],['kogentní norma','nedá se od ní odchýlit (např. ochrana spotřebitele)'],['domněnka × fikce','domněnka: předpokládá se, dokud se neprokáže opak; fikce: ví se, že to není pravda, ale hledí se na to, jako by bylo']],
+ past:'Když stát nakupuje papíry do kanceláře, je to soukromé právo – rozhoduje, jestli jsou strany rovné, ne jestli je jednou z nich stát.',
+ zkus:['Jaký je rozdíl mezi dispozitivní a kogentní normou?','Od dispozitivní se strany mohou dohodou odchýlit, od kogentní ne – k odchylce se nepřihlíží.']},
+e2:{co:'Právní vztah je vztah mezi lidmi, na který myslí právo – třeba mezi prodávajícím a kupujícím. Má subjekty (kdo), předmět (o co jde) a obsah (práva a povinnosti). Každý člověk má od narození právní osobnost (může mít práva), ale svéprávnost (sám jednat a zavazovat se) získá plně až v 18 letech.',
+ proc:'Rozdíl právní osobnost × svéprávnost je jedna z nejčastějších ústních otázek.',
+ slova:[['subjekt','kdo ve vztahu vystupuje – fyzická nebo právnická osoba'],['právní osobnost','způsobilost mít práva a povinnosti, od narození do smrti'],['svéprávnost','způsobilost vlastním jednáním nabývat práva a zavazovat se, plně od 18'],['fyzická osoba','člověk'],['právnická osoba','organizace s právní osobností – firma, spolek, nadace']],
+ past:'Dítě má právní osobnost (může něco vlastnit), ale není plně svéprávné – nemůže samo uzavřít smlouvu o velké půjčce.',
+ zkus:['Může 13leté dítě koupit nákup za 750 Kč? A půjčit si 750 000 Kč?','Nákup ano – je to běžná věc přiměřená věku. Půjčku ne – na to svéprávné není.']},
+e3:{co:'Právní vztahy samy nevznikají – musí se něco stát. Tomu říkáme právní skutečnost: buď na tom má podíl vůle člověka (jednání, třeba podpis smlouvy), nebo ne (událost, třeba narození, smrt, uplynutí času). Nejdůležitější je právní jednání – projev vůle, který má právní následky. Když má jednání vadu, může být zdánlivé (vůbec nevzniklo) nebo neplatné.',
+ proc:'Neplatnost a zdánlivost se v ABCD i na ústní objevují pořád.',
+ slova:[['právní skutečnost','co způsobí vznik, změnu nebo zánik vztahu'],['právní jednání','projev vůle s právními následky (smlouva, závěť)'],['konkludentní jednání','bez slov, ale jasně – zaplatíš u pokladny'],['zdánlivé jednání','jako by nebylo – chybí vůle nebo je úplně nesrozumitelné'],['absolutní neplatnost','soud přihlíží sám (rozpor se zákonem a dobrými mravy)'],['relativní neplatnost','musí ji namítnout ten, koho chrání']],
+ past:'Zdánlivé ≠ neplatné. Zdánlivé jednání vůbec nevzniklo, neplatné vzniklo, ale s vadou.',
+ zkus:['Je smrt člověka právní jednání?','Ne, je to právní událost – nezávisí na vůli člověka.']},
+e4:{co:'Právo nečeká věčně. Lhůta je čas, kdy musíš své právo uplatnit, jinak se promlčí nebo zanikne. Doba je čas, po kterém nastane následek sám (výpovědní doba). Promlčení právo jen oslabí – dlužník nemusí platit, pokud se promlčení dovolá. Prekluze právo úplně zničí a soud k ní přihlédne sám.',
+ proc:'Promlčení × prekluze je klasický chyták u zkoušky.',
+ slova:[['lhůta','čas na uplatnění práva'],['doba','čas, po kterém něco nastane samo'],['promlčení','právo trvá, ale nelze ho vymoci, když dlužník namítne promlčení'],['prekluze','právo zanikne úplně'],['obecná promlčecí lhůta','3 roky subjektivní, 10 let objektivní']],
+ past:'Když dlužník zaplatí promlčený dluh, peníze zpět nedostane – dluh pořád existoval. U prekluze by to bylo bezdůvodné obohacení.',
+ zkus:['Čím se liší promlčení od prekluze?','Promlčení právo oslabí (dlužník musí namítnout), prekluze ho zničí (soud přihlíží sám).']},
+e5:{co:'Ochrana osobnosti chrání člověka jako takového – jeho život, zdraví, čest, soukromí, podobu a hlas. Bez svolení tě nikdo nesmí fotit a fotky šířit, kromě výjimek daných zákonem (zákonné licence – např. zpravodajství). Když ti někdo do těchto práv zasáhne, můžeš žalovat.',
+ proc:'Je to praktické téma – příklady s Instagramem a fotkami jsou v testu oblíbené.',
+ slova:[['osobnostní práva','život, zdraví, čest, soukromí, podoba – nepřevoditelná a nepromlčitelná'],['svolení','souhlas s pořízením a šířením podoby'],['zákonná licence','výjimka, kdy se svolení nevyžaduje (úřední, zpravodajská, vědecká, umělecká)'],['zdržovací žaloba','aby zásah přestal'],['satisfakční žaloba','omluva nebo peníze jako zadostiučinění']],
+ past:'„Je to veřejné místo“ samo nestačí – i tam musíš mít pro zveřejnění podoby svolení nebo zákonnou licenci.',
+ zkus:['Kamarádka dá bez ptaní tvoji fotku z večírku na Instagram se zesměšňujícím popiskem. Co můžeš?','Zásah do podoby a cti bez svolení – můžeš chtít odstranění, zdržení a přiměřené zadostiučinění (omluvu, případně peníze).']},
+m1:{co:'Věc je všechno, co je odlišné od člověka a slouží lidem – auto, pozemek, pes (zvíře má zvláštní ochranu). Vlastník může věc držet, užívat, brát z ní užitky a nakládat s ní. Vlastnictví získáš buď od někoho (koupí – odvozeně), nebo nově (vyrobíš, vydržíš – původně). Držba je, když věc fakticky ovládáš jako svou.',
+ proc:'Na tom stojí celý majetkový svět – spoluvlastnictví, dědění i smlouvy.',
+ slova:[['věc','vše odlišné od osoby, co slouží potřebě lidí'],['movitá × nemovitá','nemovité jsou hlavně pozemky a podzemní stavby se samostatným účelem'],['vlastnické právo','právo věc mít, užívat a nakládat s ní'],['originární × derivativní nabytí','nově vzniklé × převedené od předchozího vlastníka'],['držba','faktické ovládání věci jako své'],['vydržení','získání vlastnictví dlouhou poctivou držbou (movité 3 roky, nemovité 10 let)']],
+ past:'Držitel ≠ vlastník. Vlastník má právo, držitel věc fakticky ovládá.',
+ zkus:['Co je vydržení?','Nabytí vlastnictví tím, že věc dostatečně dlouho poctivě držíš – movitou 3 roky, nemovitou 10 let.']},
+m2:{co:'Když jedna věc patří víc lidem, mluvíme o spoluvlastnictví. Každý má ideální podíl – ne konkrétní kus věci, ale „kolik z celku“ (třeba polovinu domu, ne levou půlku). Manželé mají zvláštní režim: společné jmění manželů (SJM) bez podílů – patří jim to oběma společně.',
+ proc:'Rozdíl podílové spoluvlastnictví × SJM a co do SJM patří jsou častá témata.',
+ slova:[['podílové spoluvlastnictví','více vlastníků, každý má ideální podíl'],['ideální podíl','míra účasti na právech a povinnostech, ne konkrétní část věci'],['SJM','společné jmění manželů, bez podílů'],['výhradní majetek','co do SJM nepatří (dědictví, dar jen jednomu, osobní věci)'],['vypořádání','rozdělení společné věci nebo majetku po skončení']],
+ past:'Ideální podíl neznamená, že ti patří jedna místnost – patří ti „polovina všeho“.',
+ zkus:['Patří do SJM dědictví, které získal jen jeden z manželů?','Ne, to je jeho výhradní majetek.']},
+m3:{co:'Kdo způsobí jinému újmu, musí ji nahradit – ale jen když jsou splněny předpoklady: porušení povinnosti, vznik újmy, příčinná souvislost (újma vznikla právě kvůli porušení) a u některých případů i zavinění. Škoda je majetková (rozbité auto, ušlý zisk), nemajetková újma se týká zdraví a cti.',
+ proc:'Čtyři předpoklady odpovědnosti jsou „zlatá otázka“ – nauč se je zpaměti.',
+ slova:[['škoda','majetková újma: skutečná škoda + ušlý zisk'],['nemajetková újma','bolest, zásah do cti – odčiní se zadostiučiněním'],['příčinná souvislost','újma vznikla právě kvůli porušení'],['zavinění','úmysl nebo nedbalost'],['objektivní odpovědnost','bez ohledu na zavinění'],['nutná obrana','odvrácení útoku – nesmí být zjevně nepřiměřená']],
+ past:'Ne vždy je potřeba zavinění – u objektivní odpovědnosti (např. provoz vozidla) odpovídáš i bez něj.',
+ zkus:['Jaké jsou předpoklady odpovědnosti za újmu?','Porušení povinnosti, vznik újmy, příčinná souvislost a u subjektivní odpovědnosti zavinění.']},
+m4:{co:'Závazek je vztah, kde jeden (věřitel) má právo něco dostat a druhý (dlužník) má povinnost to splnit – zaplatit, dodat, udělat. Vzniká hlavně ze smlouvy, ale i ze způsobené škody. Věřitel se může pojistit, že dostane zaplaceno – třeba ručením, zástavou nebo smluvní pokutou.',
+ proc:'Závazky jsou motor celého obchodu – a zajištění vs. utvrzení se na zkoušce plete.',
+ slova:[['věřitel','má právo na plnění (pohledávku)'],['dlužník','má povinnost plnit (dluh)'],['postoupení pohledávky','změna věřitele, dlužník souhlasit nemusí'],['převzetí dluhu','změna dlužníka, věřitel musí souhlasit'],['zajištění','třetí osoba nebo věc „ručí“ – ručení, zástava'],['utvrzení','posílí dluh, ale nepřidá nový zdroj – smluvní pokuta, uznání dluhu']],
+ past:'Smluvní pokuta je utvrzení, ne zajištění – nikdo další ani nic dalšího za dluh neručí.',
+ zkus:['Potřebuje dlužník souhlasit s postoupením pohledávky?','Ne. Souhlas je potřeba jen u převzetí dluhu – a to od věřitele.']},
+m5:{co:'Smlouva vzniká tak, že jeden něco navrhne (nabídka) a druhý to přijme (přijetí). Strany si můžou dohodnout skoro cokoli – to je smluvní svoboda. Zákon zná pojmenované typy smluv (kupní, darovací, o dílo) a chrání slabší stranu, hlavně spotřebitele.',
+ proc:'Smlouvy jsou v praxi všude – a typy smluv, které se pletou, jsou časté v ABCD.',
+ slova:[['oferta','nabídka s podstatnými náležitostmi a vůlí být vázán'],['akceptace','přijetí nabídky; s dodatky je to nová nabídka'],['kupní smlouva','věc za peníze'],['darovací smlouva','bezplatný převod'],['smlouva o dílo','zhotovení něčeho za cenu'],['výprosa × výpůjčka × zápůjčka','výprosa – bezplatně, kdykoli zpět; výpůjčka – bezplatně, vrátíš tutéž věc; zápůjčka – vrátíš věc stejného druhu (peníze)']],
+ past:'Když na nabídku odpovíš „ano, ale…“, smlouva nevznikla – je to nová nabídka.',
+ zkus:['Půjčíš kamarádovi 500 Kč. Jaká je to smlouva?','Zápůjčka – vrátí ti peníze stejného druhu, ne tutéž bankovku.']},
+m6:{co:'Nájem znamená, že užíváš cizí věc a platíš za to nájemné. U bytu zákon chrání nájemce jako slabší stranu – pronajímatel nemůže dát výpověď jen tak. Pacht je nájem, ze kterého máš i výnosy (pole, sad).',
+ proc:'Okruh je ve zkoušce vynechaný, ale v praxi ho budeš potřebovat.',
+ slova:[['nájem','dočasné užívání věci za nájemné'],['pacht','užívání i brání výnosů za pachtovné'],['jistota (kauce)','u bytu nejvýš trojnásobek měsíčního nájemného']],
+ past:'Pacht není „nájem pole“ – rozhoduje, jestli z věci bereš výnosy.',
+ zkus:['Čím se liší pacht od nájmu?','U pachtu věc nejen užíváš, ale bereš z ní i výnosy (požíváš).']},
+x1:{co:'Rodinné právo upravuje manželství, rozvod a vztah rodičů a dětí. Rodiče mají vůči dítěti rodičovskou odpovědnost – péči, výchovu, zastupování – a vyživovací povinnost.',
+ proc:'Okruh je ve zkoušce vynechaný – stačí základní orientace.',
+ slova:[['rodičovská odpovědnost','práva a povinnosti rodičů vůči dítěti do zletilosti'],['vyživovací povinnost','povinnost přispívat na výživu (rodiče a děti navzájem)'],['nesporný rozvod','dohodou, manželství trvalo aspoň rok a půl roku spolu nežijí']],
+ past:'Vyživovací povinnost nekončí 18. narozeninami – trvá, dokud se dítě neuživí samo.',
+ zkus:['Kdy končí vyživovací povinnost rodičů k dítěti?','Až když se dítě dokáže samo živit, ne automaticky v 18.']},
+x2:{co:'Když člověk zemře, jeho majetek (pozůstalost) přechází na dědice. Dědit se dá podle dědické smlouvy, závěti, nebo zákona – když nic nenapsal. Zákon dělí příbuzné do dědických tříd: v první jsou děti a manžel. Některé děti nejde vydědit jen tak – jsou nepominutelní dědici.',
+ proc:'Dědické tituly a dědic × odkazovník jsou časté otázky i kazusy.',
+ slova:[['dědické tituly','dědická smlouva, závěť, zákon'],['závěť','jednostranný projev, komu majetek připadne'],['dědická třída','skupina příbuzných; bližší třída vylučuje vzdálenější'],['nepominutelný dědic','potomek – nezletilý min. 3/4, zletilý min. 1/4 zákonného podílu'],['odkazovník','dostane jen konkrétní věc, za dluhy neodpovídá'],['odúmrť','dědictví připadne státu, když nedědí nikdo']],
+ past:'Odkazovník není dědic – nedostává podíl z celku a neručí za dluhy.',
+ zkus:['Otec odkáže celý byt kamarádovi a má zletilého syna. Dostane syn něco?','Ano – je nepominutelný dědic a má nárok aspoň na 1/4 svého zákonného podílu.']},
+x3:{co:'Když se strany nedohodnou, rozhodne soud. Občanské soudní řízení (OSŘ) popisuje, jak napsat žalobu, jak soud rozhoduje a jak se proti rozhodnutí bránit (odvolání).',
+ proc:'Okruh je ve zkoušce vynechaný – stačí vědět, co je žaloba, rozsudek a odvolání.',
+ slova:[['žaloba','návrh soudu, aby rozhodl'],['petit','přesně co má soud rozhodnout'],['rozsudek × usnesení','rozsudek ve věci samé, usnesení hlavně procesní'],['odvolání','řádný opravný prostředek do 15 dnů']],
+ past:'Dovolání není odvolání – je mimořádné a jde k Nejvyššímu soudu.',
+ zkus:['Do kdy se dá podat odvolání?','Do 15 dnů od doručení rozhodnutí.']}
+};
+
+/* Výklad „od nuly“ – Systém a správa daní (teorie i příklady) */
+ZERO['czu-sasd-t']={
+_:{o:'Daně jsou peníze, které musíme odvádět státu a obcím, aby mohly platit školy, nemocnice nebo silnice. Předmět ti vysvětlí, proč daně existují, jak je každá „poskládaná“ a jak fungují ty hlavní: z příjmů, DPH, z nemovitostí a další. Nemusíš o daních nic vědět – začneš teorií a mapou daní.',
+ jak:['Nejdřív okruhy 1–3: teorie, prvky daně a kam peníze tečou. Bez nich se v dalších ztratíš.','U každé daně si odpověz na stejné otázky: kdo platí, z čeho, kolik, kdy.','Čísla pro rok 2026 se uč z kartiček – na zkoušce se na ně ptají.']},
+e1:{co:'Daň je povinná platba státu, kterou ti nikdo nevrátí a nedostaneš za ni nic konkrétního zpět – na rozdíl od nákupu v obchodě. Stát ji vybírá hlavně proto, aby měl peníze (fiskální funkce), ale daněmi i řídí chování lidí – třeba vyšší daní z cigaret. Adam Smith popsal, jaká má být dobrá daň: spravedlivá, jasná, pohodlná a levná na výběr.',
+ proc:'Tohle je slovník celého předmětu – vlastnosti, funkce a dělení daní se objeví v každé zkoušce.',
+ slova:[['nedobrovolnost','daň musíš zaplatit, je daná zákonem'],['nenávratnost','zaplacenou daň nelze chtít zpět'],['neekvivalentnost','za daň nedostaneš konkrétní protiplnění'],['přímá daň','víme, kdo ji platí – daň z příjmů'],['nepřímá daň','skrytá v ceně, poplatník neznámý – DPH'],['Smithovy kánony','úměrnost možnostem, určitost, pohodlí placení, efektivnost výběru']],
+ past:'Funkce daní (k čemu slouží) ≠ vlastnosti daní (jaká je). Funkce: fiskální, alokační, redistribuční, stimulační, stabilizační.',
+ zkus:['Proč je DPH nepřímá daň?','Je součástí ceny zboží – platí ji spotřebitel, ale státu ji odvádí obchodník, takže konkrétního poplatníka stát nezná.']},
+e2:{co:'V Česku máme přímé daně (z příjmů, z nemovitých věcí, silniční…) a nepřímé (DPH, spotřební, energetické). Každou daň popíšeš stejnými „dílky“: kdo ji platí (subjekt), z čeho (předmět a základ), kolik (sazba), co je osvobozené a kdy se platí. Pozor na rozdíl poplatník (daň nese) × plátce (daň vybere a odvede).',
+ proc:'Prvky daně jsou šablona, podle které popíšeš jakoukoli daň na zkoušce.',
+ slova:[['poplatník','ten, kdo daň nese ze svého'],['plátce','ten, kdo daň vypočte, srazí a odvede (zaměstnavatel u mzdy)'],['předmět daně','co se daní (příjem, nemovitost)'],['základ daně','částka nebo množství, ze kterého se počítá'],['sazba','procento nebo částka na jednotku'],['penále × pokuta','penále za nesplněnou peněžitou povinnost, pokuta za nepeněžitou']],
+ past:'U mzdy je zaměstnanec poplatník a zaměstnavatel plátce – ne naopak.',
+ zkus:['Jaké jsou prvky daně?','Subjekt, předmět, základ, sazba, osvobození, splatnost a sankce.']},
+e3:{co:'Vybrané daně se rozdělí mezi stát, kraje a obce – tomu se říká rozpočtové určení daní (RUD). Některé daně jdou celé jen jednomu (svěřené – daň z nemovitých věcí obci), jiné se dělí (sdílené – DPH, daně z příjmů). Daňové zákony navíc používají pojmy z občanského zákoníku, které se pletou: zápůjčka, výpůjčka, nájem, pacht, svěřenský fond.',
+ proc:'Svěřené × sdílené daně a pojmy z OZ jsou oblíbené krátké otázky.',
+ slova:[['státní rozpočet','plán příjmů a výdajů státu na rok'],['RUD','pravidla, kdo dostane jakou část daní'],['svěřená daň','celá jednomu rozpočtu (DNV obci)'],['sdílená daň','dělí se mezi stát, kraje a obce'],['svěřenský fond','vyčleněný majetek – zakladatel, správce, obmyšlený']],
+ past:'Daň z nemovitých věcí jde celá obci – proto ji obec může ovlivnit koeficientem.',
+ zkus:['Je DPH svěřená, nebo sdílená daň?','Sdílená – dělí se mezi stát, kraje a obce.']},
+m1:{co:'Daň z příjmů fyzických osob (DPFO) platí lidé ze svých příjmů. Příjmy se dělí do pěti „škatulek“ (§ 6–10): zaměstnání, podnikání, kapitál, nájem a ostatní. Z každé spočítáš dílčí základ, sečteš je a z celku spočítáš daň 15 %, u vysokých příjmů 23 %. Kdo je rezident, daní příjmy z celého světa.',
+ proc:'Je to nejdůležitější daň předmětu – navazují na ni dva další okruhy.',
+ slova:[['rezident','bydliště v ČR nebo pobyt aspoň 183 dní; daní celosvětové příjmy'],['nerezident','daní jen příjmy z ČR'],['dílčí základ daně','základ z jedné škatulky příjmů (§ 6–10)'],['sazba','15 %; 23 % nad 36násobek průměrné mzdy']],
+ past:'Nejdřív se sečtou dílčí základy, teprve pak se počítá daň – ne daň z každé škatulky zvlášť.',
+ zkus:['Jaké jsou dílčí základy DPFO?','§ 6 zaměstnání, § 7 podnikání, § 8 kapitál, § 9 nájem, § 10 ostatní příjmy.']},
+m2:{co:'Zaměstnanci daň neřeší sami – zaměstnavatel jim každý měsíc strhne zálohu na daň a pojistné. Když zaměstnanec podepíše prohlášení k dani, uplatní se slevy (hlavně na poplatníka) a zvýhodnění na děti, které daň snižují, případně vznikne bonus. Dohody (DPP, DPČ) mají vlastní limity.',
+ proc:'Výpočet mzdy a slevy 2026 jsou jádro písemky i zápočtu.',
+ slova:[['záloha na daň','měsíční platba daně z mzdy'],['prohlášení k dani','podpis, se kterým zaměstnanec uplatní slevy (jen u jednoho zaměstnavatele)'],['sleva na dani','snižuje vypočtenou daň'],['zvýhodnění na dítě','snižuje daň; když daň nestačí, vznikne daňový bonus'],['DPP','dohoda o provedení práce – max. 300 hodin ročně']],
+ past:'Sleva snižuje daň, ne základ. Nezdanitelná část (např. úroky z hypotéky) snižuje základ.',
+ zkus:['Co je daňový bonus?','Když zvýhodnění na děti převýší daň, rozdíl stát zaměstnanci doplatí – to je bonus.']},
+m3:{co:'Podnikatel (OSVČ) si daň počítá sám: příjmy minus výdaje. Výdaje může dokládat skutečné, nebo uplatnit paušál – procento z příjmů podle druhu podnikání. Existuje i paušální režim: platíš jednu měsíční částku a nic dalšího neřešíš. Do přiznání se pak odečítají nezdanitelné části a uplatní slevy.',
+ proc:'Paušály a paušální režim se často pletou – a na zkoušce se na ně ptají.',
+ slova:[['OSVČ','osoba samostatně výdělečně činná – podnikatel'],['výdajový paušál','výdaje procentem z příjmů (80/60/40/30 %)'],['paušální režim','jedna měsíční platba za daň a pojistné, bez slev'],['nezdanitelná část','snižuje základ daně (dary, úroky, penzijní spoření)'],['DAP','daňové přiznání – do 1. 4., elektronicky do 1. 5.']],
+ past:'Výdajový paušál ≠ paušální režim. Paušál je způsob počítání výdajů, paušální režim je náhrada celé daně jednou částkou.',
+ zkus:['Jaký výdajový paušál má řemeslná živnost?','80 % z příjmů.']},
+m4:{co:'Firmy (právnické osoby) platí daň z příjmů PO, obvykle 21 %. Vychází se z účetního zisku (výsledku hospodaření), který se upraví: přičtou se náklady, které daňový zákon neuznává, a odečtou se položky jako ztráta z minulých let nebo dary. Z výsledku se spočítá daň a odečtou slevy.',
+ proc:'Postup „od účetního zisku k dani“ je typická otázka i příklad.',
+ slova:[['výsledek hospodaření','účetní zisk: výnosy − náklady'],['daňově uznatelný náklad','náklad, který snižuje základ daně'],['neuznatelný náklad','musí se k zisku přičíst zpět (např. reprezentace)'],['odčitatelná položka','snižuje základ (ztráta, výzkum)'],['sazba DPPO','21 %']],
+ past:'Účetní zisk není základ daně – musí se nejdřív upravit.',
+ zkus:['Jak se dostaneš od účetního zisku k základu daně?','Přičteš neuznatelné náklady, odečteš ztrátu a další odčitatelné položky a dary, zaokrouhlíš.']},
+m5:{co:'DPH platí nakonec spotřebitel v ceně zboží, ale vybírají ji firmy na každém stupni – vždy jen z hodnoty, kterou samy přidaly. Firma odvede daň z prodeje a odečte daň, kterou zaplatila při nákupu (odpočet). Plátcem DPH se firma musí stát, když překročí obrat stanovený zákonem.',
+ proc:'DPH je největší příjem státu a otázky na registraci, odpočet a sazby jsou jisté.',
+ slova:[['přidaná hodnota','o kolik firma zvýší hodnotu toho, co nakoupila'],['plátce DPH','registrovaná firma, která daň vybírá a odvádí'],['odpočet','firma si odečte DPH zaplacenou při nákupu'],['obrat','součet příjmů za plnění – rozhoduje o registraci'],['sazby','21 % základní, 12 % snížená']],
+ past:'Osvobozené plnění „s odpočtem“ a „bez odpočtu“ jsou dvě různé věci – liší se, jestli si firma smí odečíst DPH z nákupů.',
+ zkus:['Proč se DPH jmenuje „z přidané hodnoty“?','Každá firma v řetězci odvede daň jen z toho, o kolik zvýšila hodnotu – daň z prodeje mínus daň z nákupu.']},
+x1:{co:'Daň z nemovitých věcí jsou vlastně dvě daně: z pozemků a ze staveb a jednotek (byty). Platí ji hlavně vlastník a celý výnos jde obci. Počítá se z výměry nebo ceny, sazby a koeficientů – a obec si může daň zvýšit místním koeficientem.',
+ proc:'Je to typická „obecní“ daň – otázky na poplatníka, základ a pravomoc obce.',
+ slova:[['poplatník','hlavně vlastník nemovitosti'],['stav k 1. 1.','daň se platí podle stavu k 1. lednu'],['koeficient','násobek, který daň zvyšuje (podle velikosti obce, místní)'],['DAP','do 31. 1.; platí se do 31. 5. (u vyšší daně i 30. 11.)']],
+ past:'Když nemovitost koupíš v únoru, daň za tento rok platí ještě původní vlastník – rozhoduje 1. leden.',
+ zkus:['Komu jde výnos daně z nemovitých věcí?','Celý obci, kde nemovitost leží.']},
+x2:{co:'Daň silniční se dnes platí už jen za těžká nákladní auta (kategorie N2, N3) a jejich přívěsy (O3, O4). Osobní auta podnikatelů už ne. Platí ji provozovatel zapsaný v registru vozidel.',
+ proc:'Krátký okruh, ale chytá na změnu – osobní auta už nepodléhají.',
+ slova:[['N2, N3','nákladní vozidla nad 3,5 t'],['O3, O4','těžké přívěsy'],['provozovatel','kdo je zapsán v registru jako provozovatel'],['termín','přiznání i platba do 31. 1.']],
+ past:'Osobní auto firmy už daň silniční neplatí.',
+ zkus:['Kdo platí daň silniční?','Provozovatel těžkého nákladního vozidla (N2, N3) nebo přívěsu (O3, O4) registrovaného v ČR.']},
+x3:{co:'Daň z hazardních her platí provozovatel – kasino, sázková kancelář. Neplatí se z celé sázky, ale z rozdílu: kolik lidé vsadili mínus kolik vyhráli. Sazba je 30 nebo 35 % a počítá se za čtvrtletí.',
+ proc:'Krátký okruh – stačí znát poplatníka, základ a sazby.',
+ slova:[['provozovatel','firma, která hru provozuje – je poplatník'],['základ','vklady − výhry'],['sazby','30 % a 35 %'],['období','čtvrtletí']],
+ past:'Daň neplatí hráč z výhry, ale provozovatel z rozdílu vkladů a výher.',
+ zkus:['Z čeho se počítá daň z hazardních her?','Z rozdílu přijatých vkladů a vyplacených výher.']},
+x4:{co:'Spotřební daně zdražují vybrané výrobky – paliva, alkohol, pivo, víno, tabák. Platí se pevnou částkou za množství (za litr, za kus), ne procentem. Energetické daně zatěžují plyn, uhlí a elektřinu. Vybírají se, když výrobek opustí daňový sklad a jde do prodeje.',
+ proc:'Je dobré vědět, které výrobky podléhají a proč jsou daně jednotkové.',
+ slova:[['vybrané výrobky','minerální oleje, líh, pivo, víno, tabák'],['jednotková sazba','částka za množství, ne procento z ceny'],['daňový sklad','místo, kde se výrobek vyrábí nebo skladuje bez daně'],['uvedení do volného oběhu','okamžik, kdy daň vznikne']],
+ past:'Spotřební daň je jednotková, DPH je procentní – na benzínu platíš obě.',
+ zkus:['Proč se u spotřebních daní mluví o daňovém skladu?','Dokud je výrobek ve skladu, daň se neplatí; vzniká až uvedením do volného oběhu.']},
+x5:{co:'Správa daní je „jak to celé běží“: kdo daně vybírá (finanční úřad – správce daně), kdo je platí (daňový subjekt), jaké jsou lhůty, přiznání, placení, kontroly a sankce. Upravuje to daňový řád. Za pozdní přiznání nebo platbu jsou pokuty, penále a úroky.',
+ proc:'Sankce a lhůty jsou časté otázky – a hodí se i v životě.',
+ slova:[['správce daně','úřad, který daně vybírá (finanční úřad)'],['daňový subjekt','kdo má daňovou povinnost'],['řádné × dodatečné přiznání','první × opravné po lhůtě'],['úrok z prodlení','za pozdní zaplacení'],['penále','za doměřenou daň'],['pokuta za opožděné tvrzení','za pozdní podání přiznání']],
+ past:'Penále ≠ úrok z prodlení. Penále je za doměřenou daň, úrok za pozdní platbu.',
+ zkus:['Jak dlouho může správce daně daň stanovit?','Obvykle 3 roky, lhůta se může prodlužovat až na 10 let.']}
+};
+ZERO['czu-sasd-p']={
+_:{o:'Zápočet jsou příklady: spočítat mzdu, daň za rok, daň podnikatele, firmy, DPH a daň z nemovitostí. Nemusíš nic umět předem – každý typ příkladu má vzor vyřešený krok za krokem a v Dílně si spočítáš neomezeně dalších.',
+ jak:['U každého typu si nejdřív přečti „Úplně od nuly“ a vzorový příklad.','Pak počítej v Dílně – appka tě vede krok za krokem a hlídá zaokrouhlování.','Nakonec si dej zápočet nanečisto.']},
+e1:{co:'Z hrubé mzdy se strhne pojistné (sociální a zdravotní) a záloha na daň; zbytek je čistá mzda. Záloha se počítá z hrubé mzdy zaokrouhlené na stovky nahoru krát 15 %. Pak se odečte sleva na poplatníka a zvýhodnění na děti.',
+ proc:'Je to první a nejčastější příklad zápočtu – a základ pro roční zúčtování.',
+ slova:[['hrubá mzda','mzda před odvody'],['sociální pojištění','7,1 % z hrubé mzdy'],['zdravotní pojištění','4,5 % z hrubé mzdy'],['záloha na daň','15 % ze základu'],['čistá mzda','hrubá − pojistné − záloha (+ bonus)']],
+ krok:['Pojistné: SP = hrubá · 7,1 %, ZP = hrubá · 4,5 % (na Kč nahoru).','Základ zálohy: hrubá zaokrouhlená na stovky nahoru.','Záloha: základ · 15 %.','Odečti slevu na poplatníka, pak zvýhodnění na děti.','Čistá = hrubá − SP − ZP − záloha.'],
+ past:'Pořadí: nejdřív sleva na poplatníka (jen do výše zálohy), až potom zvýhodnění na děti.',
+ zkus:['Z čeho se počítá záloha na daň?','Z hrubé mzdy zaokrouhlené na celé stokoruny nahoru, sazbou 15 %.']},
+e2:{co:'Dohoda o provedení práce (DPP) je přivýdělek, typicky pro studenty. Do určité měsíční částky se z ní neplatí pojistné. Když student podepíše prohlášení, platí zálohovou daň a může uplatnit slevu; když ne, platí srážkovou daň 15 % a je hotovo.',
+ proc:'Typický příklad: spočítej čistou odměnu s prohlášením a bez něj.',
+ slova:[['DPP','dohoda o provedení práce'],['limit pojistného','do 11 999 Kč měsíčně se pojistné neplatí'],['zálohová daň','s prohlášením, slevy se uplatní'],['srážková daň','bez prohlášení, 15 %, konečná']],
+ krok:['Je odměna pod limitem? → bez pojistného.','Podepsal prohlášení? Ano → záloha 15 % mínus sleva. Ne → srážková daň 15 %.','Čistá = odměna − daň.'],
+ past:'Srážková daň je konečná – v přiznání se už neřeší.',
+ zkus:['Student nepodepsal prohlášení a má DPP pod limitem. Jakou daň platí?','Srážkovou daň 15 %, bez pojistného.']},
+e3:{co:'Na konci roku se daň spočítá znovu z celého ročního příjmu. Od základu se odečtou nezdanitelné části (úroky z hypotéky, penzijní spoření, dar krve), spočítá se daň, odečtou roční slevy a zvýhodnění a porovná se to se zálohami, které už byly zaplacené. Vyjde přeplatek, nebo doplatek.',
+ proc:'Typický příklad zápočtu – a v praxi ho dělá každý zaměstnanec.',
+ slova:[['roční zúčtování','přepočet daně za celý rok'],['nezdanitelná část','snižuje základ daně'],['základ na stovky dolů','roční základ se zaokrouhluje dolů'],['přeplatek','zálohy byly vyšší než daň – vrátí se']],
+ krok:['Roční hrubá mzda = základ.','Odečti nezdanitelné části, zaokrouhli na stovky dolů.','Daň 15 %.','Odečti roční slevy a zvýhodnění.','Porovnej se zaplacenými zálohami.'],
+ past:'Roční základ se zaokrouhluje dolů, měsíční záloha nahoru.',
+ zkus:['Snižuje dar krve základ, nebo daň?','Základ – je to nezdanitelná část.']},
+m1:{co:'Podnikatel si spočítá dílčí základ daně: příjmy minus výdaje. Výdaje může doložit skutečné, nebo použít paušál – procento z příjmů (řemesla 80 %, živnosti 60 %…). Pojistné OSVČ se do výdajů nedává.',
+ proc:'Příklad často chce spočítat obě varianty a porovnat, která je výhodnější.',
+ slova:[['příjmy','co podnikatel za rok utržil'],['skutečné výdaje','doložené náklady'],['výdajový paušál','výdaje procentem z příjmů'],['§ 35ca','s vysokým paušálem nelze slevu na manželku ani zvýhodnění na děti']],
+ krok:['Varianta A: příjmy − skutečné výdaje.','Varianta B: příjmy − příjmy · paušál.','Porovnej, kde vyjde nižší základ.','Pozor na § 35ca u paušálu.'],
+ past:'Pojistné, které OSVČ platí za sebe, není daňový výdaj.',
+ zkus:['Jaký paušál má řemeslná živnost?','80 % z příjmů.']},
+m2:{co:'Když má člověk víc druhů příjmů – třeba mzdu i podnikání – sečte jejich dílčí základy a teprve od celku odečte nezdanitelné části a slevy. Zálohy sražené ze mzdy se nakonec odečtou od výsledné daně.',
+ proc:'Kombinace příjmů je typický „velký“ příklad zápočtu.',
+ slova:[['dílčí základ','základ z jednoho druhu příjmů'],['celkový základ','součet dílčích základů'],['zálohy ze mzdy','už zaplacená daň, odečte se na konci']],
+ krok:['Spočítej každý dílčí základ zvlášť.','Sečti je.','Odečti nezdanitelné části, zaokrouhli na stovky dolů.','Daň, slevy, zvýhodnění.','Odečti zálohy ze mzdy → doplatek nebo přeplatek.'],
+ past:'Nezdanitelné části se odečítají od celkového základu, ne od jednoho dílčího.',
+ zkus:['Kdy se odečítají zálohy sražené ze mzdy?','Až na úplném konci – od výsledné daně po slevách.']},
+m3:{co:'Firma začne účetním výsledkem hospodaření (výnosy − náklady). Přičte náklady, které zákon neuznává (třeba drahé dárky – reprezentace), odečte ztrátu z minulých let a dary, zaokrouhlí na tisíce dolů, spočítá 21 % a odečte slevy (např. za zaměstnance se zdravotním postižením).',
+ proc:'Typický zápočtový příklad s „chytáky“ v nákladech.',
+ slova:[['výsledek hospodaření','účetní zisk'],['neuznatelný náklad','přičítá se zpět'],['reklamní předmět','s logem do 500 Kč bez DPH je uznatelný'],['zaokrouhlení','základ na tisíce dolů'],['sazba','21 %']],
+ krok:['VH = výnosy − náklady.','+ neuznatelné náklady.','− ztráta z minulých let, − dary.','Zaokrouhli na tisíce dolů.','Daň 21 %, odečti slevy.'],
+ past:'Dražší dárek s logem (nad 500 Kč) je reprezentace – musíš ho přičíst.',
+ zkus:['Na kolik se zaokrouhluje základ DPPO?','Na celé tisíce dolů.']},
+m4:{co:'U DPH řešíš dvě věci. Registrace: když obrat firmy překročí 2 000 000 Kč za rok, stane se plátcem od dalšího roku; při 2 536 500 Kč hned. Výpočet: když znáš cenu bez daně, daň = cena · sazba (zdola). Když znáš cenu s daní, základ = cena / 1,21 a daň je rozdíl (shora).',
+ proc:'Registrace a výpočet zdola/shora jsou jisté body v zápočtu.',
+ slova:[['obrat','součet příjmů za plnění'],['zdola','ze ceny bez daně'],['shora','ze ceny s daní'],['sazby','21 % a 12 %'],['zjednodušený doklad','jen do 10 000 Kč včetně DPH']],
+ krok:['Zdola: daň = 327 450 · 0,21.','Shora: základ = cena / 1,21, daň = cena − základ.','Zaokrouhli daň na haléře.'],
+ past:'Shora nedělíš 0,21! Dělíš 1,21 a daň je rozdíl.',
+ zkus:['Věc stojí 121 Kč s DPH 21 %. Kolik je daň?','Základ 121 / 1,21 = 100 Kč, daň 21 Kč.']},
+x1:{co:'Daň z pozemků se počítá buď z ceny (zemědělská půda: výměra · cena za m²), nebo z výměry v m² u ostatních pozemků. Výsledek se násobí sazbou a koeficienty – koeficient obce (podle počtu obyvatel, jen u stavebních pozemků), inflační a místní.',
+ proc:'Příklad na daň z pozemků je skoro v každém zápočtu.',
+ slova:[['ad valorem','z ceny (zemědělská půda, les)'],['pevná sazba','částka za m² (ostatní pozemky)'],['koeficient obce','podle počtu obyvatel – jen stavební pozemky'],['zaokrouhlení','nahoru na celé Kč']],
+ krok:['Urči druh pozemku.','Základ: výměra (nebo výměra · cena).','· sazba.','· koeficienty, které na daný pozemek platí.','Zaokrouhli nahoru.'],
+ past:'Koeficient obce se nepoužije u zahrady ani u lesa – jen u stavebních pozemků.',
+ zkus:['Použije se koeficient obce u zahrady?','Ne, jen u stavebních pozemků (a obytných domů a bytů).']},
+x2:{co:'Daň ze staveb: zastavěná plocha v m² · sazba. Za každé další nadzemní podlaží se přičte 1,40 Kč/m². Pak koeficienty. U bytu se vychází z podlahové plochy · 1,22 (nebo 1,20), protože k bytu patří i kus pozemku.',
+ proc:'Druhá polovina příkladu na nemovitosti.',
+ slova:[['zastavěná plocha','půdorys stavby'],['další podlaží','+1,40 Kč/m² za každé'],['podlahová plocha','plocha bytu uvnitř'],['koeficient 1,22','u bytu (podíl na pozemku)']],
+ krok:['Základ: zastavěná plocha (byt: podlahová · 1,22).','Sazba + 1,40 Kč za každé další podlaží.','· koeficienty.','Zaokrouhli nahoru na Kč.'],
+ past:'Za první podlaží se nic nepřičítá – příplatek je až za každé další.',
+ zkus:['Třípodlažní dům: kolik se přičte k sazbě?','2 · 1,40 = 2,80 Kč/m² (za druhé a třetí podlaží).']}
+};
+
+/* Výklad „od nuly“ – Mezinárodní ekonomické vztahy (zápočet) */
+ZERO['czu-mev']={
+_:{o:'Makroekonomie se dívá na celou ekonomiku státu: kolik vyrobí (HDP), jak obchoduje se zahraničím, co dělá centrální banka s kurzem a úroky a jak hospodaří stát. Zápočet je 10 typů výpočtů – každý stojí na jednom jednoduchém vzorci. Nemusíš nic znát předem: u každého typu nejdřív zjistíš, co ty pojmy znamenají.',
+ jak:['U každého typu si přečti „Úplně od nuly“ – pojmy jsou důležitější než vzorec.','Pak v Trenažéru počítej, dokud nemáš 3 hvězdy.','Tvrzení čti pomalu: chyby bývají ve znaménku, v procentech × procentních bodech a v prohozených číslech.']},
+e1:{co:'HDP je hodnota všeho, co ekonomika za rok vyrobí. Potenciální produkt je, kolik by vyrobila, kdyby všechny stroje a lidi pracovali „normálně naplno“ – ne přesčasy, ale ani bez volných kapacit. Mezera produktu je rozdíl mezi skutečným a potenciálním HDP. Když je skutečný vyšší, ekonomika se přehřívá; když nižší, část kapacit leží ladem.',
+ proc:'Podle mezery se rozhoduje, jestli má centrální banka brzdit (zvyšovat sazby), nebo podporovat ekonomiku.',
+ slova:[['HDP (Y)','hodnota všech výrobků a služeb vyrobených za rok'],['potenciální produkt (Y*)','udržitelná „plná“ výroba ekonomiky'],['absolutní mezera','Y − Y* v miliardách'],['relativní mezera','(Y − Y*) / Y* · 100 v procentech'],['přehřívání','kladná mezera, rostou ceny (inflace)']],
+ krok:['Absolutní mezera: 8 775 − 9 000 = −225 mld. Kč.','Relativní: −225 / 9 000 · 100 = −2,5 %.','Minus → ekonomika je pod potenciálem, má volné kapacity.'],
+ past:'V procentech se dělí potenciálem (Y*), ne skutečným HDP.',
+ zkus:['Skutečný HDP je vyšší než potenciální. Co to znamená?','Kladná mezera – ekonomika se přehřívá, hrozí inflační tlaky.']},
+e2:{co:'Produkční funkce říká, kolik ekonomika vyrobí z kapitálu (K – stroje, budovy) a práce (L – lidé). A je „šikovnost“ ekonomiky – technologie a organizace: se stejnými stroji a lidmi vyrobí víc ten, kdo má vyšší A. V zápočtu je vždy α = 0,5, takže místo mocnin stačí odmocniny.',
+ proc:'Je to nejjednodušší typ – jen musíš vědět, co je co, a správně počítat.',
+ slova:[['K','kapitál – stroje, budovy, zařízení'],['L','práce'],['A','souhrnná produktivita – technologie, know-how'],['α = 0,5','K^0,5 = √K']],
+ krok:['√K · √L: √196 · √576 = 14 · 24 = 336.','Y = A · 336 = 0,8 · 336 = 268,8.','A o 10 % vyšší → Y o 10 % vyšší: 268,8 · 1,1 = 295,68.'],
+ past:'√K a √L se násobí, ne sčítají.',
+ zkus:['Co je A v produkční funkci?','Souhrnná produktivita výrobních faktorů – ne práce (ta je L).']},
+e3:{co:'Když vláda utratí miliardu (třeba za silnice), dostanou ji firmy a lidé, část z ní znovu utratí, ti další zase část… Celkově tak HDP vzroste o víc než o tu miliardu. Kolikrát víc, říká multiplikátor. Daně ho zmenšují (část peněz odejde státu) a dovoz ještě víc (část utracená za dovoz neroste doma).',
+ proc:'Tenhle princip se vrací i u daňového multiplikátoru.',
+ slova:[['c','mezní sklon ke spotřebě – kolik z každé koruny navíc lidé utratí'],['t','sazba daně'],['m','mezní sklon k dovozu – kolik z koruny navíc jde na dovoz'],['multiplikátor k','kolikrát se zvětší dopad výdajů'],['ΔG','změna vládních výdajů']],
+ krok:['Uzavřená: k = 1 / (1 − c(1 − t)).','Otevřená: k = 1 / (1 − c(1 − t) + m) – dovoz se přičítá.','ΔY = k · ΔG.'],
+ past:'Otevřená ekonomika má menší multiplikátor než uzavřená – m se do jmenovatele přičítá.',
+ zkus:['Proč má otevřená ekonomika menší multiplikátor?','Část dodatečné poptávky odchází do dovozu a nezvyšuje domácí HDP.']},
+m1:{co:'Čistý export je vývoz minus dovoz. Když vyvážíme víc, než dovážíme, je kladný (přebytek) a zahraniční obchod přidává k poptávce. Změna mezi roky ukáže, jestli se příspěvek obchodu zlepšil, nebo zhoršil.',
+ proc:'Snadný typ, ale chyby bývají ve znaménkách a v tom, co se od čeho odčítá.',
+ slova:[['export (X)','vývoz do zahraničí'],['import (M)','dovoz ze zahraničí'],['čistý export (NX)','X − M'],['přebytek × schodek','NX kladný × záporný']],
+ krok:['NX₁ = X₁ − M₁.','NX₂ = X₂ − M₂.','Změna = NX₂ − NX₁ (druhý rok mínus první).'],
+ past:'I když vývoz roste, NX může klesat – pokud dovoz roste rychleji.',
+ zkus:['Vývoz vzrostl, dovoz vzrostl víc. Co se stalo s NX?','Klesl – příspěvek zahraničního obchodu se zhoršil.']},
+m2:{co:'Když firma vyveze auto za milion, ne celý milion vznikl doma – část dílů dovezla. Domácí přidaná hodnota je to, co skutečně vzniklo doma: export minus dovezené vstupy. Podíl domácí hodnoty a dovozního obsahu dá dohromady 100 %.',
+ proc:'Ukazuje, kolik z exportu opravdu „zůstává doma“ – v zápočtu se chytá na prohozená procenta.',
+ slova:[['hrubý export','celá hodnota vyvezeného zboží'],['dovezené vstupy','díly a suroviny ze zahraničí'],['domácí přidaná hodnota','export − dovezené vstupy'],['dovozní obsah','podíl dovezených vstupů na exportu']],
+ krok:['Domácí PH = 1 000 − 600 = 400 mld. Kč.','Podíl domácí: 400 / 1 000 = 40 %.','Dovozní obsah: 100 − 40 = 60 %.'],
+ past:'Pozor, které procento patří ke komu – dovozní obsah a domácí podíl se v tvrzeních prohazují.',
+ zkus:['Export 1 000, dovezené vstupy 600. Jaký je domácí podíl?','40 % (400 z 1 000).']},
+m3:{co:'Centrální banka (ČNB) může na trhu kupovat nebo prodávat eura za koruny, aby ovlivnila kurz. Když kupuje eura, platí novými korunami – korun je víc a koruna slábne, takže brzdí její posilování. Když eura prodává, koruny stahuje a brzdí oslabování.',
+ proc:'Nejvíc chytáků zápočtu – směr (nákup × prodej) mění všechno.',
+ slova:[['devizová intervence','nákup nebo prodej cizí měny centrální bankou'],['devizové rezervy','cizí měna, kterou banka drží'],['měnová báze','peníze, které vytvořila centrální banka (hotovost + rezervy bank)'],['sterilizace','vyrovnání dopadu na měnovou bázi jinou operací – v zápočtu se nesterilizuje']],
+ krok:['Korunová hodnota: kurz · mil. EUR / 1000 = mld. Kč.','Nákup eur → rezervy +, báze +.','Prodej eur → rezervy −, báze −.'],
+ past:'Přesně spočítáš jen změnu měnové báze; širší peněžní zásoba závisí na bankách a lidech.',
+ zkus:['ČNB koupí eura. Co se stane s měnovou bází?','Vzroste – banka platí nově vytvořenými korunami.']},
+m4:{co:'Nominální úrok je, kolik ti banka slíbí (třeba 3,5 %). Ale ceny mezitím rostou. Reálný úrok je, o kolik si opravdu polepšíš: nominální mínus očekávaná inflace. Neutrální sazba je úroveň, která ekonomiku ani nebrzdí, ani nepodporuje. Reálná sazba nad ní = politika brzdí (restriktivní), pod ní = podporuje (expanzivní).',
+ proc:'Reálné úroky a neutrální sazba jsou klíčem k měnové politice.',
+ slova:[['nominální sazba (i)','úrok v procentech, jak je napsaný'],['očekávaná inflace (πᵉ)','o kolik lidé čekají růst cen'],['reálná sazba (r)','r ≈ i − πᵉ'],['neutrální sazba (rₙ)','sazba, která ekonomiku nebrzdí ani nežene'],['restriktivní × expanzivní','brzdí × podporuje']],
+ krok:['r = 3,5 − 2 = 1,5 %.','Porovnej s rₙ: je-li rₙ 1,5 %, je nastavení neutrální.'],
+ past:'Rozdíl i − r je vždy očekávaná inflace.',
+ zkus:['Reálná sazba je nad neutrální. Je politika restriktivní, nebo expanzivní?','Restriktivní – brzdí ekonomiku.']},
+x1:{co:'Když vláda sníží daně, lidé mají víc peněz a část utratí – HDP roste. Daně tedy působí opačně: vyšší daně HDP snižují, nižší zvyšují. Proto má daňový multiplikátor znaménko minus. A je menší než výdajový, protože lidé hned neutratí celou ušetřenou částku – jen část c.',
+ proc:'Typ s nejvíc znaménky – minus krát minus.',
+ slova:[['ΔT','změna daní: snížení je minus, zvýšení plus'],['kₜ','daňový multiplikátor = −c / (1 − c + m)'],['expanzivní opatření','zvyšuje HDP (snížení daní)'],['restriktivní','snižuje HDP (zvýšení daní)']],
+ krok:['kₜ = −0,6 / (1 − 0,6 + 0,2) = −0,6 / 0,6 = −1.','Daně se sníží o 40 → ΔT = −40.','ΔY = −1 · (−40) = +40 → expanzivní.'],
+ past:'Záporný multiplikátor neznamená, že snížení daní škodí – minus krát minus je plus.',
+ zkus:['Je snížení daní expanzivní, nebo restriktivní opatření?','Expanzivní – zvyšuje poptávku i HDP.']},
+x2:{co:'Saldo rozpočtu je rozdíl příjmů a výdajů státu. Primární saldo nepočítá úroky z dluhu – ukazuje, jak stát hospodaří „teď“. Celkové saldo je primární mínus úroky. Kladné saldo = přebytek, záporné = deficit (schodek).',
+ proc:'Jednoduchý typ, chytá se na to, co obsahují výdaje.',
+ slova:[['příjmy (R)','hlavně daně'],['výdaje bez úroků (Vₚ)','primární výdaje'],['úroky (J)','placené z veřejného dluhu'],['primární saldo','R − Vₚ'],['celkové saldo','primární − úroky']],
+ krok:['Bₚ = 1 470 − 1 440 = +30.','B = 30 − úroky.','Celkové saldo je o úroky nižší než primární.'],
+ past:'Celkové saldo je vždy nižší než primární, a to přesně o úroky.',
+ zkus:['Primární saldo +30, úroky 160. Jaké je celkové saldo?','30 − 160 = −130 → deficit.']},
+x3:{co:'Veřejný dluh roste o každoroční deficit. HDP roste o tempo růstu. Podíl dluhu na HDP (dluh / HDP) proto může klesnout, i když dluh v korunách roste – stačí, když HDP roste rychleji. Změnu podílu měříme v procentních bodech.',
+ proc:'Chytá se na procentní body × procenta a na to, kterým HDP se dělí.',
+ slova:[['D₀, D₁','dluh na konci prvního a druhého roku'],['Y₀, Y₁','HDP v prvním a druhém roce'],['g','tempo růstu nominálního HDP'],['procentní bod (p. b.)','rozdíl dvou procent: 45 % → 42 % = −3 p. b.']],
+ krok:['D₁ = D₀ + deficit.','Y₁ = Y₀ · (1 + g).','Podíl: D₀ / Y₀ a D₁ / Y₁.','Změna = rozdíl v p. b.'],
+ past:'45 % → 42 % je pokles o 3 procentní body, ale o 6,7 %.',
+ zkus:['Dluh vzrostl, ale podíl dluhu na HDP klesl. Jak to?','HDP rostl rychleji než dluh.']}
+};
+
+/* ===== v18: výklad „od nuly“ ke každému okruhu a úvod ke každému předmětu ===== */
+const zOf=t=>C&&ZERO[C.id]&&ZERO[C.id][t];
+const zFresh=t=>!Q.some(q=>q[1]===t&&S.r[q[0]]!=null);
+function zHTML(t,open){const z=zOf(t);if(!z)return '';
+  return `<details class="zbox" id="zbox"${open?' open':''}><summary><span class="zic" aria-hidden="true">0</span><span><b>Úplně od nuly</b><small>${esc(T[t])} – vysvětlení pro někoho, kdo to vidí poprvé</small></span></summary>
+   <div class="zin"><p class="zco">${esc(z.co)}</p>
+   ${z.proc?`<p class="zproc"><b>Proč to potřebuješ:</b> ${esc(z.proc)}</p>`:''}
+   ${z.slova&&z.slova.length?`<h4>Slovníček</h4><dl class="zsl">${z.slova.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl>`:''}
+   ${z.krok&&z.krok.length?`<h4>Krok za krokem</h4><ol class="zkr">${z.krok.map(k=>`<li>${esc(k)}</li>`).join('')}</ol>`:''}
+   ${z.past?`<p class="zpast"><b>Pozor:</b> ${esc(z.past)}</p>`:''}
+   ${z.zkus?`<div class="zzk"><b>Zkus si:</b> ${esc(z.zkus[0])}<details><summary>Ukázat odpověď</summary><p>${esc(z.zkus[1])}</p></details></div>`:''}
+   <p class="tip zend">Teď si přečti výpisky níž – už budeš vědět, o čem jsou.</p></div></details>`}
+function zInsert(){const host=$('readv');if(!host||mode!=='read'||!C||!T[filt])return;if(!zOf(filt))return;
+  const old=$('zbox');if(old)old.remove();const tmp=document.createElement('div');tmp.innerHTML=zHTML(filt,zFresh(filt));const el=tmp.firstElementChild;
+  const pre=$('prebox');if(pre&&pre.parentNode===host)pre.after(el);else host.prepend(el)}
+{const _r=readv;readv=function(){_r();zInsert()}}
+/* úvod do předmětu */
+function zIntroHTML(card){const z=C&&ZERO[C.id]&&ZERO[C.id]._;if(!z)return '';
+  const map=GR.map(g=>`<div><h5>${esc(g[0])}</h5><ol>${g[1].filter(k=>k in T).map(k=>`<li><button class="alink" data-zgo="${k}">${esc(T[k])}</button></li>`).join('')}</ol></div>`).join('');
+  return `<h3>${card?'Než začneš: ':''}${esc(C.subjName)}</h3><p class="zco">${esc(z.o)}</p><h4>Co tě čeká</h4><div class="zmap">${map}</div><h4>Jak na to</h4><ol class="zkr">${z.jak.map(j=>`<li>${esc(j)}</li>`).join('')}</ol>`}
+function zStartUI(){const M=$('dmain');if(!M||!C)return;let el=$('zstart');const z=ZERO[C.id]&&ZERO[C.id]._;
+  const fresh=!Object.keys(S.r||{}).length&&!Object.values(S.pts||{}).some(v=>v>0);
+  if(!z||!fresh||S.z0){if(el)el.hidden=true;return}
+  if(!el){el=document.createElement('div');el.id='zstart';el.className='zstart';M.prepend(el)}
+  const first=(GR[0]&&GR[0][1].find(k=>k in T))||Object.keys(T)[0];
+  el.innerHTML=zIntroHTML(true)+`<div class="zact"><button class="pill" data-zgo="${first}">Začít prvním okruhem</button><button class="pill ghost" data-zhide>Skrýt úvod</button></div>`;el.hidden=false}
+function zIntroOpen(){let d=$('zDlg');if(!d){d=document.createElement('dialog');d.id='zDlg';d.className='okdlg zdlg';document.body.appendChild(d)}
+  d.innerHTML=zIntroHTML(false)+'<div class="okact"><button class="pill" data-zclose>Zavřít</button></div>';d.showModal()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-zgo]');if(g){const d=$('zDlg');if(d&&d.open)d.close();filt=g.dataset.zgo;setMode('read');showTab('uceni',true);return}
+  if(e.target.closest('[data-zhide]')){S.z0=1;save();zStartUI();return}
+  if(e.target.closest('[data-zintro]')){zIntroOpen();return}
+  if(e.target.closest('[data-zclose]')){$('zDlg').close()}});
+{const _s=stats;stats=function(){_s();zStartUI()}}
+{const b=document.querySelector('#uceni .bar [data-tab="tahaky"]');if(b&&!document.querySelector('[data-zintro]')){const x=document.createElement('button');x.className='pill ghost sm';x.dataset.zintro='1';x.textContent='O předmětu';b.after(x)}}
+{const _oc=openCourse;openCourse=function(id){_oc(id);const x=document.querySelector('[data-zintro]');if(x)x.hidden=!(C&&ZERO[C.id]&&ZERO[C.id]._)}}
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -4408,6 +4825,32 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
 .prex{margin:0;font-size:14.5px;color:var(--mut)}.prex b{color:var(--ink)}
 .preact{display:flex;gap:8px}.preact .pill{width:auto;margin:0}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.grades.zap{grid-template-columns:repeat(2,minmax(0,1fr))}.grades .pill{width:auto;margin:0;padding:8px 0;min-height:60px;display:grid;place-content:center;gap:0;line-height:1.1}.grades .pill b{font-size:20px}.grades .pill small{font-size:12.5px;color:var(--mut);font-weight:500}
+</style>
+
+<style>
+.zbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.zbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.zbox>summary::-webkit-details-marker{display:none}
+.zbox>summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:var(--mut)}.zbox[open]>summary::after{content:"–"}
+.zbox>summary b{display:block;font-size:16px}.zbox>summary small{display:block;color:var(--mut);font-size:13px}
+.zic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--k);color:var(--kt);display:grid;place-items:center;font-weight:800}
+.zin{padding:0 18px 16px;display:grid;gap:10px}
+.zco{margin:0;font-size:16px;line-height:1.6;max-width:72ch}
+.zproc{margin:0;font-size:14.5px;color:var(--mut)}.zproc b{color:var(--ink)}
+.zin h4,.zstart h4,.zdlg h4{margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.zsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:0}
+.zsl div{background:var(--card);border-radius:12px;padding:10px 12px}.zsl dt{font-weight:700;font-size:14.5px}.zsl dd{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.zkr{margin:0;padding-left:22px;display:grid;gap:5px;font-size:15px}
+.zpast{margin:0;background:var(--card);border-left:3px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.zzk{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}.zzk details{margin-top:6px}.zzk summary{cursor:pointer;font-weight:600;font-size:14px}.zzk p{margin:6px 0 0;color:var(--mut)}
+.zend{margin:0}
+.zstart{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:18px 20px;display:grid;gap:10px}
+.zstart h3,.zdlg h3{margin:0;font-size:20px}
+.zmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.zmap h5{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}.zmap ol{margin:0;padding-left:20px;display:grid;gap:3px;font-size:14.5px}
+.zmap .alink{color:var(--ink);font-size:14.5px;text-align:left;text-decoration:none}.zmap .alink:hover{text-decoration:underline}
+.zact{display:flex;flex-wrap:wrap;gap:8px}.zact .pill{width:auto;margin:0}
+.zdlg{max-width:680px}
 </style>
 
 </body>
