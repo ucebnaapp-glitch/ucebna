@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226183859">
+<meta name="ucebna-build" content="20261226191545">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -2339,7 +2339,7 @@ async function logout(expired,note){
   msgs={items:[],unread:0};msgUI();showHome();authOpen(note?'register':'login',note||(expired?'Přihlášení vypršelo – přihlas se znovu.':''))}
 setInterval(()=>cloudPush(0),60000);
 document.addEventListener('visibilitychange',()=>{const a=auth();if(document.visibilityState!=='hidden'||!a)return;
-  try{const st=JSON.stringify(snapAll()),sc=scoresAll(),j=(x=>JSON.stringify([x.courses,x.prof]))(JSON.parse(st))+JSON.stringify(sc);if(j!==cloudLast&&navigator.sendBeacon(SCRIPT_URL,JSON.stringify({a:'save',nick:a.nick,token:a.token,state:st,scores:sc})))cloudLast=j}catch(e){}});
+  try{const st=JSON.stringify(snapAll()),sc=scoresAll(),j=(x=>JSON.stringify([x.courses,x.prof]))(JSON.parse(st))+JSON.stringify(sc);if(j!==cloudLast&&navigator.sendBeacon(SCRIPT_URL,JSON.stringify({a:'save',nick:a.nick,token:a.token,season:3,av:avOf(),state:st,scores:sc})))cloudLast=j}catch(e){}});
 
 /* ===== přihlašovací obrazovka (jako v appce) ===== */
 let aMode='login',aCode='',aNote='',aCk=null,aSeq=0,aEmail='',aRNick='',acct=null;
@@ -5738,6 +5738,30 @@ document.querySelectorAll('.xpchip,.xpstrip').forEach(b=>b.setAttribute('aria-la
 {const _s=stats;stats=function(){const r=_s.apply(this,arguments);setTimeout(pickCheck,600);return r}}
 setTimeout(()=>{catLoad();frzCheck();xpUI();albBadge();avatarUI();if(location.hash==='#album'&&auth())showAlbum();setTimeout(pickCheck,1500)},900);
 
+/* ===== v31: synchronizace vedle profilovky (stav uložení + čas), automatické načtení změn z jiných zařízení ===== */
+{const ab=document.querySelector('.top [data-amenu]');if(ab&&!$('syncb'))ab.insertAdjacentHTML('beforebegin','<button class="tbtn syncb" id="syncb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg><span class="syt"></span></button>')}
+const syncT=()=>+(ls('ucebna-synct')||0);
+function syncWhen(t){if(!t)return 'zatím ne';const d=new Date(t),s=Date.now()-t;if(s<60e3)return 'právě teď';return (fD(d)===todayS?'':`${d.getDate()}. ${d.getMonth()+1}. `)+hm(d)}
+function syncPaint(){const b=$('syncb');if(!b)return;const a=auth();b.hidden=!a;if(!a)return;const t=syncT(),st=cloudSt;
+  b.classList.toggle('err',st==='err');b.classList.toggle('wait',st==='wait');
+  b.querySelector('.syt').textContent=st==='wait'?'Ukládám…':st==='err'?'Offline':'Uloženo '+syncWhen(t);
+  const tip=`Účet ${a.nick} · pokrok se ukládá k účtu · naposledy synchronizováno ${syncWhen(t)}. Klikni pro synchronizaci a kontrolu nové verze.`;b.title=tip;b.setAttribute('aria-label',tip)}
+{const _cu=cloudUI;cloudUI=function(st){const r=_cu.apply(this,arguments);if(st==='on')ls('ucebna-synct',String(Date.now()));syncPaint();return r}}
+let SYB=false,LOADT=Date.now();
+{const _cl=cloudLoad;cloudLoad=async function(){LOADT=Date.now();return _cl.apply(this,arguments)}}
+async function syncNow(){if(SYB||!auth())return;SYB=true;const b=$('syncb');if(b)b.classList.add('spin');
+  try{try{await verCheck(true)}catch(e){}if(UPD.newer){toast(ico('check','ti'),'Je tu nová verze','Ukládám a načítám ji…');cloudLast='';try{await cloudSave()}catch(e){}setTimeout(updGo,600);return}
+    cloudLast='';await cloudSave();await cloudLoad();
+    if(cloudSt==='err')toast(ico('check','ti'),'Teď se to nepovedlo','Server neodpovídá. Pokrok je uložený v zařízení, zkus to za chvilku.');
+    else toast(ico('check','ti'),'Synchronizováno ✓',`Účet ${auth().nick} · body a pokrok jsou stejné na všech zařízeních. Verze appky je aktuální.`)}
+  catch(e){toast(ico('check','ti'),'Teď se to nepovedlo','Zkus to za chvilku znovu.')}
+  finally{SYB=false;if(b)b.classList.remove('spin');syncPaint()}}
+document.addEventListener('click',e=>{if(e.target.closest('#syncb'))syncNow()});
+/* změny z jiného zařízení: při návratu do appky a jednou za 5 minut */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&auth()&&Date.now()-LOADT>60e3&&!document.body.classList.contains('les-on'))cloudLoad()});
+setInterval(()=>{if(!document.hidden&&auth()&&Date.now()-LOADT>5*60e3&&!document.body.classList.contains('les-on'))cloudLoad()},60e3);
+setInterval(syncPaint,30e3);setTimeout(syncPaint,500);
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -6385,6 +6409,19 @@ body.les-away .lsback{display:block}
 @media(max-width:999px){.hnav .albadge{display:none}}
 .pavg{display:flex;flex-wrap:wrap;gap:8px}.pav{width:58px;height:58px;border-radius:16px;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:4px;cursor:pointer}.pav img{width:100%;height:100%;object-fit:contain}.pav.on{border-color:var(--ink)}.pav .av{width:40px;height:40px;font-size:18px}
 .pfh .av.avs{width:56px;height:56px}
+</style>
+
+<style>
+/* v31: synchronizace v horní liště */
+.syncb{width:auto!important;padding:0 12px 0 10px!important;gap:6px;display:inline-flex;align-items:center;font:inherit;font-size:13px;font-weight:600;color:var(--mut)}
+.syncb[hidden]{display:none!important}
+.syncb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.syncb::before{content:"";width:7px;height:7px;border-radius:50%;background:#3a9a4a;flex:none}
+.syncb.wait::before{background:#e0a03a}.syncb.err::before{background:var(--bad)}
+.syncb.spin svg{animation:sySpin .9s linear infinite}
+@keyframes sySpin{to{transform:rotate(360deg)}}
+#hsync,#sync{display:none!important}
+@media(max-width:999px){.syncb{padding:0!important;width:44px!important;justify-content:center;position:relative}.syncb .syt{display:none}.syncb::before{position:absolute;top:9px;right:9px;width:8px;height:8px;box-shadow:0 0 0 2px var(--bg)}}
 </style>
 
 </body>
