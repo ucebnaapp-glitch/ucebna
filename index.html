@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261226173218">
+<meta name="ucebna-build" content="20261226183859">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -2025,7 +2025,7 @@ const hello=()=>hello2();
 /* ===== sync (claude db, per-user private, doc per course) ===== */
 let ref=null,dbx=null,uid=null,unsub=null,pushT=null,writing=false,again=false,lastJ='',tmS=null;
 function syncUI(st){if(typeof auth==='function'&&auth()&&!dbx){cloudUI(cloudSt);return}const el=$('sync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Synchronizováno mezi zařízeními':st==='wait'?'Synchronizuji…':st==='slow'?'Server zatím neodpovídá – ukládám v zařízení':'Pokrok se ukládá jen v tomto zařízení'}
-const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,z0:o.z0||0,xp:o.xp||{},tu:o.tu||{},lr:o.lr||{},les:o.les||null,tu0:o.tu0||0,fyc:o.fyc||{},sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined});
+const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,z0:o.z0||0,xp:o.xp||{},au:o.au||{},sg:o.sg||{},ak:o.ak||{},tu:o.tu||{},lr:o.lr||{},les:o.les||null,tu0:o.tu0||0,fyc:o.fyc||{},sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined});
 function mergeObj(L,R){
   L=Object.assign(blank(),L||{});if(!R||typeof R!=='object')return L;
   const le=L.ep||0,re=R.ep||0;
@@ -2039,7 +2039,7 @@ function mergeObj(L,R){
   const mc={...(R.mc||{})};Object.entries(L.mc||{}).forEach(([k,v])=>{if(!mc[k]||v[1]>mc[k][1])mc[k]=v});L.mc=mc;
   const rx=Array.isArray(R.ex)?R.ex:[];if(rx.length>(L.ex||[]).length||(rx.length===(L.ex||[]).length&&newer))L.ex=rx;
   if((newer||!L.last)&&R.last)L.last=R.last;if(R.testSet&&(newer||!L.testSet)){L.test=R.test;L.start=R.start;L.testSet=1}
-  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;if((R.offT||0)>(L.offT||0)){L.off=R.off;L.offT=R.offT}if(newer&&R.arch!==undefined)L.arch=R.arch;if(newer&&R.askd)L.askd=R.askd;if(L.mev||R.mev)L.mev=mevMerge(L.mev,R.mev);L.rd=Object.assign({},R.rd||{},L.rd||{});L.pre=Object.assign({},R.pre||{},L.pre||{});L.sr=newer?Object.assign({},L.sr||{},R.sr||{}):Object.assign({},R.sr||{},L.sr||{});L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;{const x={...(R.xp||{})};Object.entries(L.xp||{}).forEach(([d,v])=>{x[d]=Math.max(v,x[d]||0)});L.xp=x}L.tu=Object.assign({},R.tu||{},L.tu||{});L.lr=Object.assign({},R.lr||{},L.lr||{});L.tu0=Math.max(L.tu0||0,R.tu0||0);if(R.les&&(!L.les||(R.les.d||'')>(L.les.d||'')||(R.les.d===L.les.d&&((R.les.done||0)>(L.les.done||0)||((R.les.done||0)===(L.les.done||0)&&(R.les.i||0)>(L.les.i||0))))))L.les=R.les;{const a=L.fyc&&L.fyc.t||{},b=R.fyc&&R.fyc.t||{},t={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k]||{},y=b[k]||{};t[k]={c:Math.max(x.c||0,y.c||0),cn:Math.max(x.cn||0,y.cn||0)}});L.fyc={t}}L.u=Math.max(L.u||0,R.u||0);return L;
+  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;if((R.offT||0)>(L.offT||0)){L.off=R.off;L.offT=R.offT}if(newer&&R.arch!==undefined)L.arch=R.arch;if(newer&&R.askd)L.askd=R.askd;if(L.mev||R.mev)L.mev=mevMerge(L.mev,R.mev);L.rd=Object.assign({},R.rd||{},L.rd||{});L.pre=Object.assign({},R.pre||{},L.pre||{});L.sr=newer?Object.assign({},L.sr||{},R.sr||{}):Object.assign({},R.sr||{},L.sr||{});L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;{const x={...(R.xp||{})};Object.entries(L.xp||{}).forEach(([d,v])=>{x[d]=Math.max(v,x[d]||0)});L.xp=x}{const a={...(R.au||{})};Object.entries(L.au||{}).forEach(([d,v])=>{a[d]=Math.max(v,a[d]||0)});L.au=a;const g={...(R.sg||{})};Object.entries(L.sg||{}).forEach(([d,v])=>{g[d]=Math.max(v,g[d]||0)});L.sg=g;L.ak=Object.assign({},R.ak||{},L.ak||{})}L.tu=Object.assign({},R.tu||{},L.tu||{});L.lr=Object.assign({},R.lr||{},L.lr||{});L.tu0=Math.max(L.tu0||0,R.tu0||0);if(R.les&&(!L.les||(R.les.d||'')>(L.les.d||'')||(R.les.d===L.les.d&&((R.les.done||0)>(L.les.done||0)||((R.les.done||0)===(L.les.done||0)&&(R.les.i||0)>(L.les.i||0))))))L.les=R.les;{const a=L.fyc&&L.fyc.t||{},b=R.fyc&&R.fyc.t||{},t={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k]||{},y=b[k]||{};t[k]={c:Math.max(x.c||0,y.c||0),cn:Math.max(x.cn||0,y.cn||0)}});L.fyc={t}}L.u=Math.max(L.u||0,R.u||0);return L;
 }
 function merge(R){S=mergeObj(S,R)}
 let synced=false;
@@ -2063,7 +2063,7 @@ function subSync(){
 }
 /* profil (jméno, návod, poslední kurz) + načtení všech kurzů ze serveru */
 const profDoc=()=>dbx.doc('data/users/'+uid+'/profile');
-const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0),stk:ls('ucebna-stk')||'',s1:+(ls('ucebna-s1')||0),osl:ls('ucebna-osl')||'',anim:ls('ucebna-anim')||'',spent:+(ls('ucebna-spent')||0),bonus:+(ls('ucebna-bonus')||0),qc:ls('ucebna-qc')||'',stk0:ls('ucebna-stk0')?1:0});
+const profObj=()=>({name:name(),tour:ls('starovek-tour')?1:0,course:ls('uceni-course')||'',theme:th,groups:myG(),gone:goneG(),gt:+(ls('ucebna-gt')||0),nick:ls('ucebna-nick')||'',claim:ls('ucebna-claim')||'',flags:flags(),lbvs:ls('ucebna-lbvs')||'',lbvst:+(ls('ucebna-lbvst')||0),rst:+(ls('ucebna-rst')||0),stk3:ls('ucebna-stk3')||'',s1:+(ls('ucebna-s1')||0),osl:ls('ucebna-osl')||'',anim:ls('ucebna-anim')||'',sp3:+(ls('ucebna-sp3')||0),qc3:ls('ucebna-qc3')||'',sgx:ls('ucebna-sgx')||'',frz3:ls('ucebna-frz3')||'',pick3:ls('ucebna-pick')==='3'?1:0,av:ls('ucebna-av')||'',x15:ls('ucebna-x15')==='1'?1:0,stkoff:ls('ucebna-stkoff')||'',setb:ls('ucebna-setb')||''});
 let profJ='',profT=null;
 function saveProfile(){if(typeof cloudPush==='function')cloudPush();if(!dbx||!uid)return;clearTimeout(profT);profT=setTimeout(async()=>{const o=profObj(),j=JSON.stringify(o);if(j===profJ)return;try{await profDoc().set(o);profJ=j}catch(e){}},1200)}
 function hsync(st){const el=$('hsync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Tvůj pokrok je uložený na serveru a synchronizovaný':st==='wait'?'Načítám tvůj pokrok…':'Pokrok se ukládá jen v tomto prohlížeči – zálohuj si ho (Profil → Ruční záloha)'}
@@ -2208,14 +2208,14 @@ const lvT=n=>8*n*(n+3);
 function lvl(x){let L=1;while(x>=lvT(L))L++;const nm=L<=LVN.length?LVN[L-1]:'Legenda '+(L-LVN.length+1);return{L,name:nm,from:L>1?lvT(L-1):0,to:lvT(L)}}
 const courseS=c=>(C&&c.key===KEY)?S:loadS(c.key);
 function sumMap(field){const m={};COURSES.forEach(c=>{const o=courseS(c);Object.entries(o[field]||{}).forEach(([d,v])=>{m[d]=(m[d]||0)+(+v||0)})});return m}
-const totalXP=()=>Object.values(sumMap('xp')).reduce((a,b)=>a+b,0);
-const dayOk=(pm,mm,ds)=>(pm[ds]||0)>=5||(mm[ds]||0)>=600;
+const totalXP=()=>Object.values(sumMap('au')).reduce((a,b)=>a+b,0);
+const dayOk=(pm,mm,ds)=>(pm[ds]||0)>=5||(mm[ds]||0)>=600||frzHas(ds);
 const TA_FROM='2026-12-05';
 function autoMap(){const ta=sumMap('ta'),t=sumMap('t'),m={};Object.keys(t).forEach(d=>{if(d<TA_FROM)m[d]=t[d]});Object.entries(ta).forEach(([d,v])=>{if(d>=TA_FROM)m[d]=v});return m}
-function streakNow(){const pm=sumMap('xp'),mm=autoMap();let d=new Date(t0);if(!dayOk(pm,mm,fD(d)))d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let n=0;while(dayOk(pm,mm,fD(d))){n++;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}return n}
-function streakBest(){const pm=sumMap('xp'),mm=autoMap();const days=[...new Set([...Object.keys(pm),...Object.keys(mm)])].filter(ds=>dayOk(pm,mm,ds)).sort();let best=0,run=0,prev=null;days.forEach(ds=>{const d=pD(ds);run=(prev&&Math.round((d-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=d});return best}
+function streakNow(){const pm=sgMap(),mm=autoMap();let d=new Date(t0);if(!dayOk(pm,mm,fD(d)))d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let n=0;while(dayOk(pm,mm,fD(d))){n++;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}return n}
+function streakBest(){const pm=sgMap(),mm=autoMap();const days=[...new Set([...Object.keys(pm),...Object.keys(mm),...frzDays()])].filter(ds=>dayOk(pm,mm,ds)).sort();let best=0,run=0,prev=null;days.forEach(ds=>{const d=pD(ds);run=(prev&&Math.round((d-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=d});return best}
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+pad(Math.ceil(((t-y)/864e5+1)/7))}
-function weekPts(o){const wk=isoWeek(now);return Object.entries(o.xp||{}).filter(([d])=>isoWeek(pD(d))===wk).reduce((a,[,v])=>a+(+v||0),0)}
+function weekPts(o){const wk=isoWeek(now);return Object.entries(o.au||{}).filter(([d])=>isoWeek(pD(d))===wk).reduce((a,[,v])=>a+(+v||0),0)}
 const flags=()=>{try{return JSON.parse(ls('ucebna-flags')||'{}')||{}}catch(e){return{}}};
 function flag(k){const f=flags();if(f[k])return;f[k]=1;ls('ucebna-flags',JSON.stringify(f));if(typeof saveProfile==='function')saveProfile()}
 const IC={star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6v4H9z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',flame:'<path d="M12 3c1 3.2 5 5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.8 2.5-4.8 0 2 .9 3.3 2.2 3.3 0-3.3-1.4-5.4.3-8.5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20V5M8 7h7"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',medal:'<path d="M8 2l4 6 4-6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>'};
@@ -2254,16 +2254,16 @@ let lvBefore=null;
 function fresh(k){if(!S.dd||S.dd.d!==todayS)S.dd={d:todayS,m:{}};const n=S.dd.m[k]=(S.dd.m[k]||0)+1;return n<=2?1:n===3?.5:.2}
 const pf=(base,k)=>Math.max(1,Math.round(base*fresh(k)));
 function award(n,el,silent){
-  if(!C||!n)return;S.xp=S.xp||{};const before=xpState();S.xp[todayS]=Math.max(0,(S.xp[todayS]||0)+n);save();
+  if(!n)return;if(!C){sgxAdd(n);if(!silent)floatPts(n,el);return}S.sg=S.sg||{};const before=xpState();S.sg[todayS]=Math.max(0,(S.sg[todayS]||0)+n);save();
   const h=now.getHours(),hh=new Date().getHours();if(n>0&&hh>=22)flag('owl');if(n>0&&hh<7)flag('early');
   const after=xpState();xpUI();if(!silent)floatPts(n,el);
-  if(before.today<GOAL&&after.today>=GOAL)toast(ico('target','ti'),'Denní cíl splněn!',`Dnes máš ${fmtN(after.today)} bodů. Paráda.`);
+  if(before.today<GOAL&&after.today>=GOAL)toast(ico('target','ti'),'Denní cíl splněn!',`Dnes máš ${fmtN(after.today)} σ. Paráda.`);
   if(after.L>before.L){toast(ico('medal','ti'),`Úroveň ${after.L}: ${after.lv.name}!`,'Postupuješ dál – jen tak dál.');confetti()}
   if(after.streak>before.streak&&after.streak>=2)toast(ico('flame','ti'),`Série ${after.streak} ${after.streak<5?'dny':'dní'}!`,'Uč se zítra zas, ať plamínek nezhasne.');
   badgeCheck(after);
 }
 function badgeCheck(st){const s=st||xpState();let seen={};try{seen=JSON.parse(ls('ucebna-badges')||'{}')||{}}catch(e){}
-  BADGES.forEach(b=>{if(b[3](s)&&!seen[b[0]]){seen[b[0]]=1;toast(ico(b[4],'ti'),'Nový odznak: '+b[1],b[2])}});ls('ucebna-badges',JSON.stringify(seen))}
+  BADGES.forEach(b=>{if(b[3](s))seen[b[0]]=1});ls('ucebna-badges',JSON.stringify(seen))}
 function floatPts(n,el){try{const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null;const x=r?r.left+r.width/2:innerWidth/2,y=r?r.top:innerHeight/2;
   const f=document.createElement('span');f.className='flypts'+(n<0?' neg':'');f.textContent=(n>0?'+':'')+n;f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}catch(e){}}
 function toast(icon,title,txt){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`${icon}<div><b>${esc(title)}</b><span>${esc(txt)}</span></div>`;$('toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),3600);setTimeout(()=>t.remove(),4100)}
@@ -2288,10 +2288,10 @@ $('xpclose').onclick=()=>{$('xpm').hidden=true;if(lastFocus&&lastFocus.focus)las
 $('xpm').addEventListener('click',e=>{if(e.target.id==='xpm')$('xpclose').click()});
 document.addEventListener('keydown',e=>{if(!$('xpm').hidden&&e.key==='Escape')$('xpclose').click()});
 document.addEventListener('input',e=>{if(e.target.id==='xnick'){ls('ucebna-nick',e.target.value.trim().slice(0,20));saveProfile()}});
-const cTotal=c=>Object.values(courseS(c).xp||{}).reduce((a,b)=>a+(+b||0),0);
+const cTotal=c=>Object.values(courseS(c).au||{}).reduce((a,b)=>a+(+b||0),0);
 const sentMap=()=>{try{return JSON.parse(ls('ucebna-sent')||'{}')||{}}catch(e){return{}}};
 const unsent=c=>{const m=sentMap();return m[c.id]==null?cTotal(c):Math.max(0,cTotal(c)-m[c.id])};
-function lbLink(c){const nick=(ls('ucebna-nick')||'').trim();const o=courseS(c);const total=Object.values(o.xp||{}).reduce((a,b)=>a+(+b||0),0);const wk=isoWeek(now),week=weekPts(o),st=streakNow(),L=lvl(totalXP()).L;
+function lbLink(c){const nick=(ls('ucebna-nick')||'').trim();const o=courseS(c);const total=Object.values(o.au||{}).reduce((a,b)=>a+(+b||0),0);const wk=isoWeek(now),week=weekPts(o),st=streakNow(),L=lvl(totalXP()).L;
   const p={p:'skore',nick,grp:c.grp,course:c.id,cname:c.title,total,week,wk,streak:st,lvl:L};p.sig=hc(SALT+'|'+[nick,c.grp,c.id,total,week,wk,st].join('|'));return SCRIPT_URL+'?'+new URLSearchParams(p).toString()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-lb]');if(!a)return;const nick=(ls('ucebna-nick')||'').trim();
   if(!nickOk(nick)){e.preventDefault();$('lbmsg').textContent='Nejdřív si v profilu zvol přezdívku (3–20 znaků).';return}
@@ -2316,7 +2316,7 @@ function cloudUI(st){cloudSt=st;const a=auth();
 function cloudPush(ms){if(!auth()||!SCRIPT_URL)return;clearTimeout(cloudT);cloudT=setTimeout(cloudSave,ms==null?15000:ms)}
 async function cloudSave(){const a=auth();if(!a)return;if(cloudBusy){cloudPush(4000);return}
   const st=JSON.stringify(snapAll()),sc=scoresAll(),j=(x=>JSON.stringify([x.courses,x.prof]))(JSON.parse(st))+JSON.stringify(sc)+(ls('ucebna-lbvs')||'');if(j===cloudLast)return;cloudBusy=true;
-  try{await api('save',{nick:a.nick,token:a.token,season:2,state:st,scores:sc,lbvs:ls('ucebna-lbvs')==null?undefined:ls('ucebna-lbvs')==='1'});cloudLast=j;cloudUI('on')}
+  try{const sv_=await api('save',{nick:a.nick,token:a.token,season:3,av:avOf(),state:st,scores:sc,lbvs:ls('ucebna-lbvs')==null?undefined:ls('ucebna-lbvs')==='1'});cloudLast=j;cloudUI('on');if(sv_&&sv_.rst&&sv_.rst>+(ls('ucebna-rst')||0))rstLocal(sv_.rst)}
   catch(e){if(e.auth)logout(true);else{cloudUI('err');cloudPush(60000)}}cloudBusy=false}
 /* body z dřívějších verzí (žebříček na serveru) doplní místní pokrok */
 function applyPrev(prev){return false;let ch=false;(Array.isArray(prev)?prev:[]).forEach(x=>{const c=COURSES.find(k=>k.id===x.course);if(!c)return;
@@ -2456,9 +2456,9 @@ async function boardLoad(){const box=$('lbin');if(!box)return;const a=auth();
   box.innerHTML='<p class="tip">Načítám žebříček…</p>';
   try{await cloudSave();const b=await api('board',{grp:lbGrp,course:'',scope:lbScope,nick:a.nick});if(!$('lbin'))return;
     const sc=lbScope==='week'?'tento týden':'celkově';let rv='';
-    if(b.me){rv=b.above?`<div class="rival">Jsi <b>${b.me.rank}.</b> z ${b.total} (${sc}). Před tebou je <b>${esc(b.above.nick)}</b> – chybí ti <b>${fmtN(b.above.pts-b.me.pts+1)} b</b>, to je asi ${Math.max(1,Math.ceil((b.above.pts-b.me.pts+1)/10))} správných ABCD.${b.below?`<br><span class="tip">Za tebou: ${esc(b.below.nick)}, náskok ${fmtN(b.me.pts-b.below.pts)} b</span>`:''}<span class="xbar"><i style="width:${Math.max(4,Math.min(100,Math.round(b.me.pts/(b.above.pts+1)*100)))}%"></i></span></div>`
-      :`<div class="rival">👑 <b>Vedeš!</b> (${sc})${b.below?` Náskok před ${esc(b.below.nick)}: <b>${fmtN(b.me.pts-b.below.pts)} b</b>.`:''}</div>`}
-    else rv=`<div class="rival">${lbScope==='week'?'Tento týden ještě nemáš body – stačí jedna správná odpověď a jsi tam.':'Zatím tu nejsi – nasbírej první body.'}</div>`;
+    if(b.me){rv=b.above?`<div class="rival">Jsi <b>${b.me.rank}.</b> z ${b.total} (${sc}). Před tebou je <b>${esc(b.above.nick)}</b> – chybí ti <b>${fmtN(b.above.pts-b.me.pts+1)} aura</b>.${b.below?`<br><span class="tip">Za tebou: ${esc(b.below.nick)}, náskok ${fmtN(b.me.pts-b.below.pts)} aura</span>`:''}<span class="xbar"><i style="width:${Math.max(4,Math.min(100,Math.round(b.me.pts/(b.above.pts+1)*100)))}%"></i></span></div>`
+      :`<div class="rival">👑 <b>Vedeš!</b> (${sc})${b.below?` Náskok před ${esc(b.below.nick)}: <b>${fmtN(b.me.pts-b.below.pts)} aura</b>.`:''}</div>`}
+    else rv=`<div class="rival">${lbScope==='week'?'Tento týden ještě nemáš auru – dokonči lekci a jsi tam.':'Zatím tu nejsi – získej první auru.'}</div>`;
     const rows=b.top.slice(0,10).map((x,i)=>`<div class="lbrow${x.nick.toLowerCase()===a.nick.toLowerCase()?' me':''}"><span class="lbrk r${i+1}">${i+1}</span><span class="lbnm">${esc(x.nick)}<small>úroveň ${x.lvl} · série ${x.streak}</small></span><b>${fmtN(x.pts)}</b></div>`).join('');
     const meRow=b.me&&b.me.rank>10?`<div class="lbrow me"><span class="lbrk">${b.me.rank}</span><span class="lbnm">${esc(b.me.nick)}<small>tvoje místo</small></span><b>${fmtN(b.me.pts)}</b></div>`:'';
     box.innerHTML=`<div class="lbtabs"><button class="${lbScope==='week'?'on':''}" data-lbs="week">Tento týden</button><button class="${lbScope==='all'?'on':''}" data-lbs="all">Celkově</button></div>
@@ -2600,7 +2600,7 @@ function pisStart(){const ex=C.D.EXAM;$('gdesc').textContent=`${ex.mc} otázek z
   runQuiz($('gamev'),pisItems(ex.mc),{label:'Písemka nanečisto',pis:1,secs:1800,again:()=>startGame('pis')});Z.wrong=[]}
 function pisEnd(v){const ex=C.D.EXAM,n=Z.items.length,ok=Z.ok,sc=Math.round(ok*ex.mc/Math.max(1,n));const band=ex.bands.find(b=>sc>=b[0]);const pass=sc>=ex.pass;
   const miss=Z.items.slice(Z.done).length;
-  if(!Z.saved){Z.saved=1;S.pis=(S.pis||[]).concat([sc]).slice(-20);if(sc>=27)flag('exam80');award(ok,null);save()}
+  if(!Z.saved){Z.saved=1;S.pis=(S.pis||[]).concat([sc]).slice(-20);if(sc>=27){flag('exam80');auraAdd(20,'ex:'+isoWeek(now))}award(ok,null);save()}
   v.innerHTML=`<div class="quiz"><div class="qm"><span>Písemka nanečisto</span></div><div class="big">${ok} / ${n}</div>
   <p class="pisv ${pass?'ok':'bad'}"><b>${pass?'Postoupil bys k ústní části.':`Na postup potřebuješ aspoň ${ex.pass} bodů.`}</b> Orientačně: ${esc(band?band[1]:'')}.${miss?` (${miss} ${otazek(miss)} jsi nestihl.)`:''}</p>
   ${Z.wrong.length?`<details class="pisw" open><summary>Chyby (${Z.wrong.length}) – projdi si je</summary>${Z.wrong.map(([it,sel])=>`<div class="pwi"><small>${esc(T[it.t]||'')}</small><b>${esc(it.q)}</b><p>Tvoje: <s>${esc(sel.map(i=>it.o[i]).join(', '))}</s></p><p>Správně: <b>${esc([...it.c].map(i=>it.o[i]).join(', '))}</b>${it.e?' – '+esc(it.e):''}</p></div>`).join('')}</details>`:'<p>Bez chyby. Paráda!</p>'}
@@ -2796,7 +2796,7 @@ function renderQ(){
   $('eval').onclick=()=>evalQ(q,false);$('idk').onclick=()=>evalQ(q,true);$('skip').onclick=()=>{qi++;list();renderQ()};
   if($('hint'))$('hint').onclick=()=>{$('hintb').innerHTML=`<div class="hint">${q[4].map(k=>`<i>${esc(k[0])}</i>`).join('')}</div>`;$('hint').remove()};
 }
-function examDone(){const v=Math.round(exam.reduce((x,y)=>x+y,0)/exam.length);S.ex.push(v);if(v>=80)flag('exam80');setTimeout(()=>award(Math.round(v/20),null),50)}
+function examDone(){const v=Math.round(exam.reduce((x,y)=>x+y,0)/exam.length);S.ex.push(v);if(v>=80){flag('exam80');auraAdd(20,'ex:'+isoWeek(now))}setTimeout(()=>award(Math.round(v/20),null),50)}
 function evalQ(q,idk){
   const a=norm($('ans').value);const hits=idk?q[4].map(()=>false):q[4].map(k=>new RegExp(k[1]).test(a));const n=hits.filter(Boolean).length;const pct=Math.round(n/q[4].length*100);
   ['eval','idk','skip','hint'].forEach(id=>{const b=$(id);if(b){b.disabled=true;b.style.opacity=.4}});
@@ -3900,7 +3900,7 @@ boardLoad=async function(){const box=$('lbin');if(!box)return;const a=auth();
       if(!L.on)body='<p class="tip">Žebříčky máš vypnuté.</p>';
       else{const n=L.list.length;body=`<div class="lghead"><span class="lgm">${LGI[L.tier]}</span><div><b>${esc(L.name)} liga</b><small>Do konce týdne ${L.daysLeft} ${daysWord(L.daysLeft)} · ${L.up?'nejlepší 3 postoupí':'nejvyšší liga'}${L.down?' · poslední 3 sestoupí':''}</small></div></div>
         <div class="lblist">${L.list.map((x,i)=>`<div class="lbrow${x.nick.toLowerCase()===me?' me':''}${L.up&&i<L.up&&x.pts>0?' up':''}${L.down&&i>=n-L.down?' down':''}"><span class="lbrk r${i+1}">${i+1}</span><span class="lbnm">${esc(x.nick)}</span>${lbFl(x.streak)}<b>${fmtN(x.pts)}</b></div>`).join('')||'<p class="tip" style="text-align:center;padding:10px">Tento týden tu ještě nikdo nemá body.</p>'}</div>
-        <p class="tip" style="margin:6px 0 0">Liga se počítá z bodů za tento týden. V pondělí nejlepší 3 postoupí o ligu výš (${LGI.join(' → ')}), poslední 3 sestoupí.</p>`}}
+        <p class="tip" style="margin:6px 0 0">Liga se počítá z aury získané tento týden. V pondělí nejlepší 3 postoupí o ligu výš (${LGI.join(' → ')}), poslední 3 sestoupí.</p>`}}
     else{const ids=lbSubj&&sj[lbSubj]?sj[lbSubj].ids.join(','):'';const b=await api('board2',{grp:lbGrp,courses:ids,scope:lbTab,nick:a.nick});if(!$('lbin'))return;
       const mine=b.me&&b.me.rank>30?`<div class="lbrow me"><span class="lbrk">${b.me.rank}</span><span class="lbnm">${esc(b.me.nick)}</span>${lbFl(b.me.streak)}<b>${fmtN(b.me.pts)}</b></div>`:'';
       body=`<div class="lblist">${b.top.map(x=>`<div class="lbrow${x.nick.toLowerCase()===me?' me':''}"><span class="lbrk r${x.rank}">${x.rank}</span><span class="lbnm">${esc(x.nick)}<small>úroveň ${x.lvl}</small></span>${lbFl(x.streak)}<b>${fmtN(x.pts)}</b></div>`).join('')||'<p class="tip" style="text-align:center;padding:10px">Zatím tu nikdo nemá body.</p>'}${mine}</div>
@@ -3917,7 +3917,7 @@ async function lgUI(){const el=$('lgw');if(!el)return;const a=auth();if(!C||!a||
   if(!L){try{L=await api('league',{grp:g,nick:a.nick});LGC[g]={t:Date.now(),L}}catch(e){el.hidden=true;return}}
   if(!C||C.grp!==g)return;if(!L.on||!L.me&&!L.list.length){el.hidden=true;return}
   const m=L.me,ab=m&&m.rank>1?L.list[m.rank-2]:null;
-  el.innerHTML=`<span class="lgm">${LGI[L.tier]}</span><div><small>${esc(L.name)} liga · zbývá ${L.daysLeft} ${daysWord(L.daysLeft)}</small><b>${m?`Jsi ${m.rank}. z ${L.list.length}`:'Tento týden ještě nemáš body'}</b><span>${m?(ab?`Před tebou je ${esc(ab.nick)} – chybí ti ${fmtN(ab.pts-m.pts+1)} b`:'Vedeš! 👑'):'Stačí jedna správná odpověď a jsi tam.'}${L.up&&m&&m.rank<=L.up&&m.pts>0?' · teď bys postoupil':''}</span></div><span class="go">Žebříčky →</span>`;el.hidden=false}
+  el.innerHTML=`<span class="lgm">${LGI[L.tier]}</span><div><small>${esc(L.name)} liga · zbývá ${L.daysLeft} ${daysWord(L.daysLeft)}</small><b>${m?`Jsi ${m.rank}. z ${L.list.length}`:'Tento týden ještě nemáš auru'}</b><span>${m?(ab?`Před tebou je ${esc(ab.nick)} – chybí ti ${fmtN(ab.pts-m.pts+1)} aura`:'Vedeš! 👑'):'Dokonči dnešní lekci a jsi tam.'}${L.up&&m&&m.rank<=L.up&&m.pts>0?' · teď bys postoupil':''}</span></div><span class="go">Žebříčky →</span>`;el.hidden=false}
 {const _s=stats;stats=function(){_s();lgUI()}}
 {const _po=pOpen;pOpen=function(){_po();return;const s=document.createElement('div');s.className='pmsec';
   s.innerHTML=`<h3>Žebříčky na vysoké</h3><p style="margin:0 0 10px">${lbvsOn()?'Zapnuté – vidíš spolužáky a oni tebe.':'Vypnuté – nejsi vidět a žebříčky se ti nezobrazují.'}</p><button class="pill ghost" data-lbvs="${lbvsOn()?0:1}">${lbvsOn()?'Vypnout':'Zapnout'} žebříčky</button>`;
@@ -3974,14 +3974,14 @@ const dRes=(d,me)=>d.win==='='?'tie':d.win.toLowerCase()===me?'w':'l';
 const cOf=id=>COURSES.find(c=>c.id===id);
 const cLbl=c=>c?`${c.subjName} – ${c.title}`:'Smazaný kurz';
 function awardTo(cid,n){if(!n)return;if(C&&C.id===cid){award(n,null,true);return}const c=cOf(cid);if(!c)return;
-  const o=loadS(c.key);o.xp=o.xp||{};o.xp[todayS]=(o.xp[todayS]||0)+n;o.u=Date.now();try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}xpUI();cloudPush(3000)}
+  const o=loadS(c.key);o.sg=o.sg||{};o.sg[todayS]=(o.sg[todayS]||0)+n;o.u=Date.now();try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}xpUI();cloudPush(3000)}
 /* načtení schránky, vyzvednutí odměn, odznak v liště */
 async function dLoad(force){const a=auth();if(!a){DB=null;dBadge();return null}
   if(!force&&DB&&Date.now()-DB.t<60000)return DB;if(dLoading)return dLoading;
   dLoading=(async()=>{try{const r=await api('duelInbox',{nick:a.nick,token:a.token});DB={t:Date.now(),duels:r.duels||[],week:r.week||{}};
       const me=a.nick.toLowerCase();if(dSeen()==null)ls('ucebna-dseen',JSON.stringify(DB.duels.filter(d=>d.p2).map(d=>d.id)));
       for(const d of DB.duels){const m=dMine(d,me);if(d.p2&&m[2]>0&&!m[3]){try{const c=await api('duelClaim',{nick:a.nick,token:a.token,id:d.id});
-        if(c.pts>0){awardTo(c.course,c.pts);toast(ico('medal','ti'),`Souboj · ${dOpp(d,me)}: ${d.win==='='?'remíza':'výhra'} +${c.pts} b`,'Body se počítají i do ligy.')}
+        if(c.pts>0){awardTo(c.course,c.pts);toast(ico('medal','ti'),`Souboj · ${dOpp(d,me)}: ${d.win==='='?'remíza':'výhra'} +${c.pts} σ`,'Utratíš je v Albu za samolepky.')}
         if(d.p1.toLowerCase()===me)d.c1=true;else d.c2=true}catch(e){}}}}
     catch(e){if(e.auth)logout(true)}dLoading=null;dBadge();return DB})();return dLoading}
 function dCounts(){if(!DB||!auth())return{inc:[],res:[]};const me=auth().nick.toLowerCase(),seen=dSeen()||[];
@@ -4095,7 +4095,7 @@ const MVT=(()=>{const D=MEVG;let view='home',cur=null,ans=new Set(),checked=fals
     const res=MZ.items.map((u,k)=>u.o.filter((o,j)=>MZ.ans[k].has(j)===o.ok).length),full=res.filter(x=>x===5).length,stm=res.reduce((a,b)=>a+b,0),secs=Math.round((MZS*1000-(MZ.end-Date.now()))/1000);
     const m=st();m.z={last:full,best:Math.max(full,(m.z&&m.z.best)||0),n:((m.z&&m.z.n)||0)+1,at:Date.now()};
     MZ.items.forEach((u,k)=>{const x=tp(u.id);x.n++;if(res[k]===5){x.ok++;x.st++}else x.st=0});save();
-    if(full)award(2*full,null);
+    if(full>=8)auraAdd(20,'mz:'+isoWeek(now));if(full)award(2*full,null);
     host().innerHTML=`<div class="mvtop"><button class="rep" data-mx="home">‹ Typy úloh</button><span class="mvname">Zápočet nanečisto – výsledek</span></div>
       <div class="mvscore"><div><b>${full}/10</b><small>úloh celých správně</small></div><div><b>${stm}/50</b><small>tvrzení správně</small></div><div><b>${Math.floor(Math.min(secs,MZS)/60)}:${String(Math.min(secs,MZS)%60).padStart(2,'0')}</b><small>čas</small></div></div>
       <div class="mvlist">${MZ.items.map((u,k)=>`<details class="mvrow ${res[k]===5?'ok':'no'}"><summary><b>${k+1}. ${esc(name(u.id))}</b><span>${res[k]===5?'✓ celá správně':res[k]+'/5'}</span></summary>${u.text.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="mvopts">${optsHTML(u,MZ.ans[k],true)}</div><div class="mvsteps"><ol>${u.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></details>`).join('')}</div>
@@ -4646,8 +4646,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-zgo]');if(
 
 /* ===== v19: napojení na novou správu – oznámení pro třídu, skutečné vynulování bodů, odkaz na otázku ===== */
 {const _a=applySnap;applySnap=function(R){try{const rst=+(R&&R.prof&&R.prof.rst||0);if(rst>+(ls('ucebna-rst')||0)){
-  COURSES.forEach(c=>{const cur=C&&c.id===C.id,o=cur?S:loadS(c.key);if((o.pts&&Object.keys(o.pts).length)||(o.xp&&Object.keys(o.xp).length)){o.pts={};o.xp={};o.u=Date.now();if(!cur){try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}}}});
-  if(C)save(true);ls('ucebna-rst',String(rst))}}catch(e){}_a(R);try{xpUI()}catch(e){}}}
+  COURSES.forEach(c=>{const cur=C&&c.id===C.id,o=cur?S:loadS(c.key);if(1){o.pts={};o.xp={};o.au={};o.sg={};o.ak={};o.u=Date.now();if(!cur){try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}}}});
+  if(C)save(true);ls('ucebna-sgx','{}');ls('ucebna-sp3','0');Object.values(R.courses||{}).forEach(x=>{if(x){x.pts={};x.xp={};x.au={};x.sg={};x.ak={}}});if(R.prof){R.prof.sgx='{}';R.prof.sp3=0}ls('ucebna-rst',String(rst))}}catch(e){}_a(R);try{xpUI()}catch(e){}}}
 {const u=new URLSearchParams(location.search),k=u.get('kurz'),h=u.get('hledat');if(k&&h){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
   setTimeout(()=>{const c=COURSES.find(x=>x.id===k);if(!c||!myG().includes(c.grp))return;openCourse(c.id);sin='uceni';$('q').value=h;qtext=h;filt='all';setMode('read');showTab('uceni',true)},1500)}}
 
@@ -4662,9 +4662,9 @@ function rxPick(k,big){const D=window.STKD&&window.STKD[k];if(!D)return'';const 
     b=RX.bag[bk]=ks.sort(()=>Math.random()-.5);if(b[b.length-1]===RX.prev)b.reverse()}
   const id=b.pop();RX.prev=id;return id}
 /* sbírka: samolepka se do sbírky přidá, když ti poprvé vyskočí */
-const stkHave=()=>{try{return new Set(JSON.parse(ls('ucebna-stk')||'[]'))}catch(e){return new Set()}};
+const stkHave=()=>{try{return new Set(JSON.parse(ls('ucebna-stk3')||'[]'))}catch(e){return new Set()}};
 const stkTotal=()=>window.STKD?Object.keys(STKD.p).length+Object.keys(STKD.n).length:21;
-function stkGet(id){const h=stkHave();if(h.has(id))return false;h.add(id);ls('ucebna-stk',JSON.stringify([...h]));try{saveProfile()}catch(e){}return true}
+function stkGet(id){const h=stkHave();if(h.has(id))return false;h.add(id);ls('ucebna-stk3',JSON.stringify([...h]));try{saveProfile()}catch(e){}return true}
 /* k: 'p' pozitivní / 'n' negativní, big: velký moment (zobrazí se vždy, i v režimu „jen velké“) */
 function react(k,big,force){const m=rxMode();if(!force&&(m==='off'||(m==='jem'&&!big)))return;const t=Date.now();
   if(!force&&t-RX.t0<3000)return;if(!big&&t-RX.last<6000)return;
@@ -4731,11 +4731,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:30,t:'Nová sezóna! Aura ti posouvá level a pořadí, za σ si v Albu kupuješ samolepky a zmražení série. Vyber si 6 samolepek zdarma.'};const NEWS_29={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
-{const _a=applySnap;applySnap=function(R){try{const r=R&&R.prof&&R.prof.stk;if(r){const h=stkHave();JSON.parse(r).forEach(x=>h.add(x));ls('ucebna-stk',JSON.stringify([...h]))}}catch(e){}return _a.apply(this,arguments)}}
+{const _a=applySnap;applySnap=function(R){try{const r=R&&R.prof&&R.prof.stk3;if(r){const h=stkHave();JSON.parse(r).forEach(x=>h.add(x));ls('ucebna-stk3',JSON.stringify([...h]))}}catch(e){}return _a.apply(this,arguments)}}
 function stkAlbum(){const D=window.STKD;if(!D){toast(ico('star','ti'),'Samolepky se ještě načítají','Zkus to za chvilku.');return}
   const h=stkHave(),n=[...h].filter(x=>D.p[x]||D.n[x]).length;let d=$('stkDlg');
   if(!d){d=document.createElement('dialog');d.id='stkDlg';d.className='okdlg stkdlg';document.body.appendChild(d)}
@@ -4797,7 +4797,7 @@ function tState(k){const qs=tQs(k),mc=(S.mc||{})[k]||[0,0];
   return qs.some(q=>q[0] in S.r)||mc[1]>0||(S.lr&&S.lr[k])?'learn':'new'}
 function tPct2(k){const qs=tQs(k);if(qs.length)return Math.round(qs.filter(q=>S.r[q[0]]===2).length/qs.length*100);const mc=(S.mc||{})[k]||[0,0];return mc[1]?Math.round(mc[0]/mc[1]*100):0}
 function tuCheck(silent){if(!C)return;S.tu=S.tu||{};let ch=0;Object.keys(T).forEach(k=>{if(!S.tu[k]&&tState(k)==='ok'){S.tu[k]=todayS;ch=1;
-  if(!silent){setTimeout(()=>{award(25,null);toast(ico('check','ti'),'Okruh zvládnutý: '+T[k],'+25 b. Umíš ho – v opakování se ti ještě občas vrátí.');react('p',true)},600)}}});if(ch)save()}
+  if(!silent){setTimeout(()=>{auraAdd(25,'tu:'+k);toast(ico('check','ti'),'Okruh zvládnutý: '+T[k],'+25 b. Umíš ho – v opakování se ti ještě občas vrátí.');react('p',true)},600)}}});if(ch)save()}
 /* ---------- plán lekce podle termínu ---------- */
 function lesDays(){if(!C||noT(C,S))return null;const t=testOf(C,S);if(t<todayS)return null;return Math.round((pD(t)-t0)/864e5)}
 function lesPlan(skip){const ks=Object.keys(T),left=ks.filter(k=>tState(k)!=='ok'&&!(skip||[]).includes(k)),dl=lesDays();
@@ -4840,9 +4840,9 @@ function lesRender(){const L=lesToday(),h=$('dn22');if(!L||!h){lesClose();return
   h.innerHTML=`<div class="les">${top}${body}</div>`;
   if(st.k==='abcd'){const t=st.t,hand=MC.filter(m=>m[0]===t).map(mkHand),auto=F.filter(f=>FT[f[0]]===t).map(mkAuto);const nn=st.n||5,items=shuffle(hand).slice(0,nn);if(items.length<nn)items.push(...shuffle(auto).slice(0,nn-items.length));
     runQuiz($('lsquiz'),items,{label:'Procvič · '+T[t],endHtml:p=>`<button class="pill" data-lnext>Dál →</button>${p<60?'<button class="pill ghost" data-lagain>Ještě jednou</button>':''}`})}
-  if(st.k==='end'&&!L.done){L.done=1;save();setTimeout(()=>{award(10,null);react('p',true);tuCheck()},300)}}
+  if(st.k==='end'&&!L.done){L.done=1;save();setTimeout(()=>{auraAdd(10,'les:'+todayS);award(5,null,true);react('p',true);tuCheck()},300)}}
 function lesEndHTML(L){const got=Math.max(0,totalXP()-(L.x0||0)),p=lesPlan(),tops=[...new Set(L.steps.filter(s=>s.t).map(s=>s.t))];
-  return `<div class="lscard lsend"><div class="lsok">✓</div><h3>${L.one?'Okruh máš projitý':'Hotovo na dnes'}</h3><p class="lspts">+${fmtN(got+(L.done?0:10))} b</p>
+  return `<div class="lscard lsend"><div class="lsok">✓</div><h3>${L.one?'Okruh máš projitý':'Hotovo na dnes'}</h3><p class="lspts">+${fmtN(got+(L.done?0:10))} ${ICA(20)} aura</p>
     ${tops.length?`<ul class="lstops">${tops.map(t=>`<li><b>${esc(T[t])}</b><span class="tst ${tState(t)}">${TST[tState(t)]}</span></li>`).join('')}</ul>`:''}
     <p class="tip">${tState(tops[0]||'')==='ok'?'':'„Umím“ se okruhu započítá, až to zvládneš znovu i jiný den – proto se ti vrátí v opakování. '}${p.topics.length?`Příště: <b>${esc(T[p.topics[0]])}</b>.`:'Všechny okruhy máš rozjeté – dál jen opakování.'}</p></div>
     <div class="lsact"><button class="pill" data-lclose>Zpět na Dnes</button>${p.topics.length?'<button class="pill ghost" data-lmore>Ještě jeden okruh</button>':''}</div>`}
@@ -5400,10 +5400,10 @@ const AMI={prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.
   msg:'<path d="M4 5h16v11H8l-4 4z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'};
 const amI=k=>`<svg viewBox="0 0 24 24">${AMI[k]}</svg>`;
 amOpen=function(){const a=auth();if(!a){authOpen('login');return}const am=$('am'),t=totalXP();
-  am.innerHTML=`<div class="amh"><span class="av big" style="background:${avColor(a.nick)}">${esc(a.nick[0].toUpperCase())}</span><div><b>${esc(a.nick)}</b><small>úroveň ${lvl(t).L} · ${fmtN(t)} b · série ${streakNow()}</small></div></div>
+  am.innerHTML=`<div class="amh">${avBig(a.nick)}<div><b>${esc(a.nick)}</b><small>úroveň ${lvl(t).L} · ${fmtN(t)} aura · série ${streakNow()}</small></div></div>
   <button data-prof>${amI('prof')}Profil a nastavení</button>
-  <button data-xp>${amI('xp')}Body a žebříček</button>
-  <button data-stkalb>${amI('stk')}Sbírka samolepek<span class="amcnt">${stkHave().size}/${stkTotal()}</span></button>
+  <button data-xp>${amI('xp')}Aura a žebříček</button>
+  <button data-album>${amI('stk')}Album<span class="amcnt">${fmtN(wallet())} σ</span></button>
   <button data-msgs>${amI('msg')}Zprávy a hlášení${msgs.unread?`<span class="mbadge">${msgs.unread}</span>`:''}</button>
   <button data-help class="am-m">${amI('help')}Návod</button>
   <button data-logout>${amI('out')}Odhlásit se</button>`;am.hidden=false};
@@ -5411,13 +5411,14 @@ amOpen=function(){const a=auth();if(!a){authOpen('login');return}const am=$('am'
 let pEdit=false;
 const seg=(attr,cur,opts)=>`<div class="trseg pfseg" role="group">${opts.map(([k,l])=>`<button type="button" data-${attr}="${k}" class="${cur===k?'on':''}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
 pOpen=function(){const a=auth();if(!a){authOpen('login');return}const o=oslGet(),mg=myG();
-  $('pmbody').innerHTML=`<div class="pfh"><span class="av big" style="background:${avColor(a.nick)}">${esc(a.nick[0].toUpperCase())}</span><div><h2 id="pmt">${esc(a.nick)}</h2><small class="pfsync ${cloudSt==='err'?'err':'on'}"><i></i>${cloudSt==='err'?'Cloud teď neodpovídá – ukládám v zařízení':'Pokrok se ukládá k účtu'}</small></div></div>
+  $('pmbody').innerHTML=`<div class="pfh">${avBig(a.nick)}<div><h2 id="pmt">${esc(a.nick)}</h2><small class="pfsync ${cloudSt==='err'?'err':'on'}"><i></i>${cloudSt==='err'?'Cloud teď neodpovídá – ukládám v zařízení':'Pokrok se ukládá k účtu'}</small></div></div>
   <div class="pmsec"><h3>Jak ti máme říkat</h3>${o&&o.v&&!pEdit?`<p class="pfsum">Oslovujeme tě <b>${esc(o.v)}</b>${o.r?` · „${o.r==='f'?'učila':'učil'} jsem se“`:''}<button class="rep" data-osledit>Změnit</button></p>`:`<p class="tip pftip">Podle těchhle dvou vět tě Učebna bude správně oslovovat.</p>${oslForm()}`}</div>
   <div class="pmsec" id="pmschools"><h3>Moje školy</h3><div class="pchips">${mg.length?GROUPS.filter(g=>mg.includes(g.id)).map(g=>`<span class="gchip">${esc(g.name)}<button class="gx" data-hideg="${g.id}" aria-label="Odebrat školu ${esc(g.name)}" title="Odebrat">×</button></span>`).join(''):'<span>Zatím žádná</span>'}</div>${codeBox(false)}</div>
   <div class="pmsec"><h3>Vzhled</h3>
    <div class="pfrow"><span>Režim</span>${seg('pth',th,[['light','Světlý'],['dark','Tmavý'],['auto','Podle systému']])}</div>
    <div class="pfrow"><span>Samolepky při učení</span>${seg('prx',rxMode(),[['br','Vždy'],['jem','Jen za úspěchy'],['off','Vypnuté']])}</div>
-   <div class="pfrow"><span>Obrázek v pozdravu</span>${seg('panim',ls('ucebna-anim')==='off'?'off':'on',[['on','Zapnutý'],['off','Vypnutý']])}</div></div>
+   <div class="pfrow"><span>Obrázek v pozdravu</span>${seg('panim',ls('ucebna-anim')==='off'?'off':'on',[['on','Zapnutý'],['off','Vypnutý']])}</div>
+   ${xHTML()}</div>
   <div class="pmsec pmacc"><h3>Účet a zabezpečení</h3>${accBox()}
    <details class="pfadv"><summary>Ruční záloha pokroku</summary><p class="tip">Pokrok se ukládá k účtu sám. Ruční záloha se hodí jen tehdy, když chceš mít kopii i mimo Učebnu.</p><button class="pill ghost" data-backup>Zálohovat nebo obnovit</button></details></div>`;
   accMail();if(!$('pm').hidden)return;lastFocus=document.activeElement;$('pm').hidden=false;setTimeout(()=>{const f=$('pmclose');if(f)f.focus({preventScroll:true})},60)};
@@ -5504,11 +5505,10 @@ testsBlock=function(){const items=testItems();if(!items.length)return '';
 const STK_PRICE=id=>RARE.includes(id)?150:40;
 const stkAll=()=>window.STKD?[...Object.keys(STKD.p),...Object.keys(STKD.n)]:[];
 const stkUrl=id=>window.STKD?(STKD.p[id]||STKD.n[id]||''):'';
-const stkSpent=()=>+(ls('ucebna-spent')||0),stkBonus=()=>+(ls('ucebna-bonus')||0);
-const wallet=()=>Math.max(0,Math.round(totalXP()+stkBonus()-stkSpent()));
+const stkSpent=()=>+(ls('ucebna-sp3')||0),stkBonus=()=>0;
+const wallet=()=>Math.max(0,Math.round(sgTotal()-stkSpent()));
 /* startovní balíček, ať reakce mají z čeho brát */
-function stkStarter(){if(!window.STKD){setTimeout(stkStarter,600);return}if(!auth()||ls('ucebna-stk0'))return;const h=stkHave();
-  if(h.size<5){['p2490','p2491','p2495','n2492','n2493'].forEach(x=>h.add(x));ls('ucebna-stk',JSON.stringify([...h]))}ls('ucebna-stk0','1');try{saveProfile()}catch(e){}}
+function stkStarter(){}
 /* reakce berou jen ze samolepek, které máš */
 rxPick=function(k,big){const D=window.STKD&&window.STKD[k];if(!D)return'';const h=stkHave();let ks=Object.keys(D).filter(x=>h.has(x));if(!ks.length)ks=Object.keys(D).filter(x=>!RARE.includes(x));
   const bk=k+(big?'b':'s')+ks.join('').length;let b=RX.bag[bk];
@@ -5520,49 +5520,35 @@ function stkGive(pool){const h=stkHave(),c=pool.filter(x=>!h.has(x));if(!c.lengt
 /* denní úkoly (3) a týdenní úkol */
 const QD=()=>{try{const o=JSON.parse(ls('ucebna-qd')||'{}');return o&&o.d===todayS?o:{d:todayS}}catch(e){return{d:todayS}}};
 function qInc(k){const o=QD();o[k]=(o[k]||0)+1;ls('ucebna-qd',JSON.stringify(o));qPaint()}
-const QC=()=>{try{return JSON.parse(ls('ucebna-qc')||'{}')||{}}catch(e){return{}}};
+const QC=()=>{try{return JSON.parse(ls('ucebna-qc3')||'{}')||{}}catch(e){return{}}};
 const myCourses=()=>COURSES.filter(c=>myG().includes(c.grp)&&!archOf(c));
 const QPOOL={
   les:{t:'Dokonči dnešní lekci',n:1,v:()=>COURSES.some(c=>{const o=courseS(c);return o.les&&o.les.d===todayS&&o.les.done})?1:0},
   ok10:{t:'Odpověz správně na 10 otázek',n:10,v:()=>QD().ok||0},
   ok25:{t:'Odpověz správně na 25 otázek',n:25,v:()=>QD().ok||0},
   calc3:{t:'Spočítej správně 3 příklady',n:3,v:()=>QD().calc||0,ok:()=>myCourses().some(c=>c.D.MEV||c.D.CALC)},
-  goal:{t:'Splň denní cíl 20 bodů',n:20,v:()=>xpState().today},
-  pts40:{t:'Získej dnes 40 bodů',n:40,v:()=>xpState().today},
+  goal:{t:'Splň denní cíl 20 σ',n:20,v:()=>xpState().today},
+  pts40:{t:'Získej dnes 40 σ',n:40,v:()=>xpState().today},
   two:{t:'Uč se dnes ve dvou kurzech',n:2,v:()=>COURSES.filter(c=>((courseS(c).xp||{})[todayS]||0)>0).length,ok:()=>myCourses().length>=2}};
 function qToday(){const a=auth(),s=todayS+(a?a.nick:'');let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;
   const pick=(arr,k)=>{const L=arr.filter(x=>!QPOOL[x].ok||QPOOL[x].ok());return L[(h>>>k)%L.length]};return['les',pick(['ok10','calc3','goal'],0),pick(['pts40','ok25','two'],5)]}
-function qWeek(){const pm=sumMap('xp'),mm=autoMap(),dow=(t0.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-dow+i);if(dayOk(pm,mm,fD(d)))n++}return{n,of:5,wk:isoWeek(now)}}
+function qWeek(){const pm=sgMap(),mm=autoMap(),dow=(t0.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-dow+i);if(dayOk(pm,mm,fD(d)))n++}return{n,of:5,wk:isoWeek(now)}}
 function qState(){const qs=qToday().map(k=>{const q=QPOOL[k],v=Math.min(q.n,Math.floor(q.v()||0));return{k,t:q.t,n:q.n,v,ok:v>=q.n}}),c=QC(),w=qWeek();
   return{qs,all:qs.every(q=>q.ok),dc:c.d===todayS,w,wok:w.n>=w.of,wc:c.w===w.wk}}
 function qHTML(){if(!auth()||!myG().length)return '';const s=qState(),done=s.qs.filter(q=>q.ok).length;
-  return `<div class="qh"><h3>Dnešní úkoly</h3><span>${s.dc?'samolepka vyzvednutá ✓':`${done} ze 3 · odměna: samolepka`}</span></div>
+  return `<div class="qh"><h3>Dnešní úkoly</h3><span>${s.dc?'odměna vyzvednutá ✓':`${done} ze 3 · odměna +15 ${ICS(14)}`}</span></div>
    <ul class="ql">${s.qs.map(q=>`<li class="${q.ok?'ok':''}"><i aria-hidden="true">${q.ok?'✓':''}</i><span>${esc(q.t)}</span><b>${q.n>1?`${q.v}/${q.n}`:q.ok?'hotovo':''}</b><u style="--p:${Math.round(q.v/q.n*100)}%"></u></li>`).join('')}</ul>
-   ${s.all&&!s.dc?'<button class="pill qclaim" data-qclaim="d">Vyzvednout samolepku</button>':''}
-   <div class="qw${s.wok?' ok':''}"><span><b>Týdenní úkol:</b> uč se aspoň 5 dní v týdnu</span><b>${Math.min(s.w.n,5)}/5</b>${s.wok&&!s.wc?'<button class="pill sm qclaim" data-qclaim="w">Vyzvednout ✦</button>':s.wc?'<em>✦ vyzvednuto</em>':'<em>✦ vzácná</em>'}</div>
-   <button class="alink qshop" data-stkalb>Samolepky a obchod · máš ${fmtN(wallet())} b</button>`}
+   ${s.all&&!s.dc?`<button class="pill qclaim" data-qclaim="d">Vyzvednout +15 ${ICS(16)}</button>`:''}
+   <div class="qw${s.wok?' ok':''}"><span><b>Týdenní úkol:</b> uč se aspoň 5 dní v týdnu</span><b>${Math.min(s.w.n,5)}/5</b>${s.wok&&!s.wc?'<button class="pill sm qclaim" data-qclaim="w">Vyzvednout ★</button>':s.wc?'<em>★ vyzvednuto</em>':'<em>★ legendární samolepka</em>'}</div>
+   <button class="alink qshop" data-album>Album · máš ${fmtN(wallet())} ${ICS(14)}</button>`}
 function qPaint(){const html=qHTML();[['qhome','#kurzy .xpstrip'],['qside','#dside .xpstrip']].forEach(([id,sel])=>{let el=$(id);const anchor=document.querySelector(sel);
     if(!html||!anchor){if(el)el.remove();return}if(!el){el=document.createElement('section');el.id=id;el.className='qcard';el.setAttribute('aria-label','Dnešní úkoly')}if(el.previousElementSibling!==anchor)anchor.after(el);el.innerHTML=html});
-  const s=auth()&&myG().length?qState():null;if(s&&s.all&&!s.dc&&ls('ucebna-qn')!==todayS){ls('ucebna-qn',todayS);toast(ico('star','ti'),'Dnešní úkoly splněné!','Vyzvedni si samolepku – tlačítko najdeš u úkolů.')}}
+  const s=auth()&&myG().length?qState():null;if(s&&s.all&&!s.dc&&ls('ucebna-qn')!==todayS){ls('ucebna-qn',todayS);toast(ico('star','ti'),'Dnešní úkoly splněné!','Vyzvedni si 15 σ – tlačítko najdeš u úkolů.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qclaim]');if(!b)return;const s=qState(),k=b.dataset.qclaim,c=QC();
-  if(k==='d'){if(!s.all||s.dc)return;c.d=todayS;ls('ucebna-qc',JSON.stringify(c));const commons=stkAll().filter(x=>!RARE.includes(x));let id=stkGive(commons);
-    if(id){stkShow(id);toast(ico('star','ti'),'Nová samolepka!',`Za dnešní úkoly. Máš ${stkHave().size} z ${stkAll().length}.`)}else{ls('ucebna-bonus',String(stkBonus()+20));toast(ico('star','ti'),'Máš všechny běžné samolepky','Místo samolepky dostáváš 20 b do obchodu.')}}
-  if(k==='w'){if(!s.wok||s.wc)return;c.w=s.w.wk;ls('ucebna-qc',JSON.stringify(c));let id=stkGive(RARE)||stkGive(stkAll());
-    if(id){stkShow(id);toast(ico('star','ti'),RARE.includes(id)?'Vzácná samolepka! ✦':'Nová samolepka!','Za týdenní úkol. Jen tak dál.')}else{ls('ucebna-bonus',String(stkBonus()+60));toast(ico('star','ti'),'Sbírka je kompletní','Místo samolepky dostáváš 60 b do obchodu.')}}
+  if(k==='d'){if(!s.all||s.dc)return;c.d=todayS;ls('ucebna-qc3',JSON.stringify(c));sgxAdd(15);floatPts(15,b);toast(ico('star','ti'),'+15 σ za dnešní úkoly','Utratíš je v Albu za samolepky.')}
+  if(k==='w'){if(!s.wok||s.wc)return;c.w=s.w.wk;ls('ucebna-qc3',JSON.stringify(c));const id=stkGive(stkOfType('legend'))||stkGive(stkOfType('rare'));
+    if(id){stkShow(id);toast(ico('star','ti'),'Legendární samolepka! ★','Za týdenní úkol. Najdeš ji v Albu.')}else{sgxAdd(60);toast(ico('star','ti'),'+60 σ za týdenní úkol','Legendární samolepky už máš všechny.')}}
   try{saveProfile();cloudPush(800)}catch(er){}qPaint()});
-/* obchod a sbírka v jednom */
-stkAlbum=function(){const D=window.STKD;if(!D){toast(ico('star','ti'),'Samolepky se ještě načítají','Zkus to za chvilku.');return}
-  const h=stkHave(),w=wallet(),all=stkAll(),n=all.filter(x=>h.has(x)).length;let d=$('stkDlg');
-  if(!d){d=document.createElement('dialog');d.id='stkDlg';d.className='okdlg stkdlg';document.body.appendChild(d)}
-  const card=id=>{const own=h.has(id),r=RARE.includes(id),p=STK_PRICE(id);return `<figure class="${own?'own':'no'}${r?' rare':''}"><img src="${D.p[id]||D.n[id]}" alt="">${r?'<i>✦</i>':''}${own?'<figcaption>Máš ✓</figcaption>':`<button class="stkbuy" data-stkbuy="${id}"${w<p?' disabled':''}>${p} b</button>`}</figure>`};
-  d.innerHTML=`<h3>Samolepky</h3><p class="stkn"><b>${n}</b> z ${all.length} · na nákupy máš <b>${fmtN(w)} b</b></p>
-    <p class="tip">Samolepky dostaneš za splněné úkoly, nebo si je koupíš za body. Nákupem o body v úrovni ani v žebříčku nepřijdeš. Které samolepky máš, ty ti pak vyskakují při učení. Vzácné (✦) stojí víc a dostaneš je i za týdenní úkol.${rxMode()==='off'?' <b>Reakce máš teď vypnuté</b> (zapneš je v profilu).':''}</p>
-    <h4>Za úspěchy</h4><div class="stkgrid">${Object.keys(D.p).map(card).join('')}</div><h4>Za chyby</h4><div class="stkgrid">${Object.keys(D.n).map(card).join('')}</div>
-    <div class="okact">${n?'<button class="pill ghost" data-share="album">Sdílet sbírku</button>':''}<button class="pill" data-stkclose>Zavřít</button></div>`;
-  if(!d.open)d.showModal()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-stkbuy]');if(!b||b.disabled)return;const id=b.dataset.stkbuy,p=STK_PRICE(id);
-  if(b.dataset.sure!=='1'){document.querySelectorAll('[data-stkbuy].sure').forEach(x=>{x.dataset.sure='';x.classList.remove('sure');x.textContent=STK_PRICE(x.dataset.stkbuy)+' b'});b.dataset.sure='1';b.classList.add('sure');b.textContent='Koupit?';return}
-  if(wallet()<p||stkHave().has(id))return;ls('ucebna-spent',String(stkSpent()+p));stkGet(id);try{saveProfile();cloudPush(800)}catch(er){}stkAlbum();stkShow(id);qPaint()});
 /* počítadla pro úkoly */
 {const _o=rxOk;rxOk=function(){qInc('ok');return _o.apply(this,arguments)}}
 {const _m=mcCheck;mcCheck=function(){const u=MCX.u,k=u&&MCX.S&&MCX.S.st?MCX.S.st(u.id):null,c0=k?(k.c||0):0,was=MCX.done;const r=_m.apply(this,arguments);if(!was&&MCX.done&&k&&(k.c||0)>c0)qInc('calc');return r}}
@@ -5570,12 +5556,187 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-stkbuy]');
 {const _a=award;award=function(){const r=_a.apply(this,arguments);qPaint();return r}}
 /* synchronizace nákupů a vyzvednutých odměn */
 {const _ap=applyProf;applyProf=function(d){_ap.apply(this,arguments);if(!d)return;
-  if(+d.spent>stkSpent())ls('ucebna-spent',String(+d.spent));if(+d.bonus>stkBonus())ls('ucebna-bonus',String(+d.bonus));
-  if(d.qc){try{const r=JSON.parse(d.qc),l=QC();if((r.d||'')>(l.d||''))l.d=r.d;if((r.w||'')>(l.w||''))l.w=r.w;ls('ucebna-qc',JSON.stringify(l))}catch(e){}}if(d.stk0)ls('ucebna-stk0','1')}}
+  if(+d.sp3>stkSpent())ls('ucebna-sp3',String(+d.sp3));
+  if(d.qc3){try{const r=JSON.parse(d.qc3),l=QC();if((r.d||'')>(l.d||''))l.d=r.d;if((r.w||'')>(l.w||''))l.w=r.w;ls('ucebna-qc3',JSON.stringify(l))}catch(e){}}}}
 /* vykreslení */
 {const _h=home;home=function(){const r=_h.apply(this,arguments);scalPaint();qPaint();return r}}
 {const _s=stats;stats=function(){const r=_s.apply(this,arguments);scalPaint();qPaint();return r}}
-setTimeout(stkStarter,1500);
+
+/* ===== v30: aura (level, liga) a σ (aktivita, obchod), sezóna 3, Album, explicitní samolepky, avatar, zmražení série ===== */
+/* ---------- ikony ---------- */
+const ICA=(s=18)=>`<svg class="ica" width="${s}" height="${s}" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 5C42 17 58 23 58 42A22 22 0 0 1 14 42C14 32 20 26 26 22C26 30 30 34 35 34C35 24 30 15 36 5Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M36 5C42 17 58 23 58 42A22 22 0 0 1 14 42C14 32 20 26 26 22C26 30 30 34 35 34C35 24 30 15 36 5Z" fill="#7F77DD"/><path d="M36 20C39 27 48 31 48 42A12 12 0 0 1 24 42C24 36 28 33 31 31" fill="#AFA9EC"/><path d="M27 43q4-3 8 0M39 43q4-3 8 0M31 51q6 4 11-1" stroke="#3C3489" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#EF9F27"/></svg>`;
+const ICS=(s=18)=>`<svg class="ics" width="${s}" height="${s}" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="27" fill="#fff"/><circle cx="36" cy="38" r="24" fill="#EF9F27"/><circle cx="36" cy="38" r="20" fill="none" stroke="#BA7517" stroke-width="2"/><rect x="21" y="30" width="13" height="8" rx="2" fill="#2C2C2C"/><rect x="38" y="30" width="13" height="8" rx="2" fill="#2C2C2C"/><path d="M34 33h4" stroke="#2C2C2C" stroke-width="2.5"/><path d="M29 47q8 4 14-2" stroke="#633806" stroke-width="3" fill="none" stroke-linecap="round"/><text x="36" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#633806">σ</text></svg>`;
+/* ---------- sezóna 3: body i samolepky od nuly ---------- */
+(function(){if(+(ls('ucebna-season')||0)>=3)return;['ucebna-stk','ucebna-stk0','ucebna-spent','ucebna-bonus','ucebna-qc','ucebna-qn','ucebna-qd','ucebna-badges'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});ls('ucebna-season','3')})();
+/* ---------- σ: mapa po dnech (kurzy + odměny mimo kurz) ---------- */
+const sgxGet=()=>{try{return JSON.parse(ls('ucebna-sgx')||'{}')||{}}catch(e){return{}}};
+function sgxAdd(n){const m=sgxGet();m[todayS]=(m[todayS]||0)+n;ls('ucebna-sgx',JSON.stringify(m));try{saveProfile();cloudPush(1500)}catch(e){}xpUI();if(typeof qPaint==='function')qPaint();albBadge()}
+function sgMap(){const m=sumMap('sg');Object.entries(sgxGet()).forEach(([d,v])=>{m[d]=(m[d]||0)+(+v||0)});return m}
+const sgTotal=()=>Object.values(sgMap()).reduce((a,b)=>a+b,0);
+/* ---------- zmražení série ---------- */
+const FRZ_P=50,FRZ_MAX=2;
+const frz=()=>{try{const o=JSON.parse(ls('ucebna-frz3')||'{}');return{b:+o.b||0,u:Array.isArray(o.u)?o.u:[]}}catch(e){return{b:0,u:[]}}};
+const frzSet=o=>{ls('ucebna-frz3',JSON.stringify(o));try{saveProfile()}catch(e){}};
+const frzLeft=()=>{const f=frz();return Math.max(0,f.b-f.u.length)};
+function frzHas(ds){const f=ls('ucebna-frz3');return !!f&&f.indexOf('"'+ds+'"')>=0}
+function frzDays(){return frz().u}
+function frzCheck(){if(!auth())return;const f=frz(),left=f.b-f.u.length;if(left<=0)return;const pm=sgMap(),mm=autoMap(),ok=ds=>(pm[ds]||0)>=5||(mm[ds]||0)>=600||f.u.includes(ds);
+  const miss=[];let d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-1);while(!ok(fD(d))&&miss.length<=left){miss.push(fD(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}
+  if(miss.length&&miss.length<=left&&ok(fD(d))&&((pm[fD(d)]||0)>0||(mm[fD(d)]||0)>0||f.u.includes(fD(d)))){f.u=f.u.concat(miss);frzSet(f);xpUI();toast(ico('flame','ti'),'Zmražení série tě zachránilo ❄️',miss.length===1?'Včerejšek se počítá, série běží dál.':`${miss.length} vynechané dny se počítají, série běží dál.`)}}
+/* ---------- aura ---------- */
+function floatAura(n,el){try{const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth/2,y=r?r.top:innerHeight/2;
+  const b=document.createElement('div');b.className='fpts fau';b.innerHTML=`+${fmtN(n)} ${ICA(18)} aura`;b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}catch(e){}}
+function auraAdd(n,key,el){if(!C||!n)return false;S.ak=S.ak||{};if(key){if(S.ak[key])return false;S.ak[key]=todayS}S.au=S.au||{};const before=xpState();S.au[todayS]=(S.au[todayS]||0)+n;save();
+  const after=xpState();xpUI();floatAura(n,el);if(after.L>before.L){toast(ICA(28),`Úroveň ${after.L}: ${after.lv.name}!`,'Aura roste – jen tak dál.');try{confetti()}catch(e){}}
+  if(typeof qPaint==='function')qPaint();cloudPush(3000);return true}
+/* otázka poprvé na „Umím“ (dva různé dny) = 2 aura, zvládnutý typ příkladu = 10 aura */
+{const _rc=rConf;rConf=function(id){const was=S.r&&S.r[id]===2,v=_rc.apply(this,arguments);if(v===2&&!was&&C)setTimeout(()=>auraAdd(/^(v|fc)\d/.test(id)?10:2,'q:'+id),120);return v}}
+/* okruh zopakovaný po týdnu a pořád sedí = 5 aura (jednou za týden) */
+{const _sm=srMark;srMark=function(id,r){const res=_sm.apply(this,arguments);try{if(r===2&&C){const q=Q.find(x=>x[0]===id),k=q&&q[1],tu=k&&S.tu&&S.tu[k];if(tu&&(t0-pD(tu))/864e5>=7)auraAdd(5,'rv:'+k+':'+isoWeek(now))}}catch(e){}return res}}
+/* ---------- stav: aura pro level, σ pro denní cíl a sérii ---------- */
+xpState=function(){const am=sumMap('au'),xp=Object.values(am).reduce((a,b)=>a+b,0),lv=lvl(xp),sm=sgMap();return{xp,am,pm:sm,sm,today:sm[todayS]||0,streak:streakNow(),best:streakBest(),goal:(sm[todayS]||0)>=GOAL,f:flags(),topic:false,L:lv.L,lv}};
+xpUI=function(){const s=xpState(),lv=s.lv,pp=(s.xp-lv.from)/(lv.to-lv.from);
+  $('xstreak').textContent=s.streak;$('xlv').textContent=lv.L;$('xpts').innerHTML=`${ICA(16)}${fmtN(s.xp)}`;document.querySelector('.xpchip').classList.toggle('hot',s.streak>0);
+  const dots=Array.from({length:7},(_,i)=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-6+i),ds=fD(d);return `<i class="${(s.sm[ds]||0)>=GOAL?'on':''}${frzHas(ds)?' frz':''}${ds===todayS?' td':''}" title="${DS[d.getDay()]} ${tDate(d)}${frzHas(ds)?' · zmražení série':''}"></i>`}).join('');
+  document.querySelectorAll('.xpstrip').forEach(el=>{el.innerHTML=`<span class="medal">${ring(pp,64,6,'#7F77DD')}<b>${lv.L}</b></span>
+    <span class="xmain"><small>Úroveň ${lv.L}</small><b>${esc(lv.name)}</b><span class="xbar au"><i style="width:${Math.round(pp*100)}%"></i></span><small>${fmtN(s.xp)} / ${fmtN(lv.to)} aura · do další úrovně ${fmtN(lv.to-s.xp)}</small></span>
+    <span class="xday">${ring(s.today/GOAL,52,5,s.today>=GOAL?'#3f7d3a':'#EF9F27')}<b>${fmtN(s.today)}</b><small>dnes ${ICS(12)} / ${GOAL}</small></span>
+    <span class="xstr">${ico('flame','fl'+(s.streak?' on':''))}<span><b>${s.streak}</b> ${s.streak===1?'den':s.streak>1&&s.streak<5?'dny':'dní'} v řadě${frzLeft()?` · ❄️ ${frzLeft()}`:''}<span class="wk">${dots}</span></span></span>`});
+  albBadge()};
+floatPts=function(n,el){try{const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth/2,y=r?r.top:innerHeight/2;
+  const b=document.createElement('div');b.className='fpts fsg';b.innerHTML=`+${fmtN(n)} ${ICS(18)}`;b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}catch(e){}};
+xpOpen=function(){lbGrp=null;const s=xpState(),lv=s.lv,pp=(s.xp-lv.from)/(lv.to-lv.from);
+  const heat=Array.from({length:28},(_,i)=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-27+i),ds=fD(d),v=s.sm[ds]||0,k=v>=GOAL?4:v>=12?3:v>=5?2:v>0?1:0;return `<i class="h${k}${ds===todayS?' td':''}${frzHas(ds)?' frz':''}" title="${tDate(d)}: ${fmtN(v)} σ${frzHas(ds)?' · zmražení':''}"></i>`}).join('');
+  $('xpbody').innerHTML=`<div class="xphead"><span class="medal big">${ring(pp,104,9,'#7F77DD')}<b>${lv.L}</b></span><div><small>Úroveň ${lv.L}</small><h2 id="xpt">${esc(lv.name)}</h2><span class="xbar au"><i style="width:${Math.round(pp*100)}%"></i></span><small>${fmtN(s.xp)} / ${fmtN(lv.to)} aura · další úroveň: ${esc(lvl(lv.to).name)}</small></div></div>
+  <div class="xptiles"><div class="y"><b>${ICA(20)} ${fmtN(s.xp)}</b><small>aura celkem</small></div><div class="p"><b>${fmtN(s.today)} / ${GOAL}</b><small>dnešní cíl v σ</small></div><div class="o"><b>${s.streak}</b><small>série dní</small></div><div class="b"><b>${s.best}</b><small>nejdelší série</small></div></div>
+  <h3>Žebříčky spolužáků</h3><p class="tip" style="margin:-4px 0 10px">Pořadí se počítá podle aury – za to, co opravdu umíš.</p><div id="lbin"></div>
+  <h3>Posledních 28 dní</h3><div class="heat">${heat}</div><p class="tip" style="margin:6px 0 0">Den se do série počítá od 5 σ nebo 10 minut učení. ❄️ = den zachráněný zmražením série (koupíš v Albu).</p>
+  <h3>${ICA(20)} Aura – za to, co umíš</h3><ul class="howpts"><li><b>2</b> otázka poprvé na „Umím“ (dva různé dny)</li><li><b>10</b> dokončená denní lekce</li><li><b>10</b> zvládnutý typ příkladu</li><li><b>25</b> zvládnutý okruh</li><li><b>20</b> test nebo zápočet nanečisto nad 80 % (jednou týdně)</li><li><b>5</b> okruh zopakovaný po týdnu, který pořád sedí</li></ul>
+  <h3>${ICS(20)} σ – za to, co odmakáš</h3><ul class="howpts"><li><b>1–3</b> správná odpověď nebo příklad při procvičování</li><li><b>5</b> dokončená lekce</li><li><b>15</b> všechny dnešní úkoly</li><li><b>10 / 5</b> výhra / remíza v souboji</li></ul><p class="tip" style="margin:4px 0 0">σ utratíš v Albu za samolepky a zmražení série. Utrácení ti z aury ani z pořadí nic nebere.</p>`;
+  boardLoad();lastFocus=document.activeElement;$('xpm').hidden=false};
+/* ---------- katalog samolepek (nastavuje se ve správě) ---------- */
+const DEFCAT={p2490:{t:'free'},p2491:{t:'free'},p2495:{t:'free'},p2498:{t:'free'},p2503:{t:'free'},p2505:{t:'free'},n2492:{t:'free'},n2493:{t:'free'},n2494:{t:'free'},n2497:{t:'free'},n2515:{t:'free'},
+  p2508:{t:'shop'},p2510:{t:'shop'},p2518:{t:'shop'},p2521:{t:'shop'},n2517:{t:'shop'},n2523:{t:'shop'},p2513:{t:'rare'},p2526:{t:'rare'},p2500:{t:'rare'},n2525:{t:'rare'}};
+const CAT_P={free:40,shop:40,rare:150,explicit:60,season:60},CAT_N={free:'Startovní',shop:'Běžné',rare:'Vzácné ✦',legend:'Legendární ★',course:'Za složené kurzy',season:'Sezónní',explicit:'Explicitní 15+'};
+let CAT=(()=>{try{return Object.assign({},DEFCAT,JSON.parse(ls('ucebna-cat')||'{}'))}catch(e){return Object.assign({},DEFCAT)}})();
+async function catLoad(){try{const r=await api('stkcat',{});if(r&&r.cat&&Object.keys(r.cat).length){ls('ucebna-cat',JSON.stringify(r.cat));CAT=Object.assign({},DEFCAT,r.cat);if(!$('album').hidden)albRender();pickCheck()}}catch(e){}}
+const catOf=id=>CAT[id]||{t:'shop'};
+const stkPol=id=>window.STKD&&STKD.n[id]?'n':'p';
+const xOn=()=>ls('ucebna-x15')==='1';
+const mdNow=()=>todayS.slice(5);
+const inSeason=e=>{const f=e.f||'',u=e.u||'',m=mdNow();if(!f||!u)return false;return f<=u?m>=f&&m<=u:m>=f||m<=u};
+function stkPrice(id){const e=catOf(id);if(e.t==='legend'||e.t==='course')return 0;if(e.t==='season'&&!inSeason(e))return 0;if(e.t==='explicit'&&!xOn())return 0;return +e.p||CAT_P[e.t]||40}
+function stkOfType(t){return stkAll().filter(id=>catOf(id).t===t)}
+const stkName=id=>catOf(id).n||'';
+/* RARE = samolepky, které padají jen za velké momenty */
+RARE.length=0;Object.keys(CAT).forEach(id=>{if(['rare','legend'].includes(CAT[id].t))RARE.push(id)});
+/* reakce: jen vlastní, ne vypnuté, explicitní jen se souhlasem */
+const stkOff=()=>{try{return new Set(JSON.parse(ls('ucebna-stkoff')||'[]'))}catch(e){return new Set()}};
+{const _rp=rxPick;rxPick=function(k,big){const D=window.STKD&&STKD[k];if(!D)return'';const h=stkHave(),off=stkOff();
+  const own=Object.keys(D).filter(x=>h.has(x)&&!off.has(x)&&(catOf(x).t!=='explicit'||xOn()));if(!own.length)return'';
+  const bk=k+(big?'b':'s')+own.join('').length;let b=RX.bag[bk];if(!b||!b.length){let L=big?own.concat(own.filter(x=>RARE.includes(x))):own.filter(x=>!RARE.includes(x));if(!L.length)L=own;b=RX.bag[bk]=L.slice().sort(()=>Math.random()-.5);if(b.length>1&&b[b.length-1]===RX.prev)b.reverse()}
+  const id=b.pop();RX.prev=id;return id}}
+/* dokončená sada = bonus 50 σ */
+{const _g=stkGet;stkGet=function(id){const r=_g.apply(this,arguments);if(r){try{const t=catOf(id).t,set=stkAll().filter(x=>catOf(x).t===t),h=stkHave(),done=JSON.parse(ls('ucebna-setb')||'[]');
+  if(set.length>=3&&set.every(x=>h.has(x))&&!done.includes(t)){done.push(t);ls('ucebna-setb',JSON.stringify(done));sgxAdd(50);setTimeout(()=>toast(ico('star','ti'),'Sada kompletní: '+CAT_N[t],'Bonus +50 σ.'),900)}}catch(e){}albBadge()}return r}}
+/* samolepka za složený kurz */
+{const _as=archSet;archSet=function(id,s){const r=_as.apply(this,arguments);if(s==='done'){const ids=stkAll().filter(x=>catOf(x).t==='course'&&catOf(x).c===id&&!stkHave().has(x));if(ids.length){ids.forEach(stkGet);setTimeout(()=>{stkShow(ids[0]);toast(ico('star','ti'),'Samolepka za složený kurz!','Najdeš ji v Albu v sadě Za složené kurzy.')},600)}}return r}}
+/* ---------- avatar ze samolepky ---------- */
+const avOf=()=>{const v=ls('ucebna-av')||'';return v&&stkHave().has(v)&&catOf(v).t!=='explicit'?v:''};
+const AVM={};
+function avBig(nick,cls){const a=auth(),v=a&&nick&&nick.toLowerCase()===a.nick.toLowerCase()?avOf():AVM[String(nick||'').toLowerCase()],u=v&&stkUrl(v);
+  return u?`<span class="av big avs${cls?' '+cls:''}"><img src="${u}" alt=""></span>`:`<span class="av big${cls?' '+cls:''}" style="background:${avColor(nick||'?')}">${esc(String(nick||'?').trim()[0].toUpperCase())}</span>`}
+avatarUI=function(){document.querySelectorAll('[data-amenu]').forEach(b=>{const a=auth(),v=avOf(),u=v&&stkUrl(v);
+  b.innerHTML=a?(u?`<span class="av avs"><img src="${u}" alt=""></span>`:`<span class="av" style="background:${avColor(a.nick)}">${esc(a.nick.trim()[0].toUpperCase())}</span>`):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';b.setAttribute('aria-label',a?'Účet: '+a.nick:'Přihlásit se')})};
+{const _api=api;api=async function(a,d){const r=await _api.apply(this,arguments);try{const take=x=>{if(x&&x.nick)AVM[String(x.nick).toLowerCase()]=x.av||''};if(r){(r.top||[]).forEach(take);(r.list||[]).forEach(take);[r.me,r.above,r.below].forEach(take)}}catch(e){}return r}}
+function avPaint(root){(root||document).querySelectorAll('.lbrow .lbnm').forEach(el=>{if(el.querySelector('.lbav'))return;const nm=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue:'').trim(),a=auth(),v=a&&nm.toLowerCase()===a.nick.toLowerCase()?avOf():AVM[nm.toLowerCase()],u=v&&stkUrl(v);
+  if(u)el.insertAdjacentHTML('afterbegin',`<img class="lbav" src="${u}" alt="">`)})}
+new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.classList.contains('lbrow')||n.querySelector&&n.querySelector('.lbrow')))))avPaint()}).observe(document.body,{childList:true,subtree:true});
+/* ---------- explicitní samolepky (profil, souhlas 15+) ---------- */
+function xHTML(){return `<div class="pfrow"><span>Explicitní samolepky</span>${seg('px',xOn()?'on':'off',[['off','Skryté'],['on','Zobrazit']])}</div><div id="pxc" hidden class="pxc"><label class="achk"><input type="checkbox" id="px15"> <span>Je mi aspoň 15 let a chci vidět i vulgární samolepky. Uvidím je jen já.</span></label><button class="pill sm" id="pxgo">Potvrdit</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#pm [data-px]');if(b){if(b.dataset.px==='off'){ls('ucebna-x15','');saveProfile();pOpen()}else if(!xOn())$('pxc').hidden=false;return}
+  if(e.target.id==='pxgo'){if(!$('px15').checked){$('px15').focus();return}ls('ucebna-x15','1');saveProfile();pOpen();toast(ico('check','ti'),'Explicitní samolepky zapnuté','Najdeš je v Albu. Kdykoli je zase skryješ v profilu.')}});
+/* ---------- výběr 6 samolepek zdarma po startu sezóny ---------- */
+let PICK=null;
+function pickCheck(){if(PICK||!auth()||!myG().length||!window.STKD||ls('ucebna-pick')==='3'||document.querySelector('dialog[open]'))return;const fr=stkOfType('free');if(!fr.length)return;
+  if(fr.some(x=>stkHave().has(x))){ls('ucebna-pick','3');return}pickOpen()}
+function pickOpen(){const fr=stkOfType('free'),P=fr.filter(x=>stkPol(x)==='p'),N=fr.filter(x=>stkPol(x)==='n');PICK={sel:new Set(),np:Math.min(3,P.length),nn:Math.min(3,N.length)};
+  let d=$('pickDlg');if(!d){d=document.createElement('dialog');d.id='pickDlg';d.className='okdlg stkdlg pickdlg';document.body.appendChild(d)}
+  const grid=L=>`<div class="stkgrid">${L.map(id=>`<button type="button" class="pkc" data-pick="${id}" aria-pressed="false"><img src="${stkUrl(id)}" alt=""><i>✓</i></button>`).join('')}</div>`;
+  d.innerHTML=`<h3>Vyber si ${PICK.np+PICK.nn} samolepek zdarma</h3><p class="tip">Nová sezóna začíná. Vyber si ${PICK.np} za úspěchy a ${PICK.nn} za chyby – budou ti vyskakovat při učení. Další získáš za úkoly nebo za ${ICS(14)} v Albu.</p>
+    <h4>Za úspěchy <span id="pkp">0/${PICK.np}</span></h4>${grid(P)}<h4>Za chyby <span id="pkn">0/${PICK.nn}</span></h4>${grid(N)}
+    <div class="okact"><button class="pill" id="pkgo" disabled>Vybrat</button></div>`;
+  d.showModal();d.addEventListener('cancel',ev=>ev.preventDefault(),{once:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b&&PICK){const id=b.dataset.pick,pol=stkPol(id),cnt=pol==='p'?'np':'nn',now_=[...PICK.sel].filter(x=>stkPol(x)===pol).length;
+    if(PICK.sel.has(id))PICK.sel.delete(id);else if(now_<PICK[cnt])PICK.sel.add(id);else return;
+    b.setAttribute('aria-pressed',PICK.sel.has(id));const np=[...PICK.sel].filter(x=>stkPol(x)==='p').length,nn=PICK.sel.size-np;$('pkp').textContent=`${np}/${PICK.np}`;$('pkn').textContent=`${nn}/${PICK.nn}`;$('pkgo').disabled=!(np===PICK.np&&nn===PICK.nn);return}
+  if(e.target.id==='pkgo'&&PICK){[...PICK.sel].forEach(stkGet);ls('ucebna-pick','3');try{saveProfile();cloudPush(800)}catch(er){}$('pickDlg').close();const f=[...PICK.sel][0];PICK=null;stkShow(f);toast(ico('star','ti'),'Samolepky jsou tvoje!','Celou sbírku a obchod najdeš v Albu.');if(!$('album').hidden)albRender()}});
+/* ---------- Album (levý panel) ---------- */
+{const sec=document.createElement('section');sec.id='album';sec.hidden=true;sec.innerHTML='<div class="hello"><h1>Album</h1><p>Samolepky za úkoly, za složené kurzy i za σ. Které máš, ty ti vyskakují při učení.</p></div><div id="albody"></div>';
+  const m=document.querySelector('.main');if(m)m.appendChild(sec);
+  const nav=document.querySelector('.side .hnav');if(nav)nav.insertAdjacentHTML('beforeend','<button data-album aria-current="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>Album<i class="albadge"></i></button>')}
+let albF='all';
+function albBadge(){document.querySelectorAll('.albadge').forEach(b=>{b.innerHTML=auth()?`${fmtN(wallet())}${ICS(13)}`:''})}
+function showAlbum(){if(!auth()){authOpen('login');return}document.body.classList.add('home');document.querySelectorAll('.main>section').forEach(s=>s.hidden=s.id!=='album');
+  document.querySelectorAll('.side .hnav button').forEach(b=>b.setAttribute('aria-current',b.hasAttribute('data-album')?'true':'false'));try{history.replaceState(null,'','#album')}catch(e){}scrollTo({top:0});albRender()}
+stkAlbum=showAlbum;
+document.addEventListener('click',e=>{if(e.target.closest('[data-album]')){e.preventDefault();const dl=document.querySelector('dialog[open]');if(dl)dl.close();showAlbum()}});
+{const _sh=showHome;showHome=function(){document.querySelectorAll('.side [data-album]').forEach(b=>b.setAttribute('aria-current','false'));return _sh.apply(this,arguments)}}
+{const _du=duelsOpen;duelsOpen=function(){document.querySelectorAll('.side [data-album]').forEach(b=>b.setAttribute('aria-current','false'));return _du.apply(this,arguments)}}
+function albCard(id){const h=stkHave(),own=h.has(id),e=catOf(id),p=stkPrice(id),av=avOf()===id;
+  const st=own?`<figcaption>${av?'avatar':'máš ✓'}</figcaption>`:p?`<b class="stkp${wallet()<p?' no':''}">${p} ${ICS(13)}</b>`:`<b class="stkp lock">${e.t==='legend'?'za týdenní úkol':e.t==='course'?'za složení kurzu':e.t==='season'?`${(e.f||'').split('-').reverse().map(Number).join('. ')}.–${(e.u||'').split('-').reverse().map(Number).join('. ')}.`:'nedostupná'}</b>`;
+  return `<button type="button" class="alc ${own?'own':'no'}${RARE.includes(id)?' rare':''}" data-alc="${id}"><img src="${stkUrl(id)}" alt="${esc(stkName(id))}">${st}</button>`}
+function albRender(){const box=$('albody');if(!box)return;const D=window.STKD;if(!D){box.innerHTML='<p class="tip">Samolepky se načítají…</p>';setTimeout(albRender,700);return}
+  const h=stkHave(),w=wallet(),all=stkAll().filter(id=>catOf(id).t!=='explicit'||xOn()),own=all.filter(x=>h.has(x)).length,fl=frzLeft();
+  const flt=id=>albF==='all'||(albF==='own'&&h.has(id))||(albF==='miss'&&!h.has(id))||(albF==='buy'&&!h.has(id)&&stkPrice(id)&&stkPrice(id)<=w);
+  const sets=['free','shop','rare','legend','course','season'].concat(xOn()?['explicit']:[]).map(t=>{const ids=all.filter(x=>catOf(x).t===t);if(!ids.length)return '';const vis=ids.filter(flt).sort((a,b)=>stkPol(a)<stkPol(b)?-1:stkPol(a)>stkPol(b)?1:0);if(!vis.length)return '';
+    return `<section class="alset"><h3>${CAT_N[t]} <small>${ids.filter(x=>h.has(x)).length}/${ids.length}</small></h3>${t==='free'?'<p class="tip">Na začátku sezóny si z nich vybereš 6 zdarma, ostatní si můžeš koupit.</p>':t==='legend'?'<p class="tip">Nedají se koupit – dostaneš je jen za týdenní úkol.</p>':t==='course'?'<p class="tip">Dostaneš je, když u kurzu dáš „Hotovo – mám složeno“.</p>':t==='season'?'<p class="tip">Dají se koupit jen v určitém období roku.</p>':t==='explicit'?'<p class="tip">Vidíš je jen ty. Nikdy se neukážou na sdílecí kartičce ani jako avatar.</p>':''}<div class="algrid">${vis.map(albCard).join('')}</div></section>`}).join('');
+  box.innerHTML=`<div class="alhead"><div class="alw">${ICS(44)}<div><b>${fmtN(w)} σ</b><small>na nákupy · ${own} z ${all.length} samolepek</small></div></div>
+     <div class="alfrz"><div><b>❄️ Zmražení série ${fl}/${FRZ_MAX}</b><small>Zachrání sérii, když jeden den vynecháš. Použije se samo.</small></div><button class="pill sm" data-frzbuy${fl>=FRZ_MAX||w<FRZ_P?' disabled':''}>Koupit za ${FRZ_P} ${ICS(14)}</button></div></div>
+   ${own?'<div class="alshare"><button class="pill ghost sm" data-share="album">Sdílet sbírku</button></div>':''}
+   <div class="alfil" role="group" aria-label="Filtr">${[['all','Vše'],['own','Mám'],['miss','Chybí mi'],['buy','Můžu koupit']].map(([k,l])=>`<button class="${albF===k?'on':''}" data-alf="${k}">${l}</button>`).join('')}</div>
+   ${sets||'<p class="tip">Nic tu není. Zkus jiný filtr.</p>'}`}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-alf]');if(f){albF=f.dataset.alf;albRender();return}
+  const fb=e.target.closest('[data-frzbuy]');if(fb&&!fb.disabled){if(fb.dataset.sure!=='1'){fb.dataset.sure='1';fb.textContent='Opravdu koupit?';return}const o=frz();if(o.b-o.u.length>=FRZ_MAX||wallet()<FRZ_P)return;ls('ucebna-sp3',String(stkSpent()+FRZ_P));o.b++;frzSet(o);cloudPush(800);albRender();xpUI();toast(ico('flame','ti'),'Zmražení série koupené ❄️','Když jeden den vynecháš, série nespadne.');return}
+  const c=e.target.closest('[data-alc]');if(c)albDetail(c.dataset.alc)});
+function albDetail(id){let d=$('alDlg');if(!d){d=document.createElement('dialog');d.id='alDlg';d.className='okdlg aldlg';document.body.appendChild(d)}
+  const h=stkHave(),own=h.has(id),e=catOf(id),p=stkPrice(id),x=e.t==='explicit',off=stkOff().has(id),av=avOf()===id;
+  d.innerHTML=`<div class="aldi${RARE.includes(id)?' rare':''}"><img src="${stkUrl(id)}" alt=""></div><h3>${esc(stkName(id)||'Samolepka')}</h3><p class="tip">${CAT_N[e.t]||''} · ${stkPol(id)==='n'?'vyskakuje za chyby':'vyskakuje za úspěchy'}</p>
+    ${own?`<label class="achk"><input type="checkbox" data-aloff="${id}"${off?'':' checked'}> Vyskakovat při učení</label>${x?'':`<button class="pill ghost" data-alav="${id}">${av?'Zrušit avatar':'Nastavit jako avatar'}</button>`}`
+      :p?`<button class="pill" data-albuy="${id}"${wallet()<p?' disabled':''}>Koupit za ${p} ${ICS(16)}</button>${wallet()<p?`<p class="tip">Chybí ti ${p-wallet()} σ.</p>`:''}`:`<p class="tip">${e.t==='legend'?'Získáš ji za splněný týdenní úkol.':e.t==='course'?'Získáš ji, když u kurzu dáš „Hotovo – mám složeno“.':'Teď se nedá koupit.'}</p>`}
+    <div class="okact"><button class="pill ghost" data-alclose>Zavřít</button></div>`;
+  if(!d.open)d.showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-alclose]')){$('alDlg').close();return}
+  const b=e.target.closest('[data-albuy]');if(b&&!b.disabled){const id=b.dataset.albuy,p=stkPrice(id);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.innerHTML='Opravdu koupit?';return}
+    if(!p||wallet()<p||stkHave().has(id))return;ls('ucebna-sp3',String(stkSpent()+p));stkGet(id);try{saveProfile();cloudPush(800)}catch(er){}albDetail(id);albRender();stkShow(id);if(typeof qPaint==='function')qPaint();return}
+  const v=e.target.closest('[data-alav]');if(v){const id=v.dataset.alav;ls('ucebna-av',avOf()===id?'':id);saveProfile();cloudLast='';cloudPush(500);avatarUI();albDetail(id);albRender();toast(ico('check','ti'),avOf()?'Avatar nastavený':'Avatar zrušený',avOf()?'Spolužáci ho uvidí v žebříčku.':'Zase máš písmenko.');return}});
+document.addEventListener('change',e=>{const o=e.target.closest('[data-aloff]');if(!o)return;const s=stkOff(),id=o.dataset.aloff;o.checked?s.delete(id):s.add(id);ls('ucebna-stkoff',JSON.stringify([...s]));saveProfile()});
+stkForCard=(_f=>function(){const D=window.STKD;if(!D)return'';const h=stkHave(),own=Object.keys(D.p).filter(x=>h.has(x)&&catOf(x).t!=='explicit'),pool=own.length?own:Object.keys(D.p).filter(x=>catOf(x).t!=='explicit');const r=pool.filter(x=>RARE.includes(x)),from=r.length&&Math.random()<.6?r:pool;return D.p[from[Math.floor(Math.random()*from.length)]]})(stkForCard);
+/* profilovka v profilu: výběr ze získaných samolepek */
+{const _po=pOpen;pOpen=function(){const r=_po.apply(this,arguments);const b=$('pmbody');if(!b||!auth())return r;const h=stkHave(),cur=avOf(),own=stkAll().filter(x=>h.has(x)&&catOf(x).t!=='explicit');
+  const sec=document.createElement('div');sec.className='pmsec';sec.id='pmav';
+  sec.innerHTML=`<h3>Profilovka</h3>${own.length?`<p class="tip pftip">Vyber si samolepku – uvidí ji spolužáci v žebříčku a v lize.</p><div class="pavg"><button type="button" class="pav${cur?'':' on'}" data-pav="" aria-pressed="${!cur}" title="Písmenko"><span class="av" style="background:${avColor(auth().nick)}">${esc(auth().nick.trim()[0].toUpperCase())}</span></button>${own.map(id=>`<button type="button" class="pav${cur===id?' on':''}" data-pav="${id}" aria-pressed="${cur===id}" title="${esc(stkName(id)||'Samolepka')}"><img src="${stkUrl(id)}" alt=""></button>`).join('')}</div>`:'<p class="tip pftip">Zatím nemáš žádné samolepky. Získáš je za úkoly nebo za σ v Albu.</p><button class="pill ghost sm" data-album>Otevřít Album</button>'}`;
+  const secs=b.querySelectorAll('.pmsec');if(secs[0])secs[0].after(sec);else b.appendChild(sec);return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('#pm [data-pav]');if(!b)return;const id=b.dataset.pav;ls('ucebna-av',id);try{saveProfile()}catch(er){}cloudLast='';cloudPush(500);avatarUI();
+  document.querySelectorAll('#pm [data-pav]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});const hd=document.querySelector('#pm .pfh .av');if(hd)hd.outerHTML=avBig(auth().nick);
+  if(!$('album').hidden)albRender();toast(ico('check','ti'),id?'Profilovka nastavená':'Zpátky k písmenku',id?'Spolužáci ji uvidí v žebříčku.':'Profilovku si kdykoli vybereš znovu.')});
+/* ---------- synchronizace nových polí profilu ---------- */
+{const _ap=applyProf;applyProf=function(d){_ap.apply(this,arguments);if(!d)return;
+  if(d.sgx){try{const r=JSON.parse(d.sgx),l=sgxGet();Object.entries(r).forEach(([k,v])=>{l[k]=Math.max(+v||0,l[k]||0)});ls('ucebna-sgx',JSON.stringify(l))}catch(e){}}
+  if(d.frz3){try{const r=JSON.parse(d.frz3),l=frz();ls('ucebna-frz3',JSON.stringify({b:Math.max(l.b,+r.b||0),u:[...new Set(l.u.concat(r.u||[]))]}))}catch(e){}}
+  if(d.pick3)ls('ucebna-pick','3');if(d.av&&!ls('ucebna-av'))ls('ucebna-av',String(d.av).slice(0,20));if(d.x15&&ls('ucebna-x15')==null)ls('ucebna-x15','1');
+  if(d.stkoff&&!ls('ucebna-stkoff'))ls('ucebna-stkoff',String(d.stkoff));if(d.setb){try{const l=new Set(JSON.parse(ls('ucebna-setb')||'[]'));JSON.parse(d.setb).forEach(x=>l.add(x));ls('ucebna-setb',JSON.stringify([...l]))}catch(e){}}
+  avatarUI()}}
+/* vynulování bodů ze správy: ze serveru přijde čas resetu */
+function rstLocal(rst){COURSES.forEach(c=>{const cur=C&&c.id===C.id,o=cur?S:loadS(c.key);o.pts={};o.xp={};o.au={};o.sg={};o.ak={};o.u=Date.now();if(!cur){try{localStorage.setItem(c.key,JSON.stringify(o))}catch(e){}}});
+  if(C)save(true);ls('ucebna-sgx','{}');ls('ucebna-sp3','0');ls('ucebna-rst',String(rst));cloudLast='';xpUI();if(typeof qPaint==='function')qPaint();toast(ico('check','ti'),'Body byly vynulované','Správce ti vynuloval auru a σ. Pokrok v učení zůstal.')}
+/* ---------- texty ---------- */
+{const s=document.querySelector('#souboje .hello p');if(s)s.textContent='Vyzvi spolužáka na 10 stejných otázek. Kdo dá víc správně (při shodě rychleji), bere σ.'}
+document.querySelectorAll('.xpchip,.xpstrip').forEach(b=>b.setAttribute('aria-label','Aura, úroveň a série'));
+/* ---------- start ---------- */
+{const _h=home;home=function(){const r=_h.apply(this,arguments);frzCheck();setTimeout(pickCheck,600);return r}}
+{const _s=stats;stats=function(){const r=_s.apply(this,arguments);setTimeout(pickCheck,600);return r}}
+setTimeout(()=>{catLoad();frzCheck();xpUI();albBadge();avatarUI();if(location.hash==='#album'&&auth())showAlbum();setTimeout(pickCheck,1500)},900);
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -6175,6 +6336,55 @@ body.les-away .lsback{display:block}
 .stkbuy{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);background:#fff;color:#111;border:1.5px solid #111;border-radius:99px;font:inherit;font-size:12px;font-weight:800;padding:2px 10px;cursor:pointer;white-space:nowrap}
 .stkbuy.sure{background:#111;color:#fff}.stkbuy:disabled{opacity:.45;cursor:not-allowed}
 .stkdlg .rxs{position:fixed}
+</style>
+
+<style>
+/* v30: aura, σ, Album */
+.ica,.ics{display:inline-block;vertical-align:-3px;flex:none}
+#xpts{display:inline-flex;align-items:center;gap:4px}
+.xbar.au i{background:#7F77DD}
+.fpts.fau{color:#534AB7;display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.fpts.fsg{color:#854F0B;display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.wk i.frz,.heat i.frz{background:#b5d4f4!important;outline:1.5px solid #378ADD}
+.xday small{display:inline-flex;align-items:center;gap:3px}
+.albadge{font-style:normal;margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--mut)}
+.albadge:empty{display:none}
+.side .hnav [data-album]{display:flex;align-items:center}
+.av.avs{background:var(--paper)!important;overflow:hidden;padding:0}.av.avs img{width:100%;height:100%;object-fit:contain;transform:scale(1.15)}
+.lbav{width:26px;height:26px;object-fit:contain;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+/* Album */
+#album .hello p{max-width:60ch}
+.alhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;margin:0 0 16px}
+.alw,.alfrz{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.alw b{display:block;font-size:24px;line-height:1.1}.alw small,.alfrz small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.alfrz{justify-content:space-between;flex-wrap:wrap}.alfrz b{font-size:15px}.alfrz .pill{margin:0;width:auto;display:inline-flex;align-items:center;gap:6px}
+.alfil{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:3px;margin:0 0 6px}
+.alfil button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--mut);padding:7px 14px;border-radius:11px;cursor:pointer}.alfil button.on{background:var(--ink);color:var(--bg)}
+.alset{margin-top:22px}.alset h3{margin:0 0 4px;font-size:18px}.alset h3 small{color:var(--mut);font-weight:600;font-size:14px;margin-left:4px}.alset .tip{margin:0 0 10px}
+.algrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+.alc{position:relative;aspect-ratio:1;border-radius:18px;background:var(--paper);border:1.5px solid var(--line);cursor:pointer;font:inherit;color:var(--ink);padding:0;overflow:hidden}
+.alc:hover{border-color:var(--ink)}.alc img{position:absolute;left:10%;top:7%;width:80%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.alc:nth-child(odd) img{transform:rotate(-4deg)}.alc:nth-child(even) img{transform:rotate(3deg)}
+.alc.no img{opacity:.82;filter:saturate(.7) drop-shadow(0 4px 8px rgba(0,0,0,.1))}
+.alc.rare{box-shadow:inset 0 0 0 2px #7F77DD}
+.alc figcaption,.alc .stkp{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;display:inline-flex;align-items:center;gap:3px}
+.alc figcaption{background:var(--ink);color:var(--bg)}
+.alc .stkp{background:#fff;color:#111;border:1.5px solid #111}.alc .stkp.no{opacity:.55}.alc .stkp.lock{border-color:var(--line);color:#666;font-weight:700;font-size:10.5px}
+.aldlg{width:min(420px,calc(100vw - 24px));text-align:center}
+.aldi{width:200px;height:200px;margin:6px auto 4px;display:grid;place-items:center;border-radius:28px;background:var(--paper)}.aldi.rare{box-shadow:inset 0 0 0 2px #7F77DD}
+.aldi img{width:86%;height:86%;object-fit:contain;transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
+.aldlg h3{margin:8px 0 2px}.aldlg .pill{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;width:auto}.aldlg .achk{justify-content:center;margin:10px 0 0}
+.pickdlg .stkgrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.pkc{position:relative;aspect-ratio:1;border-radius:16px;background:var(--paper);border:2px solid transparent;display:grid;place-items:center;padding:8px;cursor:pointer}
+.pkc img{width:100%;height:100%;object-fit:contain}.pkc i{position:absolute;top:6px;right:8px;font-style:normal;font-weight:900;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-size:12px}
+.pkc[aria-pressed="true"]{border-color:var(--ink)}.pkc[aria-pressed="true"] i{display:grid}
+.pickdlg h4 span{color:var(--mut);font-weight:600;margin-left:6px}
+.pxc{display:grid;gap:8px;margin:4px 0 6px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.pxc .pill{justify-self:start;margin:0;width:auto}
+@media(max-width:640px){.alhead{grid-template-columns:1fr}.algrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.alshare{float:right;margin-top:4px}.alshare .pill{margin:0;width:auto}
+@media(max-width:999px){.hnav .albadge{display:none}}
+.pavg{display:flex;flex-wrap:wrap;gap:8px}.pav{width:58px;height:58px;border-radius:16px;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:4px;cursor:pointer}.pav img{width:100%;height:100%;object-fit:contain}.pav.on{border-color:var(--ink)}.pav .av{width:40px;height:40px;font-size:18px}
+.pfh .av.avs{width:56px;height:56px}
 </style>
 
 </body>
