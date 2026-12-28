@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261228142959">
+<meta name="ucebna-build" content="20261228145147">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -6466,6 +6466,42 @@ let LZN=null;
   subs.querySelector('[data-sub="znacky"]').addEventListener('click',()=>{sub('znacky');const h=$('oeznl');if(h&&C&&C.D.OET)h.innerHTML=OZ.listHTML()})}}
 {const _oc=openCourse;openCourse=function(id){const r=_oc.apply(this,arguments);const b=document.querySelector('[data-sub="znacky"]');if(b)b.hidden=!(C&&C.D.OET);return r}}
 
+/* ===== v33: tmavý režim – čitelná tlačítka; nový uživatel si vybere, které kurzy se učí ===== */
+const CTRI=(()=>{
+ const K='ucebna-ctri';
+ const done=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}};
+ const setDone=a=>{try{localStorage.setItem(K,JSON.stringify([...new Set(a)]))}catch(e){}};
+ const has=c=>{const o=courseS(c);return !!(o&&(o.u||Object.keys(o.r||{}).length||o.arch||o.last))};
+ function mig(){if(localStorage.getItem(K)!==null)return;if(COURSES.some(has))setDone(COURSES.map(c=>c.id));else setDone([])}
+ const mine=()=>COURSES.filter(c=>myG().includes(c.grp));
+ const pending=()=>{const d=done();return mine().filter(c=>!d.includes(c.id))};
+ const OPT=[['learn','Učím se'],['done','Už mám hotové'],['hide','Letos nemám']];
+ function open(cs,manual){if(!cs.length)return;let d=$('ctriDlg');if(!d){d=document.createElement('dialog');d.id='ctriDlg';document.body.appendChild(d);
+   d.addEventListener('click',e=>{const b=e.target.closest('[data-ctr]');if(b){d._sel[b.dataset.ctr]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+    if(e.target.closest('#ctrgo'))apply(d)});
+   d.addEventListener('cancel',e=>{e.preventDefault();apply(d)})}
+  const sel={};cs.forEach(c=>{const a=archOf(c);sel[c.id]=a?(a.s==='done'?'done':'hide'):'learn'});
+  const gs=GROUPS.filter(g=>cs.some(c=>c.grp===g.id));
+  const row=c=>`<div class="ctr"><div class="ctrn"><small>${esc(c.subj)} · ${esc(c.subjName)}</small><b>${esc(c.title)}</b></div><div class="ctrs" role="group" aria-label="${esc(c.subjName+' – '+c.title)}">${OPT.map(([v,l])=>`<button type="button" data-ctr="${c.id}" data-v="${v}" aria-pressed="${sel[c.id]===v}">${l}</button>`).join('')}</div></div>`;
+  d.innerHTML=`<h3>${manual?'Moje kurzy':'Které kurzy letos máš?'}</h3><p class="tip">Nahoře uvidíš jen kurzy, které se učíš. Hotové a ty, které letos nemáš, se schovají dolů do „Hotové a schované“ – odtamtud je kdykoli vrátíš.</p>
+   ${gs.map(g=>`${gs.length>1?`<h4>${esc(g.name)}</h4>`:''}<div class="ctrl">${cs.filter(c=>c.grp===g.id).map(row).join('')}</div>`).join('')}
+   <div class="ctra"><button class="pill" id="ctrgo" type="button">Uložit</button></div>`;
+  d._sel=sel;d._cs=cs;if(!d.open)d.showModal()}
+ function apply(d){const cs=d._cs||[],sel=d._sel||{};let n=0;
+  cs.forEach(c=>{const v=sel[c.id]||'learn',a=archOf(c),cur=a?(a.s==='done'?'done':'hide'):'learn';if(v===cur)return;n++;setCS(c,o=>{o.arch=v==='learn'?null:{s:v,d:todayS};o.askd=testOf(c,o)})});
+  setDone([...done(),...cs.map(c=>c.id)]);d.close();if(document.body.classList.contains('home'))home();
+  const k=cs.filter(c=>(sel[c.id]||'learn')==='learn').length;toast(ico('check','ti'),'Uloženo',k?`Nahoře máš ${k} ${k===1?'kurz':k<5?'kurzy':'kurzů'}, které se učíš.`:'Všechny kurzy jsou dole v „Hotové a schované“.')}
+ let tm=null;
+ function check(){clearTimeout(tm);if(!localStorage.getItem('ucebna-auth'))return;mig();const p=pending();if(!p.length)return;
+  const fresh=p.filter(c=>!has(c));if(fresh.length<p.length)setDone([...done(),...p.filter(has).map(c=>c.id)]);if(!fresh.length)return;
+  if(document.querySelector('dialog[open]')||!document.body.classList.contains('home')){tm=setTimeout(check,1500);return}open(fresh,false)}
+ function later(){clearTimeout(tm);tm=setTimeout(check,2500)}
+ return{open,check,later,mine,pending}})();
+{const _h=home;home=function(){const r=_h.apply(this,arguments);
+  document.querySelectorAll('.grp .grph').forEach(h=>{if(h.querySelector('[data-ctrg]'))return;const t=(h.querySelector('h2')||{}).textContent||'',g=GROUPS.find(x=>x.name===t.trim());if(g)h.insertAdjacentHTML('beforeend',`<button class="rep" data-ctrg="${g.id}" title="Které kurzy se učíš, máš hotové nebo letos nemáš">Moje kurzy</button>`)});
+  CTRI.later();return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctrg]');if(!b)return;CTRI.open(COURSES.filter(c=>c.grp===b.dataset.ctrg),true)});
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -7183,5 +7219,31 @@ body.les-away .lsback{display:block}
 .ozgrp h4{margin:12px 0 6px;font-size:14.5px;color:var(--mut)}.zsl .kn dt::after{content:' ✓';color:#2f8a4a}
 
 </style>
+<style>
+/* v33: tmavý režim – tlačítka na světlých kartách */
+.ptq .pill.ghost{border-color:currentColor!important;color:var(--ink)!important}
+.ptq .ptmv input{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.rep{color:var(--ink)}
+#ss10,.as-v,.dlmiss,.nend,.oklist,.okr,.oslc,.qbox{color-scheme:light}
+.grph{display:flex;align-items:center;gap:6px}.grph h2{margin-right:auto}.grph .rep{margin-left:0}
+/* kroužky aura/dnes: ikona σ nebyla v řádku, stopa kroužku v tmavém režimu neviditelná */
+.xday small svg.ics{position:static;inset:auto}
+.xpstrip .xday{margin-bottom:16px}
+.xpstrip svg circle[stroke="#15151522"]{stroke:var(--line)}
+/* výběr kurzů */
+#ctriDlg{border:0;border-radius:24px;padding:22px 24px;background:var(--bg);color:var(--ink);width:min(660px,calc(100vw - 20px));max-height:88vh;box-shadow:0 20px 60px #0006}
+#ctriDlg::backdrop{background:#000a}
+#ctriDlg h3{font-size:24px;margin:0 0 6px}#ctriDlg h4{margin:18px 0 0;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.ctrl{display:grid;gap:8px;margin-top:10px}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper)}
+.ctrn small{display:block;font-size:12px;color:var(--mut);font-weight:600}.ctrn b{font-size:15.5px;line-height:1.25}
+.ctrs{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.ctrs button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.ctrs button+button{border-left:1.5px solid var(--line)}
+.ctrs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ctra{display:flex;justify-content:flex-end;margin-top:16px;position:sticky;bottom:-22px;background:var(--bg);padding:10px 0 4px}
+@media (max-width:640px){#ctriDlg{padding:18px 14px}.ctr{grid-template-columns:1fr}.ctrs{width:100%}.ctrs button{flex:1;padding:8px 4px;font-size:12.5px;white-space:normal}}
+</style>
+
 </body>
 </html>
