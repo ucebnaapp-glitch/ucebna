@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261228152451">
+<meta name="ucebna-build" content="20261228155317">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -4754,7 +4754,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:34,t:'Nově: ústní zkouška z OEI nanečisto s doplňujícími otázkami, plán na zkouškové napříč kurzy, opakování chyb z trenažéru za 1, 3 a 7 dní a tlačítko „Nahlásit chybu“ u každé otázky.'};const NEWS_32={id:32,t:'Nový předmět Obecná ekonomie I (ČZU): trenažér zkouškového testu s otázkami ANO/NE jako v Moodlu, příklady s novými čísly, grafy a test nanečisto.'};const NEWS_30={id:30,t:'Nová sezóna! Aura ti posouvá level a pořadí, za σ si v Albu kupuješ samolepky a zmražení série. Vyber si 6 samolepek zdarma.'};const NEWS_29={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:35,t:'Nově v OEI: Nástěnka značek – velký kvíz A–D na všech 64 značek z přednášek, s anglickými názvy a pomůckami k zapamatování.'};const NEWS_34={id:34,t:'Nově: ústní zkouška z OEI nanečisto s doplňujícími otázkami, plán na zkouškové napříč kurzy, opakování chyb z trenažéru za 1, 3 a 7 dní a tlačítko „Nahlásit chybu“ u každé otázky.'};const NEWS_32={id:32,t:'Nový předmět Obecná ekonomie I (ČZU): trenažér zkouškového testu s otázkami ANO/NE jako v Moodlu, příklady s novými čísly, grafy a test nanečisto.'};const NEWS_30={id:30,t:'Nová sezóna! Aura ti posouvá level a pořadí, za σ si v Albu kupuješ samolepky a zmražení série. Vyber si 6 samolepek zdarma.'};const NEWS_29={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
@@ -6585,6 +6585,7 @@ const OEU=(()=>{
     <div class="mvbtns"><button class="pill" data-ou="draw">Vylosovat ${n===1?'okruh':'okruhy'}</button>${due.length?`<button class="pill ghost" data-ou="due">Opakovat slabé (${due.length})</button>`:''}</div></div>
    <p class="tip oefmt">Jak to funguje: vylosuješ okruh, připravíš si odpověď (napíšeš osnovu, nebo to řekneš nahlas), zkontroluješ klíčové body a graf a pak odpovíš na doplňující otázky jako od zkoušejícího. Na konci uvidíš, co chybělo, a vzorovou odpověď. Kolik okruhů se u zkoušky losuje a jak dlouho je příprava, materiály neuvádějí – nastav si to podle toho, co víš od vyučujících nebo spolužáků.</p>
    ${last?`<p class="tip mvlast">Naposledy ${fmtD(last.d)}: ${last.r.map(x=>`okruh ${x[0]} – <b>${x[1]} %</b>`).join(', ')}.</p>`:''}
+   ${typeof OZB!=='undefined'?OZB.card():''}
    <h3 class="oeh">Všech 42 okruhů <small>klikni na okruh a vyzkoušej se z něj</small></h3>
    <div class="oeugrid">${qs.map(q=>`<button class="oeut ${lvl(q)}" data-oupick="${q[0]}" title="${esc(tit(q))}"><b>${num(q)}</b><span>${esc(shortT(q))}</span></button>`).join('')}</div>
    <p class="tip oeulg"><i class="ok"></i>umíš <i class="half"></i>napůl <i class="no"></i>neumíš <i></i>zatím nezkoušeno</p>`}
@@ -6662,6 +6663,146 @@ TABS.push('oeut');
 /* lekce ústního kurzu: od nuly → značky → výpisky → otevřená otázka nanečisto */
 RCP['czu-oei-u']=t=>[...zSt(t),...(OZ.of(t).length&&tState(t)!=='ok'?[{k:'znak',t}]:[]),{k:'read',t},...(tQs(t).length?[{k:'open',t,oral:1}]:[])];
 if(ZERO['czu-oei'])ZERO['czu-oei-u']=ZERO['czu-oei'];
+
+/* ===== v35: OEI – Nástěnka značek: velký kvíz ABCD, anglické názvy a pomůcky ===== */
+/* [anglický název, pomůcka] */
+const OZX={
+ 'HVM':['Production Possibility Frontier (PPF)','Hranice toho, co ekonomika Vůbec Může vyrobit – víc se při daných zdrojích nedá.'],
+ 'P':['Price','P jako Price i jako Peníze, které platíš.'],
+ 'Q':['Quantity','Q jako Quantity – kvantita, tedy množství (kusy).'],
+ 'D':['Demand','D jako Demand – co kupující chtějí. Celá klesající křivka.'],
+ 'Y':['Income','Důchod se značí Y – písmeno I mají obsazené investice.'],
+ 'AD':['Aggregate Demand','A = agregátní = všechno dohromady, D = poptávka. Všichni po všech statcích.'],
+ 'S':['Supply','S jako Supply – co výrobci nabízejí. Celá rostoucí křivka.'],
+ 'AS':['Aggregate Supply','A = agregátní = všichni výrobci všech statků, S = nabídka.'],
+ 'E':['Equilibrium','E jako Equilibrium – rovnováha. Bod, kde se protne D a S.'],
+ 'PE':['Equilibrium Price','P + E: cena (Price) v bodě rovnováhy (Equilibrium).'],
+ 'QE':['Equilibrium Quantity','Q + E: množství v bodě rovnováhy.'],
+ 'QD':['Quantity Demanded','Q + D: kolik kusů chce poptávka (Demand) koupit při dané ceně.'],
+ 'QS':['Quantity Supplied','Q + S: kolik kusů nabídka (Supply) chce prodat při dané ceně.'],
+ 'RD':['Consumer Surplus','R = renta, D = Demand → renta strany poptávky, tedy spotřebitelů. Trojúhelník nad cenou.'],
+ 'RS':['Producer Surplus','R = renta, S = Supply → renta strany nabídky, tedy výrobců. Trojúhelník pod cenou.'],
+ 'ED':['Price Elasticity of Demand','E = elasticita, D = poptávka. Jak citlivě kupující reagují na cenu.'],
+ 'ES':['Price Elasticity of Supply','E = elasticita, S = nabídka. Jak citlivě výrobci reagují na cenu.'],
+ 'EY':['Income Elasticity of Demand','E = elasticita, Y = důchod. Co udělá poptávka, když přidají plat.'],
+ 'EA,B':['Cross-Price Elasticity of Demand','Dva statky A a B se „kříží“: reakce A na cenu B → křížová.'],
+ 'Δ':['Delta (change)','Řecké D jako Difference – rozdíl, změna. ΔQ = o kolik se změnilo množství.'],
+ 'U':['Utility','U jako Užitek i Utility – česky i anglicky stejně.'],
+ 'TU':['Total Utility','T = Total = celkový. Užitek ze všech snědených kusů dohromady.'],
+ 'MU':['Marginal Utility','M = Marginal = mezní, okrajový (margin = okraj). Užitek z toho posledního kusu.'],
+ 'MRS':['Marginal Rate of Substitution','Mezní Míra Substituce: kolik statku 2 vyměníš za kus statku 1. Spotřebitel, indiferenční křivka.'],
+ 'BL':['Budget Line','B = Budget = rozpočet, L = Line = přímka.'],
+ 'IC':['Indifference Curve','I = indiferentní (je mi to jedno), C = Curve = křivka. Všude stejný užitek.'],
+ 'ICC':['Income Consumption Curve','I = Income (důchod) + C C = spotřební křivka. Mění se důchod.'],
+ 'PCC':['Price Consumption Curve','P = Price (cena) + C C = spotřební křivka. Mění se cena.'],
+ 'L':['Labour','L jako Labour – práce, Lidé.'],
+ 'K':['Capital','K jako Kapitál – C už mají náklady (Cost).'],
+ 'A (výrobní faktor)':['Land (natural resources)','A jako Agro – pole, půda a přírodní zdroje.'],
+ 'TP':['Total Product','T = Total = celkový. Všechno, co se vyrobilo.'],
+ 'AP':['Average Product','A = Average = průměrný. TP vydělený počtem pracovníků.'],
+ 'MP':['Marginal Product','M = Marginal = mezní. Kolik přidá ten poslední pracovník.'],
+ 'SR':['Short Run','S = Short = krátké. Aspoň jeden faktor je fixní.'],
+ 'LR':['Long Run','L = Long = dlouhé. Všechny faktory se dají změnit.'],
+ 'MRTS':['Marginal Rate of Technical Substitution','Jako MRS u spotřebitele, jen T = technická → u firmy, sklon izokvanty.'],
+ 'MRES':['Marginal Rate of Economic Substitution','E = ekonomická → podle cen faktorů PL/PK, sklon izokosty.'],
+ 'w':['wage','w jako wage = mzda, cena práce.'],
+ 'r':['rate (interest rate)','r jako rate = sazba, úroková míra – cena kapitálu.'],
+ 'TC':['Total Cost','T = Total = celkové, C = Cost = náklady. TC = FC + VC.'],
+ 'FC':['Fixed Cost','F = Fixed = fixní – platíš je, i když nevyrábíš nic.'],
+ 'VC':['Variable Cost','V = Variable = variabilní – rostou s každým kusem.'],
+ 'AC':['Average Cost','A = Average = průměrné. Náklady na jeden kus: TC/Q.'],
+ 'AVC':['Average Variable Cost','Skládej zleva: A průměrné + V variabilní + C náklady.'],
+ 'AFC':['Average Fixed Cost','A průměrné + F fixní + C náklady. Pozor: u trhu VF je AFC průměrný náklad na faktor.'],
+ 'MC':['Marginal Cost','M = Marginal = mezní. Kolik stojí ten jeden kus navíc.'],
+ 'LAC':['Long-run Average Cost','L = Long = dlouhodobé + AC průměrné náklady. Obálka křivek SAC.'],
+ 'TR':['Total Revenue','R = Revenue = příjem (tržba). TR = P · Q.'],
+ 'AR':['Average Revenue','Příjem na kus: TR/Q = P. Proto je AR vždy cena.'],
+ 'MR':['Marginal Revenue','M = mezní, R = příjem. Kolik přinese ten jeden kus navíc.'],
+ 'π':['profit','π je řecké P jako Profit – zisk.'],
+ 'DK':['Perfect Competition','Dokonalá Konkurence – mnoho firem, nikdo neovlivní cenu.'],
+ 'NK':['Imperfect Competition','Nedokonalá Konkurence – firma cenu ovlivní (monopol, oligopol, MK).'],
+ 'MK':['Monopolistic Competition','Monopolistická Konkurence – mnoho firem, ale každá má svůj odlišený produkt.'],
+ 'ÚOHS':['Office for the Protection of Competition','Úřad pro Ochranu Hospodářské Soutěže – hlídá kartely a monopoly.'],
+ 'VF':['Factors of Production','Výrobní Faktory: práce L, kapitál K, půda A.'],
+ 'MRP':['Marginal Revenue Product','MR + P: kolik příjmu přinese mezní produkt. MRP = MP · MR (v DK MP · P).'],
+ 'MFC':['Marginal Factor Cost','M mezní + F faktor + C náklad: kolik stojí další jednotka faktoru. V DK = mzda.'],
+ 'ARP':['Average Revenue Product','A průměrný + R příjem + P produkt: příjem z průměrného produktu.'],
+ 'MFP':['Marginal Physical Product','F = fyzický → počítá se v kusech, ne v penězích.'],
+ 'SMC':['Social Marginal Cost','S = Social = společenské: náklady firmy + to, co zaplatí okolí. SMC = MC + EMC.'],
+ 'EMC':['External Marginal Cost','E = External = externí – náklad, který nese někdo jiný než firma.'],
+ 'SMU':['Social Marginal Utility (Benefit)','S = Social = společenský užitek – užitek kupujícího i okolí.']};
+const OZB=(()=>{
+ const LS='ucebna-ozb';
+ const cfg=()=>{try{return Object.assign({mode:'mix',n:20,en:1,mn:1},JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){return{mode:'mix',n:20,en:1,mn:1}}};
+ const setCfg=o=>{try{localStorage.setItem(LS,JSON.stringify(Object.assign(cfg(),o)))}catch(e){}};
+ const st=()=>{const o=OET.st();o.zn=o.zn||{};return o.zn};
+ const area=x=>x[2][0];
+ const known=x=>{const r=st()[x[0]];return !!(r&&r[2]>=2)};
+ const nKnown=()=>OZN.filter(known).length;
+ const en=x=>(OZX[x[0]]||[''])[0],mn=x=>(OZX[x[0]]||['',''])[1];
+ let R=null;
+ /* středně těžké: 1 možnost ze stejné skupiny, 2 ze stejné oblasti, zbytek odkudkoli */
+ function distract(x,val){const pick=[],seen=new Set([val(x)]);
+  const take=(list,k)=>{for(const y of OEG.mix(list)){if(pick.length>=3||k<=0)break;const v=val(y);if(!v||seen.has(v))continue;seen.add(v);pick.push(y);k--}};
+  take(OZN.filter(y=>y!==x&&y[3]===x[3]),1);take(OZN.filter(y=>y!==x&&y[3]!==x[3]&&area(y)===area(x)),2);take(OZN.filter(y=>y!==x),3);return pick}
+ function mkQ(x,mode){let t=mode;if(t==='mix'){const r=Math.random();t=r<.45?'sym':r<.8?'rev':'en'}if(t==='en'&&!en(x))t='sym';
+  const val=t==='rev'?(y=>y[0]):(y=>y[1]);const opts=OEG.mix([x,...distract(x,val)]);return{x,t,opts,a:null,hint:0}}
+ function pickRound(n,list){const L=list||OZN;if(n>=L.length)return OEG.mix(L);const w=L.map(x=>{const r=st()[x[0]];return !r?3:r[2]>=2?.45:1.6+(r[1]-r[0])*.3});const out=[],used=new Set();
+  while(out.length<n){let s=L.reduce((a,x,i)=>a+(used.has(i)?0:w[i]),0)*Math.random(),pickI=-1;for(let i=0;i<L.length;i++){if(used.has(i))continue;s-=w[i];if(s<=0){pickI=i;break}}if(pickI<0)pickI=L.findIndex((_,i)=>!used.has(i));if(pickI<0)break;used.add(pickI);out.push(L[pickI])}return out}
+ /* vzhled */
+ const COL=['n1','n2','n3','n4'],TILT=[-2.2,1.6,-1.2,2.4],LET='ABCD';
+ const dlg=()=>{let d=$('ozbDlg');if(!d){d=document.createElement('dialog');d.id='ozbDlg';d.className='ozb';d.setAttribute('aria-label','Nástěnka značek');document.body.appendChild(d);
+   d.addEventListener('click',onClick);d.addEventListener('keydown',onKey);d.addEventListener('close',()=>{save();try{if(typeof OET!=='undefined'&&OET.ON())OET.home()}catch(e){}})}return d};
+ const top=(mid)=>`<div class="ozbtop"><b>Nástěnka značek</b><span>${mid||''}</span><button type="button" class="ozbx" data-zb="close" aria-label="Zavřít">×</button></div>`;
+ const chip=(k,v,l,on)=>`<button type="button" class="ozbc" data-zbset="${k}:${v}" aria-pressed="${on}">${l}</button>`;
+ function startHTML(){const c=cfg(),n=nKnown();
+  return top(`umíš ${n} z ${OZN.length}`)+`<div class="board"><div class="note n0 big pin" style="--t:-1deg"><small>Velký kvíz</small><h3>Co znamená které písmeno?</h3><p>${OZN.length} značek a zkratek z přednášek. Vždy 4 lístky A–D, právě jeden je správně. Středně těžké: špatné možnosti jsou ze stejné oblasti, aby se nedalo hádat podle oka.</p></div>
+   <div class="note n5 pin ozbset" style="--t:1deg"><div><small>Na co se ptát</small><div class="ozbcs">${chip('mode','mix','Mix',c.mode==='mix')}${chip('mode','sym','Značka → význam',c.mode==='sym')}${chip('mode','rev','Význam → značka',c.mode==='rev')}${chip('mode','en','Z angličtiny',c.mode==='en')}</div></div>
+    <div><small>Kolik lístků</small><div class="ozbcs">${chip('n',10,'10',c.n===10)}${chip('n',20,'20',c.n===20)}${chip('n',99,`Všech ${OZN.length}`,c.n>=OZN.length)}</div></div>
+    <div><small>Nápověda a vysvětlení</small><div class="ozbcs">${chip('en',c.en?0:1,'Anglický název',!!c.en)}${chip('mn',c.mn?0:1,'Pomůcka k zapamatování',!!c.mn)}</div></div></div>
+   <div class="ozbgo"><button class="pill" data-zb="start">Začít kvíz</button></div></div>`}
+ function prompt(q){const x=q.x;if(q.t==='sym')return `<small>Co znamená</small><div class="ozbsym">${esc(x[0])}</div>`;if(q.t==='rev')return `<small>Jak se značí</small><div class="ozbtxt">${esc(x[1])}</div>`;
+  return `<small>Z angličtiny – co to je česky?</small><div class="ozbtxt en">${esc(en(x))}</div>`}
+ const lvls=(q,c)=>[...(c.en&&en(q.x)&&q.t!=='en'?['en']:[]),...(c.mn&&mn(q.x)?['mn']:[])];
+ function aidHTML(x,c){const a=[];if(c.en&&en(x))a.push(`<p><b>Anglicky:</b> ${esc(en(x))}</p>`);if(c.mn&&mn(x))a.push(`<p><b>Pomůcka:</b> ${esc(mn(x))}</p>`);return a.join('')}
+ function qHTML(){const q=R.qs[R.i],c=cfg(),x=q.x,ans=q.a!==null,ok=ans&&q.opts[q.a]===x,lab=y=>q.t==='rev'?y[0]:y[1];
+  const lv=lvls(q,c),hintAvail=q.hint<lv.length,shown=lv.slice(0,q.hint);
+  return top(`lístek ${R.i+1} z ${R.qs.length} · správně ${R.ok}`)+`<div class="ozbprog" aria-hidden="true"><i style="width:${Math.round(R.i/R.qs.length*100)}%"></i></div><div class="board">
+   <div class="note n0 big pin ozbq" style="--t:${R.i%2?1:-1}deg">${prompt(q)}${q.hint&&!ans?`<div class="ozbaid">${aidHTML(x,{en:shown.includes('en'),mn:shown.includes('mn')})}</div>`:''}
+    ${!ans&&hintAvail?`<button type="button" class="ozbh" data-zb="hint">${q.hint?'Ještě pomůcka (H)':lv[0]==='en'?'Nápověda: anglicky (H)':'Nápověda (H)'}</button>`:''}</div>
+   <div class="ozbopts">${q.opts.map((o,k)=>{const cls=!ans?'':o===x?' good':q.a===k?' bad':' dim';return `<button type="button" class="note ${COL[k]} pin ozbo${cls}" style="--t:${TILT[(k+R.i)%4]}deg" data-zbo="${k}"${ans?' disabled':''} aria-label="${LET[k]}: ${esc(lab(o))}"><i>${LET[k]}</i><span>${esc(lab(o))}</span>${ans&&o===x?'<em class="st ok">✓</em>':ans&&q.a===k?'<em class="st no">✗</em>':''}</button>`}).join('')}</div>
+   ${ans?`<div class="note n6 pin ozbfb ${ok?'ok':'no'}" style="--t:-.6deg"><b>${ok?(q.hint?'Správně – s nápovědou':'Správně!'):'Tentokrát ne'}</b><p class="ozbeq"><span>${esc(x[0])}</span> = ${esc(x[1])}</p>${aidHTML(x,{en:1,mn:1}).replace(/^/,'')}<div class="ozbgo"><button class="pill" data-zb="next">${R.i<R.qs.length-1?'Další lístek →':'Výsledek →'}</button></div></div>`
+   :`<p class="ozbkeys">Klávesy: A–D nebo 1–4${hintAvail?', H = nápověda':''}</p>`}</div>`}
+ function resHTML(){const n=R.qs.length,ok=R.ok,miss=R.qs.filter(q=>q.opts[q.a]!==q.x);
+  return top(`umíš ${nKnown()} z ${OZN.length}`)+`<div class="board"><div class="note n0 big pin" style="--t:-1deg"><small>Výsledek</small><div class="ozbsym">${ok} / ${n}</div><p>${ok===n?'Bez chyby! Tyhle značky máš v malíčku.':ok/n>=.8?'Moc dobré. Pár lístků si ještě zopakuj.':ok/n>=.5?'Polovinu máš. Chyby si projdi a dej si kolo jen z nich.':'Začátky bolí. Projdi si chyby s pomůckami a zkus to znovu.'}</p><p class="ozbsm">Značka je naučená, když ji 2× za sebou trefíš bez nápovědy.</p></div>
+   ${miss.length?`<h4 class="ozbh4">Zopakuj si</h4><div class="ozbmiss">${miss.map((q,k)=>`<div class="note ${COL[k%4]} pin" style="--t:${TILT[k%4]}deg"><b>${esc(q.x[0])}</b><span>${esc(q.x[1])}</span>${en(q.x)?`<small>${esc(en(q.x))}</small>`:''}${mn(q.x)?`<p>${esc(mn(q.x))}</p>`:''}</div>`).join('')}</div>`:''}
+   <div class="ozbgo">${miss.length?`<button class="pill" data-zb="miss">Kolo jen z chyb (${miss.length})</button>`:''}<button class="pill${miss.length?' ghost':''}" data-zb="again">Nové kolo</button><button class="pill ghost" data-zb="close">Zavřít</button></div></div>`}
+ function paint(){const d=dlg();d.innerHTML=!R?startHTML():R.i>=R.qs.length?resHTML():qHTML();const b=d.querySelector('.board');if(b)b.scrollTop=0;
+  const f=d.querySelector(R&&R.i<R.qs.length&&R.qs[R.i].a!==null?'[data-zb="next"]':'.ozbo,[data-zb="start"]');if(f)try{f.focus({preventScroll:true})}catch(e){}}
+ function start(list){const c=cfg();R={qs:(list||pickRound(c.n)).map(x=>mkQ(x,c.mode)),i:0,ok:0,done:false};paint()}
+ function answer(k){const q=R&&R.qs[R.i];if(!q||q.a!==null)return;q.a=k;const ok=q.opts[k]===q.x,r=st()[q.x[0]]||(st()[q.x[0]]=[0,0,0]);r[1]++;
+  if(ok){r[0]++;if(!q.hint)r[2]++;R.ok++;try{rxOk()}catch(e){}}else{r[2]=0;try{rxBad()}catch(e){}}save();paint()}
+ function finish(){if(R.done)return;R.done=true;const n=R.qs.length;if(R.ok)try{award(Math.max(1,Math.round(R.ok/5)),null)}catch(e){}if(n>=20&&R.ok/n>=.9)try{auraAdd(10,'ozb:'+isoWeek(now))}catch(e){}save()}
+ function onClick(e){const d=dlg();if(e.target===d){d.close();return}
+  const s=e.target.closest('[data-zbset]');if(s){const [k,v]=s.dataset.zbset.split(':');setCfg({[k]:k==='mode'?v:+v});paint();return}
+  const o=e.target.closest('[data-zbo]');if(o){answer(+o.dataset.zbo);return}
+  const b=e.target.closest('[data-zb]');if(!b)return;const a=b.dataset.zb;
+  if(a==='close'){d.close();return}if(a==='start'||a==='again'){start();return}
+  if(a==='miss'){start(OEG.mix(R.qs.filter(q=>q.opts[q.a]!==q.x).map(q=>q.x)));return}
+  if(a==='hint'&&R){R.qs[R.i].hint++;paint();return}
+  if(a==='next'&&R){R.i++;if(R.i>=R.qs.length)finish();paint()}}
+ function onKey(e){if(!R||e.target.matches('input,textarea'))return;const q=R.qs[R.i];if(!q)return;const k=e.key.toLowerCase(),i='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(q.a===null&&i>=0){e.preventDefault();answer(i);return}if(q.a===null&&k==='h'){const hb=dlg().querySelector('[data-zb="hint"]');if(hb){e.preventDefault();q.hint++;paint()}return}
+  if(q.a!==null&&e.key==='Enter'){e.preventDefault();R.i++;if(R.i>=R.qs.length)finish();paint()}}
+ function open(){if(!C||!(C.D.OET||C.D.OEU))return;R=null;const d=dlg();paint();if(!d.open)d.showModal()}
+ const card=()=>`<div class="oezk ozbcard"><div><b>Nástěnka značek – velký kvíz</b><small>${OZN.length} značek jako lístky na nástěnce, vždy A–D · umíš ${nKnown()} z ${OZN.length} · s anglickými názvy a pomůckami</small></div><div class="mvbtns"><button class="pill" data-ozb>Otevřít nástěnku</button></div></div>`;
+ return{open,card,en,mn,nKnown}})();
+document.addEventListener('click',e=>{if(e.target.closest('[data-ozb]')){e.preventDefault();OZB.open()}});
+/* vstupy: trenažér testu, zkoušení, taháky (značky), trénink */
+{const _c=OZ.card;OZ.card=function(){return _c.apply(this,arguments).replace('<button class="pill ghost" data-ox="znl">','<button class="pill ghost" data-ozb>Nástěnka – velký kvíz</button><button class="pill ghost" data-ox="znl">')}}
+{const _l=OZ.listHTML;OZ.listHTML=function(){const h=_l.apply(this,arguments);return `<div class="mvact" style="margin:0 0 8px"><button class="pill" data-ozb>Zkoušet na nástěnce</button></div>`+h.replace(/<dt>([^<]*)<\/dt><dd>([^<]*)<\/dd>/g,(m,s,d)=>{const x=OZN.find(y=>esc(y[0])===s);if(!x)return m;const e=OZB.en(x);return `<dt>${s}</dt><dd>${d}${e?`<small class="ozen">${esc(e)}</small>`:''}</dd>`})}}
+{const _t=trRender;trRender=function(){const r=_t.apply(this,arguments);const x=$('trx');if(!x||!C||!(C.D.OET||C.D.OEU)||x.querySelector('[data-ozb]'))return r;
+  x.insertAdjacentHTML('beforeend','<button class="game o" data-ozb><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="30" rx="3"/><rect x="12" y="14" width="10" height="9" rx="1"/><rect x="26" y="14" width="10" height="9" rx="1"/><rect x="12" y="27" width="10" height="7" rx="1"/><rect x="26" y="27" width="10" height="7" rx="1"/></svg><b>Nástěnka značek</b><small>Velký kvíz A–D: co znamená které písmeno, s anglickými názvy a pomůckami</small></button>');return r}}
 
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
@@ -7472,6 +7613,59 @@ body.les-away .lsback{display:block}
 .oeusum{display:grid;gap:6px;margin:0 0 12px}.oeusum>div{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--paper)}
 .oeusum>div.ok{border-color:color-mix(in srgb,#3f7d3a 50%,var(--paper))}.oeusum>div>b{font-size:17px;flex:none}
 @media (max-width:640px){.oeuhead{padding:16px 14px}.oeuset{width:100%}.oeuset>div{flex:1 1 100%}.oeuseg{display:flex;width:100%}.oeuseg button{flex:1;padding:7px 4px}.oeugrid{grid-template-columns:repeat(2,minmax(0,1fr))}.oeuc h3{font-size:18px}}
+</style>
+
+<style>
+/* v35: Nástěnka značek */
+.ozb{border:0;padding:0;width:min(1020px,calc(100vw - 24px));max-width:100vw;height:min(900px,calc(100dvh - 24px));max-height:100dvh;border-radius:22px;overflow:hidden;display:none;flex-direction:column;
+ background-color:light-dark(#c79a68,#5e4630);background-image:radial-gradient(light-dark(#0000001a,#00000033) 1.2px,transparent 1.6px),radial-gradient(light-dark(#ffffff1f,#ffffff0d) 1px,transparent 1.5px);background-size:14px 14px,22px 22px;background-position:0 0,7px 11px;
+ box-shadow:inset 0 0 0 10px light-dark(#8a6038,#3b2a1b),0 24px 70px #0008;color:#151515}
+.ozb[open]{display:flex}
+.ozb::backdrop{background:#000b}
+.ozbtop{display:flex;align-items:center;gap:12px;padding:14px 18px 10px 22px;color:#fff;background:light-dark(#8a6038,#3b2a1b)}
+.ozbtop b{font-size:17px}.ozbtop span{margin-left:auto;font-size:13.5px;font-weight:700;opacity:.9}
+.ozbx{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.ozbx:hover{background:#ffffff40}
+.ozbprog{height:6px;background:light-dark(#8a6038,#3b2a1b);padding:0 22px 8px}.ozbprog i{display:block;height:100%;background:#ffd84d;border-radius:9px;transition:width .3s}
+.ozb .board{flex:1;overflow:auto;padding:26px 26px 30px}
+.ozb .note{position:relative;display:block;background:#fff3a0;color:#151515;color-scheme:light;border-radius:3px 3px 6px 6px;padding:18px 18px 16px;box-shadow:0 1px 0 #0000001a,0 10px 18px -6px #00000059;transform:rotate(var(--t,0deg));font:inherit;text-align:left}
+.ozb .note.n0{background:#fff1a6}.ozb .note.n1{background:#ffd5e0}.ozb .note.n2{background:#cfe5ff}.ozb .note.n3{background:#d3f1c8}.ozb .note.n4{background:#ffe1ba}.ozb .note.n5{background:#fffdf4}
+.ozb .note.n6{background:#fffef8;background-image:repeating-linear-gradient(transparent 0 27px,#9cc2e533 27px 28px)}
+.ozb .pin::before{content:'';position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80,#c62828 60%,#7f1010);box-shadow:0 3px 3px #00000059}
+.ozb .note small{display:block;font-size:12.5px;font-weight:700;color:#5c5546;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.ozb .note h3{margin:0 0 6px;font-size:24px}.ozb .note p{margin:6px 0 0;line-height:1.45}
+.ozb .big{max-width:560px;margin:0 auto}
+.ozbsym{font-size:clamp(40px,9vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.02em;word-break:break-word}
+.ozbtxt{font-size:clamp(19px,3.6vw,25px);font-weight:700;line-height:1.25}.ozbtxt.en{font-style:italic}
+.ozbq{text-align:center}.ozbq small{text-align:center}
+.ozbh{margin-top:12px;font:inherit;font-size:13.5px;font-weight:700;border:1.5px dashed #7a6f58;background:#ffffff8c;color:#151515;border-radius:99px;padding:6px 14px;cursor:pointer}
+.ozbh:hover{background:#fff}
+.ozbaid{margin-top:10px;padding-top:10px;border-top:1.5px dashed #0000002e;text-align:left;font-size:14.5px}.ozbaid p{margin:4px 0 0}
+.ozbopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;max-width:760px;margin:30px auto 0}
+.ozb .ozbo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:92px;cursor:pointer;border:0;font-size:16.5px;font-weight:600;line-height:1.3;transition:transform .15s,box-shadow .15s}
+.ozb .ozbo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#15151514;font-weight:800;font-size:15px}
+.ozb .ozbo:hover:not(:disabled){transform:rotate(0) scale(1.03);box-shadow:0 1px 0 #0000001a,0 16px 26px -8px #00000073}
+.ozb .ozbo:focus-visible{outline:3px solid #151515;outline-offset:3px}
+.ozb .ozbo:disabled{cursor:default}
+.ozb .ozbo.good{outline:4px solid #2f8a4a;outline-offset:2px}.ozb .ozbo.bad{outline:4px solid #c2366f;outline-offset:2px}.ozb .ozbo.dim{opacity:.72;filter:saturate(.35)}
+.ozb .st{position:absolute;right:10px;top:6px;font-style:normal;font-size:30px;font-weight:900;transform:rotate(-10deg)}.ozb .st.ok{color:#2f8a4a}.ozb .st.no{color:#c2366f}
+.ozbfb{max-width:560px;margin:30px auto 0}.ozbfb>b{font-size:19px}.ozbfb.ok>b{color:#2f7a3e}.ozbfb.no>b{color:#b1245d}
+.ozbeq{font-size:17px}.ozbeq span{font-weight:800}
+.ozbgo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.ozb .ozbgo .pill.ghost{background:#fffdf4;color:#151515;border-color:#151515}
+.ozbkeys{display:table;margin:22px auto 0;color:#fff;font-size:13px;font-weight:600;background:#0000006b;padding:5px 14px;border-radius:99px}
+.ozb .note.ozbset{max-width:560px;margin:26px auto 0;display:grid;gap:16px}
+.ozbcs{display:flex;flex-wrap:wrap;gap:6px}
+.ozbc{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid #151515;background:#fff;color:#151515;border-radius:99px;padding:7px 13px;cursor:pointer;min-height:38px}
+.ozbc[aria-pressed="true"]{background:#151515;color:#fff}
+.ozbsm{font-size:13px;color:#5c5546}
+.ozbh4{display:table;color:#fff;background:#0000006b;padding:6px 16px;border-radius:99px;font-size:17px;margin:30px auto 18px}
+.ozbmiss{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px}
+.ozbmiss .note b{display:block;font-size:24px}.ozbmiss .note span{display:block;font-weight:700;margin-top:2px}.ozbmiss .note small{margin:6px 0 0;text-transform:none;letter-spacing:0;font-style:italic}.ozbmiss .note p{font-size:14px}
+.ozbset .ozbcs{margin-top:2px}
+@media (hover:none){.ozbkeys{display:none}}
+.zsl .ozen{display:block;font-size:12.5px;font-style:italic;color:var(--mut);margin-top:1px}
+@media (max-width:640px){.ozb{width:100vw;height:100dvh;border-radius:0;box-shadow:inset 0 0 0 6px light-dark(#8a6038,#3b2a1b)}.ozb .board{padding:22px 14px 26px}.ozbopts{gap:16px 12px;margin-top:24px}.ozb .ozbo{min-height:84px;font-size:15px;gap:8px;padding:16px 10px 12px}.ozb .ozbo i{width:28px;height:28px;font-size:13px}.ozbtop{padding:12px 12px 8px 16px}.ozbprog{padding:0 16px 8px}}
 </style>
 
 </body>
