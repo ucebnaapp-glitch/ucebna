@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ucebna-build" content="20261228163455">
+<meta name="ucebna-build" content="20261229111306">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Učebna tě provede předmětem od úplných základů až ke zkoušce. Každý den krátká lekce, otázky a příklady jako u zkoušky, souboje se spolužáky. Zdarma.">
 <meta property="og:type" content="website"><meta property="og:title" content="Učebna – od nuly ke zkoušce">
@@ -2043,7 +2043,7 @@ const hello=()=>hello2();
 /* ===== sync (claude db, per-user private, doc per course) ===== */
 let ref=null,dbx=null,uid=null,unsub=null,pushT=null,writing=false,again=false,lastJ='',tmS=null;
 function syncUI(st){if(typeof auth==='function'&&auth()&&!dbx){cloudUI(cloudSt);return}const el=$('sync');if(!el)return;el.className='sync '+(st==='on'?'on':st==='wait'?'wait':'');el.querySelector('span').textContent=st==='on'?'Synchronizováno mezi zařízeními':st==='wait'?'Synchronizuji…':st==='slow'?'Server zatím neodpovídá – ukládám v zařízení':'Pokrok se ukládá jen v tomto zařízení'}
-const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,z0:o.z0||0,xp:o.xp||{},au:o.au||{},sg:o.sg||{},ak:o.ak||{},tu:o.tu||{},lr:o.lr||{},les:o.les||null,tu0:o.tu0||0,fyc:o.fyc||{},sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined,oet:o.oet||undefined,oeu:o.oeu||undefined,oeph:o.oeph||undefined,bdT:o.bdT||undefined,bdU:o.bdU||undefined,testT:o.testT||undefined,testU:o.testU||undefined});
+const core=o=>JSON.stringify({r:o.r,p:o.p,ex:o.ex,t:o.t,ta:o.ta||{},pts:o.pts||{},mc:o.mc,last:o.last||null,bd:o.bd||{},bs:o.bs||{},pv:o.pv||0,seen:o.seen||'',ep:o.ep||0,test:o.test||null,start:o.start||null,testSet:o.testSet||0,dl:o.dl||null,off:o.off||null,offT:o.offT||0,arch:o.arch||null,askd:o.askd||null,z0:o.z0||0,xp:o.xp||{},au:o.au||{},sg:o.sg||{},ak:o.ak||{},tu:o.tu||{},lr:o.lr||{},les:o.les||null,tu0:o.tu0||0,fyc:o.fyc||{},sr:o.sr||{},rd:o.rd||{},pre:o.pre||{},mev:o.mev||undefined,oet:o.oet||undefined,oeu:o.oeu||undefined,oeph:o.oeph||undefined,bdT:o.bdT||undefined,bdU:o.bdU||undefined,testT:o.testT||undefined,testU:o.testU||undefined,lf:o.lf||undefined,lp:o.lp||undefined,m37:o.m37||undefined});
 function mergeObj(L,R){
   L=Object.assign(blank(),L||{});if(!R||typeof R!=='object')return L;
   const le=L.ep||0,re=R.ep||0;
@@ -2057,7 +2057,7 @@ function mergeObj(L,R){
   const mc={...(R.mc||{})};Object.entries(L.mc||{}).forEach(([k,v])=>{if(!mc[k]||v[1]>mc[k][1])mc[k]=v});L.mc=mc;
   const rx=Array.isArray(R.ex)?R.ex:[];if(rx.length>(L.ex||[]).length||(rx.length===(L.ex||[]).length&&newer))L.ex=rx;
   if((newer||!L.last)&&R.last)L.last=R.last;if(R.testSet&&(newer||!L.testSet)){L.test=R.test;L.start=R.start;L.testSet=1}
-  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;if((R.offT||0)>(L.offT||0)){L.off=R.off;L.offT=R.offT}if(newer&&R.arch!==undefined)L.arch=R.arch;if(newer&&R.askd)L.askd=R.askd;if(L.mev||R.mev)L.mev=mevMerge(L.mev,R.mev);if(L.oet||R.oet)L.oet=oetMerge(L.oet,R.oet);if(L.oeu||R.oeu)L.oeu=oeuMerge(L.oeu,R.oeu);if(R.oeph&&(newer||!L.oeph)){L.oeph=R.oeph;['bdT','bdU','testT','testU'].forEach(k=>{if(R[k]!==undefined)L[k]=R[k]})}L.rd=Object.assign({},R.rd||{},L.rd||{});L.pre=Object.assign({},R.pre||{},L.pre||{});L.sr=newer?Object.assign({},L.sr||{},R.sr||{}):Object.assign({},R.sr||{},L.sr||{});L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;{const x={...(R.xp||{})};Object.entries(L.xp||{}).forEach(([d,v])=>{x[d]=Math.max(v,x[d]||0)});L.xp=x}{const a={...(R.au||{})};Object.entries(L.au||{}).forEach(([d,v])=>{a[d]=Math.max(v,a[d]||0)});L.au=a;const g={...(R.sg||{})};Object.entries(L.sg||{}).forEach(([d,v])=>{g[d]=Math.max(v,g[d]||0)});L.sg=g;L.ak=Object.assign({},R.ak||{},L.ak||{})}L.tu=Object.assign({},R.tu||{},L.tu||{});L.lr=Object.assign({},R.lr||{},L.lr||{});L.tu0=Math.max(L.tu0||0,R.tu0||0);if(R.les&&(!L.les||(R.les.d||'')>(L.les.d||'')||(R.les.d===L.les.d&&((R.les.done||0)>(L.les.done||0)||((R.les.done||0)===(L.les.done||0)&&(R.les.i||0)>(L.les.i||0))))))L.les=R.les;{const a=L.fyc&&L.fyc.t||{},b=R.fyc&&R.fyc.t||{},t={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k]||{},y=b[k]||{};t[k]={c:Math.max(x.c||0,y.c||0),cn:Math.max(x.cn||0,y.cn||0)}});L.fyc={t}}L.u=Math.max(L.u||0,R.u||0);return L;
+  if(!L.start&&R.start)L.start=R.start;if(R.dl&&(!L.dl||(R.dl.all||0)>(L.dl.all||0)||((R.dl.all||0)===(L.dl.all||0)&&newer)))L.dl=R.dl;if((R.offT||0)>(L.offT||0)){L.off=R.off;L.offT=R.offT}if(newer&&R.arch!==undefined)L.arch=R.arch;if(newer&&R.askd)L.askd=R.askd;if(L.mev||R.mev)L.mev=mevMerge(L.mev,R.mev);if(L.oet||R.oet)L.oet=oetMerge(L.oet,R.oet);if(L.oeu||R.oeu)L.oeu=oeuMerge(L.oeu,R.oeu);['lf','lp'].forEach(k=>{if(L[k]||R[k]){const m=Object.assign({},L[k]||{});Object.entries(R[k]||{}).forEach(([t,v])=>{m[t]=Math.max(+v||0,+m[t]||0)});L[k]=m}});if(R.m37)L.m37=1;if(R.oeph&&(newer||!L.oeph)){L.oeph=R.oeph;['bdT','bdU','testT','testU'].forEach(k=>{if(R[k]!==undefined)L[k]=R[k]})}L.rd=Object.assign({},R.rd||{},L.rd||{});L.pre=Object.assign({},R.pre||{},L.pre||{});L.sr=newer?Object.assign({},L.sr||{},R.sr||{}):Object.assign({},R.sr||{},L.sr||{});L.pv=Math.max(L.pv||0,R.pv||0);if((R.seen||'')>(L.seen||''))L.seen=R.seen;{const x={...(R.xp||{})};Object.entries(L.xp||{}).forEach(([d,v])=>{x[d]=Math.max(v,x[d]||0)});L.xp=x}{const a={...(R.au||{})};Object.entries(L.au||{}).forEach(([d,v])=>{a[d]=Math.max(v,a[d]||0)});L.au=a;const g={...(R.sg||{})};Object.entries(L.sg||{}).forEach(([d,v])=>{g[d]=Math.max(v,g[d]||0)});L.sg=g;L.ak=Object.assign({},R.ak||{},L.ak||{})}L.tu=Object.assign({},R.tu||{},L.tu||{});L.lr=Object.assign({},R.lr||{},L.lr||{});L.tu0=Math.max(L.tu0||0,R.tu0||0);if(R.les&&(!L.les||(R.les.d||'')>(L.les.d||'')||(R.les.d===L.les.d&&((R.les.done||0)>(L.les.done||0)||((R.les.done||0)===(L.les.done||0)&&(R.les.i||0)>(L.les.i||0))))))L.les=R.les;{const a=L.fyc&&L.fyc.t||{},b=R.fyc&&R.fyc.t||{},t={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k]||{},y=b[k]||{};t[k]={c:Math.max(x.c||0,y.c||0),cn:Math.max(x.cn||0,y.cn||0)}});L.fyc={t}}L.u=Math.max(L.u||0,R.u||0);return L;
 }
 function merge(R){S=mergeObj(S,R)}
 let synced=false;
@@ -4749,7 +4749,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){UPD.hid=Da
 addEventListener('pageshow',e=>{if(e.persisted){UPD.back=1;verCheck(true).finally(()=>{UPD.back=0})}});
 addEventListener('focus',()=>verCheck());addEventListener('online',()=>verCheck(true));
 /* po aktualizaci krátce řekni, co je nového (jednou) */
-const NEWS={id:36,t:'Přehlednější Učebna: v každém kurzu stejné záložky Dnes, Okruhy, Procvičuj a Taháky, menší karty kurzů a Obecná ekonomie I jako jeden kurz – nejdřív test, pak ústní.'};const NEWS_35={id:35,t:'Nově v OEI: Nástěnka značek – velký kvíz A–D na všech 64 značek z přednášek, s anglickými názvy a pomůckami k zapamatování.'};const NEWS_34={id:34,t:'Nově: ústní zkouška z OEI nanečisto s doplňujícími otázkami, plán na zkouškové napříč kurzy, opakování chyb z trenažéru za 1, 3 a 7 dní a tlačítko „Nahlásit chybu“ u každé otázky.'};const NEWS_32={id:32,t:'Nový předmět Obecná ekonomie I (ČZU): trenažér zkouškového testu s otázkami ANO/NE jako v Moodlu, příklady s novými čísly, grafy a test nanečisto.'};const NEWS_30={id:30,t:'Nová sezóna! Aura ti posouvá level a pořadí, za σ si v Albu kupuješ samolepky a zmražení série. Vyber si 6 samolepek zdarma.'};const NEWS_29={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
+const NEWS={id:37,t:'MEV: okruh se v lekci počítá jako prošlý, jen když ti příklad i tvrzení opravdu vyjdou. Když ne, uvidíš postup s čísly z úlohy, řešený příklad a zkusíš to znovu – a druhý den se okruh vrátí.'};const NEWS_36={id:36,t:'Přehlednější Učebna: v každém kurzu stejné záložky Dnes, Okruhy, Procvičuj a Taháky, menší karty kurzů a Obecná ekonomie I jako jeden kurz – nejdřív test, pak ústní.'};const NEWS_35={id:35,t:'Nově v OEI: Nástěnka značek – velký kvíz A–D na všech 64 značek z přednášek, s anglickými názvy a pomůckami k zapamatování.'};const NEWS_34={id:34,t:'Nově: ústní zkouška z OEI nanečisto s doplňujícími otázkami, plán na zkouškové napříč kurzy, opakování chyb z trenažéru za 1, 3 a 7 dní a tlačítko „Nahlásit chybu“ u každé otázky.'};const NEWS_32={id:32,t:'Nový předmět Obecná ekonomie I (ČZU): trenažér zkouškového testu s otázkami ANO/NE jako v Moodlu, příklady s novými čísly, grafy a test nanečisto.'};const NEWS_30={id:30,t:'Nová sezóna! Aura ti posouvá level a pořadí, za σ si v Albu kupuješ samolepky a zmražení série. Vyber si 6 samolepek zdarma.'};const NEWS_29={id:29,t:'Samolepky teď dostáváš za dnešní úkoly a můžeš si je koupit za body. Kalendář testů je v levém panelu a obrázek u pozdravu ví, kdy u nás vychází a zapadá slunce.'};const NEWS_28={id:28,t:'Menu účtu je přehlednější a v profilu si nastavíš, jak tě má Učebna oslovovat. Pozdrav se teď mění podle denní doby a ročního období.'};const NEWS_26={id:26,t:'Trénink je nový: vyber si okruhy (třeba jen probrané nebo slabá místa), počet úloh a jestli chceš trénink, nebo test s výsledky na konci.'};const NEWS_25={id:25,t:'Každý předmět má teď vlastní lekci podle toho, jak vypadá zkouška – třeba ústní nanečisto, příklady v Dílně, výpočty z fyziky nebo časová osa.'};const NEWS_23={id:23,t:'MEV: příklady si teď můžeš i sám spočítat – krok za krokem, s nápovědou u typických chyb. Tlačítko Počítat příklady je hned na Dnes.'};const NEWS_OLD={id:22,t:'Nová sezóna! Body jsou za výsledky a každý den tě čeká jedna lekce – stačí kliknout na Začít lekci.'};
 setTimeout(()=>{const seen=+(ls('ucebna-news')||0);if(seen>=NEWS.id)return;const old=auth()&&ls('ucebna-badges');ls('ucebna-news',String(NEWS.id));
   if(old||+(ls('ucebna-upd')||0)>Date.now()-120e3)toast(ico('star','ti'),'Učebna je aktualizovaná',NEWS.t)},1800);
 /* ---------- sbírka samolepek ---------- */
@@ -4820,7 +4820,7 @@ function tuCheck(silent){if(!C)return;S.tu=S.tu||{};let ch=0;Object.keys(T).forE
 function lesDays(){if(!C||noT(C,S))return null;const t=testOf(C,S);if(t<todayS)return null;return Math.round((pD(t)-t0)/864e5)}
 function lesPlan(skip){const ks=Object.keys(T),left=ks.filter(k=>tState(k)!=='ok'&&!(skip||[]).includes(k)),dl=lesDays();
   /* nové okruhy = ty, které lekce ještě neprošla; prošlé se vracejí v opakování, dokud nejsou „Umím“ */
-  const cand=left.filter(k=>!(S.lr&&S.lr[k])),pool=cand.length?cand:left.slice().sort((a,b)=>tPct2(a)-tPct2(b));
+  const cand=[...left.filter(k=>lesFailed(k)),...left.filter(k=>!(S.lr&&S.lr[k])&&!lesFailed(k))],pool=cand.length?cand:left.slice().sort((a,b)=>tPct2(a)-tPct2(b));
   const per=dl==null?1:Math.max(1,Math.min(3,Math.ceil(pool.length/Math.max(1,dl-1))));
   const topics=pool.slice(0,per),rev=shuffle(dueList().filter(q=>!topics.includes(q[1]))).slice(0,5);
   const okN=ks.length-ks.filter(k=>tState(k)!=='ok').length;
@@ -5185,7 +5185,7 @@ function lsTop(L,st,title){const n=L.steps.length;return `<div class="lstop"><bu
   <div class="lshd"><small>${L.one?'Okruh':'Dnešní lekce'}${st.t?' · '+esc(T[st.t]||''):''}</small><h2>${title}</h2></div>`}
 {const _lr=lesRender;lesRender=function(){const L=lesToday(),h=$('dn22'),st=L&&L.steps[L.i];
   if(!st||!h||!['calc','stmt','cmp','tl','dl','drill','vzor'].includes(st.k))return _lr.apply(this,arguments);
-  if(st.k==='vzor'){h.innerHTML=`<div class="les">${lsTop(L,st,SN.vzor)}${mevVzorHTML(st.id)}<div class="lsact"><button class="pill" data-lnext data-lread="${st.t}">Rozumím, zkusím to sám →</button></div></div>`;return}
+  if(st.k==='vzor'){h.innerHTML=`<div class="les">${lsTop(L,st,SN.vzor)}${mevVzorHTML(st.id)}<div class="lsact"><button class="pill" data-lnext>Rozumím, zkusím to sám →</button></div></div>`;return}
   if(st.k==='calc'){h.innerHTML=`<div class="les">${lsTop(L,st,st.rev?'Opakování: spočítej':SN.calc)}<div id="lscalc" class="lscalc"></div></div>`;mcRender($('lscalc'),st.id,{lesson:true,src:st.src,lv:st.rev?'final':undefined});return}
   if(st.k==='stmt'){const u=LSU=(MCX.u&&MCX.u.id===st.id&&MCX.src==='mev'&&MCX.u.o)?MCX.u:MEVG.uloha(st.id);const same=u===MCX.u;
     h.innerHTML=`<div class="les">${lsTop(L,st,SN.stmt)}<p class="tip">${same?'Stejná úloha, jakou jsi právě spočítal(a) – teď ve formátu zápočtu.':'Úloha ve formátu zápočtu.'} Zaškrtni všechna tvrzení, která platí (může jich být víc).</p>
@@ -6908,6 +6908,45 @@ function hgamInit(){const k=$('kurzy'),xs=k&&k.querySelector(':scope > .xpstrip'
   if(sj.querySelector('.xplan'))sj.querySelectorAll('.tests2').forEach(t=>t.style.display='none');
   sj.querySelectorAll('.course[data-course]').forEach(b=>{if(b.querySelector('.csub'))return;const c=COURSES.find(x=>x.id===b.dataset.course);if(!c)return;b.insertAdjacentHTML('afterbegin',`<span class="csub"><b>${esc(c.subj)}</b>${esc(c.subjName)}</span>`)})}}catch(e){}return r}}
 
+/* ===== v37: MEV – okruh se v lekci počítá jako prošlý, jen když test opravdu sedí; při chybě vysvětlení a nový pokus ===== */
+/* okruh, který v lekci nevyšel, se vrací jako hlavní téma další lekce */
+function lesFailed(k){const f=(S.lf||{})[k]||0;return f>0&&f>((S.lp||{})[k]||0)}
+function mevMig(){if(!(C&&C.D.MEV)||S.m37)return;S.lf=S.lf||{};Object.keys(S.lr||{}).forEach(t=>{const i=MVKEY.indexOf(t)+1;if(i>0&&S.r['v'+i]!==2&&!(S.lp||{})[t])S.lf[t]=Date.now()});S.m37=1;save()}
+{const _oc=openCourse;openCourse=function(){const r=_oc.apply(this,arguments);try{mevMig()}catch(e){}return r}}
+const lesRes=(L,t)=>{L.res=L.res||{};return L.res[t]=L.res[t]||{}};
+const vzorMore=id=>{try{return `<details class="lsvz"><summary>Pořád nevíš proč? Projdi si znovu vzorec a řešený příklad</summary>${mevVzorHTML(id)}</details>`}catch(e){return ''}};
+/* příklad v lekci: při chybě postup s čísly z úlohy, vzor a nový pokus */
+{const _mc=mcCheck;mcCheck=function(){const was=MCX.done,r=_mc.apply(this,arguments);if(was||!MCX.done||!MCX.lesson||MCX.silent)return r;
+  const L=lesToday(),st=L&&L.steps[L.i];if(!st||st.k!=='calc'||!(C&&C.D.MEV))return r;const h=MCX.host,v=h&&h.querySelector('#mcres .mvverdict');if(!v)return r;
+  const ok=v.classList.contains('ok');st.tries=(st.tries||0)+1;if(!st.rev)lesRes(L,st.t).calc=ok;save();if(ok)return r;
+  const sp=v.querySelector('span');if(sp)sp.textContent=st.tries<2?'Podívej se, kde se to láme, a zkus stejný typ s jinými čísly.':'Nevadí – zítra se k tomu vrátíme.';
+  const hd=h.querySelector('#mcres .mvsteps h4');if(hd)hd.textContent='Jak se to počítá – s čísly z tvé úlohy';
+  const ms=h.querySelector('#mcres .mvsteps');if(ms&&!h.querySelector('.lsvz'))ms.insertAdjacentHTML('afterend',vzorMore(st.id));
+  const act=h.querySelector('#mcres .mvact');if(act)act.innerHTML=`<button class="pill" data-lretry>Zkusit znovu – jiná čísla</button>${st.tries>=2?'<button class="pill ghost" data-lnext>Dál – vrátím se k tomu zítra</button>':''}`;
+  return r}}
+/* tvrzení v lekci: při chybě správný výpočet, vzor a nová úloha */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lstchk]');if(!b||!(C&&C.D.MEV))return;const L=lesToday(),st=L&&L.steps[L.i];if(!st||st.k!=='stmt')return;
+  const box=$('dn22'),v=box&&box.querySelector('.lsstr .mvverdict');if(!v)return;const ok=v.classList.contains('ok'),good=box.querySelectorAll('.mvo.good').length;
+  st.tries=(st.tries||0)+1;const rr=lesRes(L,st.t);rr.stmt=ok;rr.stmtG=good;rr.stmtN=box.querySelectorAll('.mvo').length;save();if(ok)return;
+  const u=LSU;if(u&&u.steps)box.querySelector('.lsstr').insertAdjacentHTML('beforeend',`<div class="mvsteps"><h4>Správný výpočet</h4><ol>${u.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>${vzorMore(st.id)}`);
+  const act=box.querySelector('.lsact');if(act)act.innerHTML=`<button class="pill" data-lsretry>Zkusit novou úlohu</button>${st.tries>=2?'<button class="pill ghost" data-lnext>Dál – vrátím se k tomu zítra</button>':''}`});
+document.addEventListener('click',e=>{const L=lesToday(),st=L&&L.steps[L.i];if(!st)return;
+  if(e.target.closest('[data-lretry]')&&st.k==='calc'){const h=$('lscalc');if(h){mcRender(h,st.id,{lesson:true,src:st.src,lv:'hint'});scrollTo({top:0,behavior:'smooth'})}return}
+  if(e.target.closest('[data-lsretry]')&&st.k==='stmt'){MCX.u=null;LSU=null;lesRender();scrollTo({top:0,behavior:'smooth'})}});
+/* konec lekce: prošlý jen okruh, kde sedí příklad i tvrzení */
+{const _e=lesEndHTML;lesEndHTML=function(L){if(!(C&&C.D.MEV))return _e.apply(this,arguments);
+  const res=L.res||{},tops=[...new Set(L.steps.filter(s=>s.t&&!s.rev&&(s.k==='calc'||s.k==='stmt')).map(s=>s.t))],fail=tops.filter(t=>res[t]&&(res[t].calc===false||res[t].stmt===false));
+  L.mk=L.mk||[];const nw=tops.filter(t=>!L.mk.includes(t));if(nw.length){S.lr=S.lr||{};S.lf=S.lf||{};S.lp=S.lp||{};const now=Date.now();nw.forEach(t=>{if(fail.includes(t))S.lf[t]=now;else if(res[t]&&res[t].calc&&res[t].stmt){S.lr[t]=todayS;S.lp[t]=now}L.mk.push(t)});save()}
+  const html=_e.apply(this,arguments);if(!fail.length)return html;
+  const det=fail.map(t=>{const r=res[t];return `<li><b>${esc(T[t])}</b><span class="tst learn">${r.calc===false?'příklad ✗':'příklad ✓'} · ${r.stmt===false?`tvrzení ${r.stmtG||0} z ${r.stmtN||5}`:'tvrzení ✓'}</span></li>`}).join('');
+  const one=fail.length===1;
+  return html.replace('<div class="lsok">✓</div>','<div class="lsok lsno">↻</div>').replace(/<h3>[^<]*<\/h3>/,`<h3>${one?'Tenhle okruh ještě nesedí':'Tyhle okruhy ještě nesedí'}</h3>`)
+   .replace(/<ul class="lstops">[\s\S]*?<\/ul>/,`<ul class="lstops">${det}</ul>`)
+   .replace(/<p class="tip">[\s\S]*?<\/p><\/div>/,`<p class="tip">Nevadí, od toho je trénink. Jako prošl${one?'ý ho':'é je'} zatím nepočítám – zítra ${one?'ho':'je'} dáme znovu: nejdřív řešený příklad, pak nová čísla. Chceš hned? Procvičuj → Počítat příklady.</p></div>`)}}
+/* Dnes po lekci: přiznat, co nevyšlo */
+{const _d=dnRender;dnRender=function(){const r=_d.apply(this,arguments);try{const L=lesToday(),h=$('dn22');if(!L||!L.done||!h||!(C&&C.D.MEV)||document.body.classList.contains('les-on'))return r;
+  const fail=Object.keys(L.res||{}).filter(t=>lesFailed(t));const c=h.querySelector('.dncard.done');if(c&&fail.length&&!c.querySelector('.dnfail'))c.querySelector('h2').insertAdjacentHTML('afterend',`<p class="dnfail">${fail.map(t=>esc(T[t])).join(', ')} – zatím nesedí, zítra znovu.</p>`)}catch(e){}return r}}
+
 /* init */
 {if(!myG().length&&!goneG().length){const used=COURSES.filter(c=>ls('uceni-course')===c.id||ls(c.key));if(used.length)setG(used.map(c=>c.grp))}
  const hs=location.hash.slice(1),lc=ls('uceni-course'),lcC=COURSES.find(c=>c.id===lc);
@@ -7859,6 +7898,15 @@ body.c-oet #plan .sc.y.past:has(#mast2){display:none}
  .fc{min-height:84px!important;padding:12px!important;border-radius:14px!important}
  .fc b{font-size:15px!important}
 }
+</style>
+
+<style>
+/* v37: MEV lekce – neprošlý okruh */
+.lsok.lsno{background:#EF9F27!important;color:#412402!important}
+.dnfail{margin:4px 0 6px;font-weight:700;color:#b1245d}
+.lsvz{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}
+.lsvz summary{cursor:pointer;font-weight:700}
+.lsvz[open] summary{margin-bottom:8px}
 </style>
 
 </body>
